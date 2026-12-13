@@ -1,10 +1,36 @@
-// Offline-Cache für die Hochzeits-App: zeigt die zuletzt geladene Version, wenn kein Netz da ist.
-const CACHE = "js-wedding-v17";
-const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"]; // Bilder werden beim ersten Ansehen gespeichert
-self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
+// Offline-Cache für die Hochzeits-App. Schnell: Bilder, Schriften & Icons kommen sofort aus dem Cache (und werden im Hintergrund aktualisiert);
+// die Seite selbst kommt frisch aus dem Netz – bei schwachem Netz nach spätestens 2,5 s aus dem Cache.
+const CACHE = "js-wedding-v18";
+const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
+const IMGS = ["img/hero.jpg", "img/stay-terracotta.jpg", "img/bus-dalat.jpg", "img/nye-dalat.jpg"]; // werden nach der Installation still vorgeladen
+self.addEventListener("install", e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES).then(() => { c.addAll(IMGS).catch(() => {}); })));
+  self.skipWaiting();
+});
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
-// Immer zuerst das Netz fragen (damit Änderungen sofort ankommen), sonst aus dem Cache.
+const put = (req, res) => { if (res && (res.ok || res.type === "opaque")) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); } return res; };
 self.addEventListener("fetch", e => {
-  if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin || e.request.headers.has("range")) return;
-  e.respondWith(fetch(e.request).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return r; }).catch(() => caches.match(e.request).then(m => m || caches.match("index.html"))));
+  const req = e.request;
+  if (req.method !== "GET" || req.headers.has("range")) return;
+  const url = new URL(req.url);
+  const fonts = /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
+  if (url.origin !== location.origin && !fonts) return;
+  const page = req.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith("/");
+  if (page) {
+    // Netz zuerst (Änderungen kommen sofort an), aber nicht ewig warten
+    const net = fetch(req).then(r => put(req, r));
+    e.respondWith(new Promise(resolve => {
+      let done = false;
+      const fallback = () => caches.match(req).then(m => m || caches.match("index.html")).then(m => { if (m && !done) { done = true; resolve(m); } });
+      const t = setTimeout(fallback, 2500);
+      net.then(r => { clearTimeout(t); if (!done) { done = true; resolve(r); } })
+         .catch(() => { clearTimeout(t); fallback().then(() => { if (!done) { done = true; resolve(Response.error()); } }); });
+    }));
+    e.waitUntil(net.catch(() => {}));
+    return;
+  }
+  // Alles andere: sofort aus dem Cache, im Hintergrund auffrischen
+  const net = fetch(req).then(r => put(req, r));
+  e.respondWith(caches.match(req).then(m => m || net));
+  e.waitUntil(net.catch(() => {}));
 });

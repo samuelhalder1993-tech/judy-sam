@@ -7,7 +7,9 @@
 <meta name="color-scheme" content="only light">
 <meta name="supported-color-schemes" content="light">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="J &amp; S">
 <title>Judy & Sam · 01.01.2027</title>
@@ -17,6 +19,27 @@
 :root{color-scheme:only light}html,body{background:#FCF3EC}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
+.inbar{position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:30;max-width:500px;margin:0 auto;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px 6px 8px 10px;box-shadow:0 14px 34px -12px rgba(62,46,43,.4);animation:inup .35s ease-out}
+.inbar img{width:44px;height:44px;border-radius:11px;flex:0 0 auto}
+.inbar .intx{flex:1 1 auto;min-width:0;width:auto;line-height:1.25;text-align:left}.inbar .intx b{display:block;font-weight:500;font-size:15px}.inbar .intx small{display:block;color:var(--muted);font-size:12.5px}.inbar .go{flex:0 0 auto}
+.inbar .go,.ingo{background:var(--deep);color:#fff;border:0;border-radius:999px;padding:10px 18px;font:inherit;font-size:14px;min-height:44px;cursor:pointer;white-space:nowrap}
+.inbar .x{background:none;border:0;color:var(--muted);font-size:24px;width:40px;height:44px;line-height:1;cursor:pointer;flex:0 0 auto}
+@keyframes inup{from{transform:translateY(40px);opacity:0}}
+.insheet{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center}
+.insheet .bg{position:absolute;inset:0;background:rgba(62,46,43,.45)}
+.insheet .box{position:relative;width:100%;max-width:520px;background:var(--card);border-radius:22px 22px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));animation:inup .3s ease-out;max-height:92vh;overflow:auto}
+.insheet .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:-6px auto 14px}
+.inhead{display:flex;align-items:center;gap:12px;text-align:left}.inhead img{width:54px;height:54px;border-radius:13px;flex:0 0 auto;box-shadow:0 4px 12px -6px rgba(62,46,43,.4)}
+.inhead b{display:block;font-weight:500;font-size:17px}.inhead small{color:var(--muted);font-size:13px;line-height:1.35;display:block}
+.insteps{list-style:none;margin:14px 0 0;padding:0;counter-reset:s;text-align:left}
+.insteps li{counter-increment:s;display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.35}
+.insteps li:before{content:counter(s);flex:0 0 28px;height:28px;border-radius:50%;background:var(--sand);color:var(--deep);display:grid;place-items:center;font-weight:500;font-size:14px}
+.insteps li>span:first-child{flex:1}
+.insteps .ic{flex:0 0 auto;min-width:38px;height:38px;padding:0 8px;border-radius:10px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:#0a7aff;font-size:14px;font-weight:500}
+.innote{margin:12px 0 0;font-size:13px;color:var(--muted);text-align:center}
+.inrow{display:flex;gap:8px;margin-top:14px}.inrow>*{flex:1;margin:0}
+.inbig{display:block;width:100%;margin-top:16px;font-size:16px;padding:14px}
+@media (prefers-reduced-motion:reduce){.inbar,.insheet .box{animation:none}}
 :root{--bg:#FCF3EC;--card:#FFFBF8;--ink:#3E2E2B;--muted:#7A605B;--line:#F0DDD4;--sand:#F6E3DA;--taupe:#C98E82;--deep:#A95452}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Jost,-apple-system,"Segoe UI",sans-serif;font-weight:400;line-height:1.5}
@@ -95,6 +118,18 @@ select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--deep);
 .wa b{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:500;color:var(--ink)}
 .wa small{font-size:12px;color:var(--muted);letter-spacing:.08em}
 .swatches{display:flex;justify-content:center;gap:12px;margin:18px 0 6px}
+#dress .card+p{margin-top:18px}
+.dc-script{text-align:center;font-style:italic;color:var(--deep);font-size:26px;margin:-4px 0 14px}
+.tones{display:grid;grid-template-columns:1fr;gap:12px}
+.tone{display:grid;grid-template-columns:1fr 92px;align-items:center;gap:12px}
+.tone-bar{height:34px;border-radius:999px;border:1px solid rgba(62,46,43,.06)}
+.tone span{font-size:14px;color:var(--ink);text-align:left}
+.tone-scale{display:grid;grid-template-columns:1fr auto 1fr;margin:8px 104px 0 0;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tone-scale span:last-child{text-align:right}.tone-scale span:nth-child(2){opacity:.6}
+.dc-tone{margin:16px 0 0;padding:12px 14px;border-radius:12px;background:var(--sand);color:var(--ink);font-size:14.5px;text-align:center;line-height:1.45}
+.dc-wx{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.dc-wx>div{display:flex;align-items:center;gap:10px;justify-content:center;padding:10px;border:1px solid var(--line);border-radius:12px}
+.dc-wx span{display:flex;flex-direction:column;line-height:1.2;text-align:left}.dc-wx small{color:var(--muted);font-size:12px}.dc-wx b{font-weight:500;font-size:16px}
 .swatches i{width:44px;height:44px;border-radius:50%;border:1px solid var(--line)}
 p.center{text-align:center;margin:0}
 .info{display:flex;flex-direction:column;gap:12px}
@@ -370,6 +405,8 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px 16px;border
 </head>
 <body>
 <div id="live" class="live" hidden role="status"></div>
+<div id="inbar" class="inbar" hidden><img src="icon-192.png" alt=""><div class="intx"><b id="inbar-t"></b><small id="inbar-s"></small></div><button type="button" class="go" id="inbar-go"></button><button type="button" class="x" id="inbar-x" aria-label="×">×</button></div>
+<div id="insheet" class="insheet" hidden role="dialog" aria-modal="true"><div class="bg" data-close></div><div class="box"><div class="grab"></div><div id="insheet-c"></div><button type="button" class="btn" data-close id="insheet-close"></button></div></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 <nav class="lang" aria-label="Sprache / Language / Ngôn ngữ">
 <button type="button" data-lang="de">DE</button>
@@ -445,7 +482,13 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px 16px;border
 <section id="dress">
 <h2 class="serif" data-t="dress_title"></h2>
 <p class="kicker">Dress code</p>
-<div class="swatches" aria-hidden="true"><i style="background:#F4EFE7"></i><i style="background:#E6DACB"></i><i style="background:#CDBBA7"></i><i style="background:#A89584"></i><i style="background:#7E6E62"></i></div>
+<p class="dc-script serif" data-t="dc_sub"></p>
+<div class="card">
+<div class="tones"><div class="tone"><div class="tone-bar" style="background:linear-gradient(90deg,#F2E0C8,#DDB98E 50%,#B98E5F)"></div><span data-t="dc_sand"></span></div><div class="tone"><div class="tone-bar" style="background:linear-gradient(90deg,#F6D5D3,#E7AFAD 50%,#C98280)"></div><span data-t="dc_rose"></span></div><div class="tone"><div class="tone-bar" style="background:linear-gradient(90deg,#FEEEE4,#FCD8C3 50%,#EBB394)"></div><span data-t="dc_peach"></span></div><div class="tone"><div class="tone-bar" style="background:linear-gradient(90deg,#F4F4F5,#E5E4E6 50%,#BDBBC1)"></div><span data-t="dc_grey"></span></div></div>
+<div class="tone-scale" aria-hidden="true"><span data-t="dc_lighter"></span><span>←&nbsp;·&nbsp;→</span><span data-t="dc_darker"></span></div>
+<p class="dc-tone" data-t="dc_tone"></p>
+<div class="dc-wx"><div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#D9A85E" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="#F3D9A4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg><span><small data-t="dc_day"></small><b>26–28 °C</b></span></div><div><svg viewBox="0 0 24 24" width="22" height="22" fill="#EBD7AE" stroke="#C9A46A" stroke-width="1.4" stroke-linejoin="round"><path d="M19 15.2A7.5 7.5 0 0 1 8.8 5a7.5 7.5 0 1 0 10.2 10.2z"/></svg><span><small data-t="dc_night"></small><b>20–22 °C</b></span></div></div>
+</div>
 <p class="center" data-t="dress_text"></p>
 </section>
 
@@ -576,7 +619,7 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px 16px;border
 <section id="install">
 <h2 class="serif" data-t="in_title"></h2>
 <p class="kicker" data-t="in_kicker"></p>
-<div class="card"><p class="center" id="intext"></p><button type="button" class="btn solid" id="inbtn" hidden data-t="in_btn"></button></div>
+<div class="card" id="incard"></div>
 </section>
 
 <section id="contact">
@@ -602,7 +645,7 @@ seat_title:"Dein Platz",seat_kicker:"Finde deinen Sitzplatz",pick_label:"Wähle 
 table:"Tafel",seatno:"Platz",you:"Du",yournb:"Deine Nachbarn",across:"Gegenüber",next:"Neben dir",stage:"Bühne",couple:"Brautpaar",
 prog_title:"Ablauf",prog_kicker:"1. Januar 2027",
 p:[["Empfang","Ankommen & anstoßen"],["Trauung","Ehegelübde & Ringtausch"],["Fotos & Aktivitäten","Foto- oder Video-Booth, Shisha-Lounge oder Bar, gemütliches Beisammensein"],["Abendessen","Reden von Trauzeuge & Trauzeugin, Dankesworte des Brautpaares"],["Musikalische Auftritte","mehrere Musik-Performances"],["Anschneiden der Torte",""],["Hochzeits-Minispiele",""],["Eröffnungstanz",""],["Eröffnung der Tanzfläche",""],["After Party","im Club La Tulipe Rouge · Open End …"]],
-now_l:"Jetzt",next_l:"Gleich",film_title:"Ein Vorgeschmack",film_kicker:"Film ab",dress_title:"Dresscode",dress_text:"Bitte in sanften, neutralen Farbtönen – Creme, Sand, Beige, Taupe.",
+now_l:"Jetzt",next_l:"Gleich",film_title:"Ein Vorgeschmack",film_kicker:"Film ab",dress_title:"Dresscode",dress_text:"Wir würden uns freuen, wenn ihr euch an unserer sanften, neutralen Farbpalette orientiert – für ein wunderschön abgestimmtes Fest.",dc_sub:"Soft Neutral Colors",dc_sand:"Sand",dc_rose:"Rosé",dc_peach:"Pfirsich",dc_grey:"Hellgrau",dc_lighter:"heller",dc_darker:"dunkler",dc_tone:"Die Farben dürfen gern heller oder dunkler sein – Hauptsache, sie bleiben im selben Farbton.",dc_day:"Tagsüber",dc_night:"Abends",
 venue_title:"Location",where:"Wo wir feiern",venue_text:"Terracotta Hotel & Resort, Đà Lạt – eine Villa auf einer Halbinsel direkt am Tuyền-Lâm-See, ca. 6 km vom Zentrum entfernt.",directions:"Route in Google Maps",
 stay_h:"Übernachtung",stay_t:"Für den Hochzeitstag ist eine Unterkunft im Terracotta Resort für euch organisiert.",ci_t:"ab 14:00 Uhr",co_t:"bis 12:00 Uhr mittags",addr:"Adresse",hotel_btn:"Resort in Google Maps",bus_h:"Bus ab Ho-Chi-Minh-Stadt",bus_t:"Wir haben einen Bus nach Đà Lạt und zurück für euch organisiert.",bus_meet:"Treffpunkt",bus_out:"Hinfahrt",bus_out_t:"31.12.2026 · Abfahrt 8:00 Uhr · Ankunft in Đà Lạt ca. 15:00 Uhr",bus_back:"Rückfahrt",bus_back_t:"02.01.2027 · Abfahrt ca. 12:00 Uhr mittags · zurück zum selben Treffpunkt",bus_btn:"Treffpunkt in Google Maps",
 club_h:"After Party",club_t:"Ab 22:00 Uhr feiern wir weiter im La Tulipe Rouge, einer Hip-Hop-Bar in Đà Lạt.",club_btn:"Route zum Club",nye_h:"Silvester",nye_t:"Am 31.12.2026 feiern wir ab 18:30 Uhr mit BBQ-Buffet, Programm und Countdown ins neue Jahr – ihr seid herzlich eingeladen!",nye_act_h:"Bis zum Dinner",nye_act_t:"Nach der Ankunft im Resort habt ihr Zeit für:",a1:"Gym",a2:"Massage",a3:"Tennis",a4:"Billard",a5:"Zusammen quatschen",a6:"Chillen im wunderschönen Park",nye_prog_h:"Abendprogramm",p1:"Ankunft, Check-in & Neujahrswünsche",p2:"Dinner, Geige, Zauberei, Ballonclown, Gameshow & traditionelle Gongs",p3:"Live-Akustikmusik & Glücksrad-Verlosung",p4:"DJ, Ziehung der 1. und 2. Preise & Countdown um Mitternacht",
@@ -613,7 +656,7 @@ seat_title:"Your Seat",seat_kicker:"Find your place",pick_label:"Choose your nam
 table:"Table",seatno:"Seat",you:"You",yournb:"Your neighbours",across:"Opposite",next:"Next to you",stage:"Stage",couple:"Bride & Groom",
 prog_title:"Schedule",prog_kicker:"1 January 2027",
 p:[["Welcome","Arrival & drinks"],["Wedding Ceremony","Vows & exchange of rings"],["Photos & Activities","Photo or video booth, shisha lounge or bar, socialising"],["Dinner","Speeches by the best man & maid of honour, thank-you from the bride & groom"],["Music Performances","several live music performances"],["Cake Cutting",""],["Wedding Mini Games",""],["First Dance",""],["Opening Dance Floor",""],["After Party","at La Tulipe Rouge club · open end …"]],
-now_l:"Now",next_l:"Up next",film_title:"A First Glimpse",film_kicker:"Press play",dress_title:"Dress Code",dress_text:"Please dress in soft neutral colours – cream, sand, beige, taupe.",
+now_l:"Now",next_l:"Up next",film_title:"A First Glimpse",film_kicker:"Press play",dress_title:"Dress Code",dress_text:"We would love it if you could follow our soft neutral colour palette for a beautifully coordinated celebration.",dc_sub:"Soft Neutral Colors",dc_sand:"Sand",dc_rose:"Dusty rose",dc_peach:"Peach",dc_grey:"Light grey",dc_lighter:"lighter",dc_darker:"darker",dc_tone:"The colours can be lighter or darker – as long as they stay in the same tone.",dc_day:"Daytime",dc_night:"Evening",
 venue_title:"Venue",where:"Where we celebrate",venue_text:"Terracotta Hotel & Resort, Đà Lạt – a lakeside villa on a peninsula by Tuyen Lam Lake, about 6 km from the city centre.",directions:"Get directions",
 stay_h:"Accommodation",stay_t:"Accommodation at Terracotta Resort is provided for you on the wedding day.",ci_t:"from 2:00 pm",co_t:"by 12:00 noon",addr:"Address",hotel_btn:"Resort in Google Maps",bus_h:"Bus from Ho Chi Minh City",bus_t:"We've arranged a bus to Đà Lạt and back for you.",bus_meet:"Meeting point",bus_out:"Outbound",bus_out_t:"31 Dec 2026 · departs 8:00 am · arrives in Đà Lạt around 3:00 pm",bus_back:"Return",bus_back_t:"2 Jan 2027 · departs around 12:00 noon · back to the same meeting point",bus_btn:"Meeting point in Google Maps",
 club_h:"After Party",club_t:"From 22:00 the party continues at La Tulipe Rouge, a hip-hop bar in Đà Lạt.",club_btn:"Directions to the club",nye_h:"New Year's Eve",nye_t:"On 31 Dec 2026 from 6:30 pm we celebrate with a BBQ buffet, entertainment and a countdown to the new year – you're warmly invited!",nye_act_h:"Before dinner",nye_act_t:"After you arrive at the resort, there's time for:",a1:"Gym",a2:"Massage",a3:"Tennis",a4:"Billiards",a5:"Socialising",a6:"Relaxing in the beautiful park",nye_prog_h:"Evening programme",p1:"Guest arrival, check-in & New Year wishes",p2:"Dinner, violin, magic, balloon clown, game show & traditional gongs",p3:"Live acoustic music & spin-the-wheel prize draw",p4:"DJ set, first and second prize draws & midnight countdown",
@@ -624,7 +667,7 @@ seat_title:"Chỗ ngồi",seat_kicker:"Tìm chỗ ngồi của bạn",pick_label
 table:"Bàn",seatno:"Ghế",you:"Bạn",yournb:"Người ngồi cạnh",across:"Đối diện",next:"Bên cạnh",stage:"Sân khấu",couple:"Cô dâu & Chú rể",
 prog_title:"Chương trình",prog_kicker:"Ngày 1 tháng 1 năm 2027",
 p:[["Đón khách","Chào đón & nâng ly"],["Lễ cưới","Trao lời thề & nhẫn cưới"],["Chụp ảnh & hoạt động","Photo hoặc video booth, shisha lounge hoặc quầy bar, giao lưu"],["Tiệc tối","Phát biểu của phù rể & phù dâu, lời cảm ơn của cô dâu chú rể"],["Biểu diễn âm nhạc","nhiều tiết mục âm nhạc"],["Cắt bánh cưới",""],["Trò chơi nhỏ đám cưới",""],["Điệu nhảy đầu tiên",""],["Mở màn sàn nhảy",""],["After Party","tại club La Tulipe Rouge · đến khuya …"]],
-now_l:"Đang diễn ra",next_l:"Sắp tới",film_title:"Một chút cảm xúc",film_kicker:"Cùng xem nhé",dress_title:"Trang phục",dress_text:"Vui lòng mặc tông màu nhẹ nhàng, trung tính – kem, cát, be, nâu nhạt.",
+now_l:"Đang diễn ra",next_l:"Sắp tới",film_title:"Một chút cảm xúc",film_kicker:"Cùng xem nhé",dress_title:"Trang phục",dress_text:"Chúng mình rất vui nếu mọi người chọn trang phục theo bảng màu trung tính nhẹ nhàng này – để buổi tiệc thật hài hòa và đẹp.",dc_sub:"Soft Neutral Colors",dc_sand:"Be cát",dc_rose:"Hồng phấn",dc_peach:"Hồng đào",dc_grey:"Xám nhạt",dc_lighter:"nhạt hơn",dc_darker:"đậm hơn",dc_tone:"Màu có thể nhạt hơn hoặc đậm hơn một chút – miễn là vẫn cùng tông màu.",dc_day:"Ban ngày",dc_night:"Buổi tối",
 venue_title:"Địa điểm",where:"Nơi tổ chức",venue_text:"Terracotta Hotel & Resort, Đà Lạt – biệt thự trên bán đảo bên hồ Tuyền Lâm, cách trung tâm khoảng 6 km.",directions:"Chỉ đường",
 stay_h:"Chỗ ở",stay_t:"Chỗ ở tại Terracotta Resort trong ngày cưới đã được chuẩn bị cho bạn.",ci_t:"từ 14:00",co_t:"trước 12:00 trưa",addr:"Địa chỉ",hotel_btn:"Xem resort trên Google Maps",bus_h:"Xe từ TP. Hồ Chí Minh",bus_t:"Chúng mình đã chuẩn bị xe đưa đón đi Đà Lạt và về.",bus_meet:"Điểm hẹn",bus_out:"Chiều đi",bus_out_t:"31/12/2026 · khởi hành 8:00 sáng · đến Đà Lạt khoảng 15:00",bus_back:"Chiều về",bus_back_t:"02/01/2027 · khởi hành khoảng 12:00 trưa · về lại điểm hẹn",bus_btn:"Xem điểm hẹn trên Google Maps",
 club_h:"After Party",club_t:"Từ 22:00, tiệc tiếp tục tại La Tulipe Rouge – quán bar hip-hop ở Đà Lạt.",club_btn:"Chỉ đường đến club",nye_h:"Đêm Giao thừa",nye_t:"Từ 18:30 ngày 31/12/2026 chúng mình có tiệc buffet BBQ, chương trình giải trí và đếm ngược chào năm mới – rất mong bạn đến chung vui!",nye_act_h:"Trước bữa tối",nye_act_t:"Sau khi đến resort, mọi người có thể:",a1:"Phòng gym",a2:"Massage",a3:"Tennis",a4:"Bi-a",a5:"Giao lưu cùng nhau",a6:"Thư giãn trong công viên xinh đẹp",nye_prog_h:"Chương trình buổi tối",p1:"Đón khách, check-in & lời chúc năm mới",p2:"Ăn tối, violin, ảo thuật, chú hề bong bóng, game show & cồng chiêng truyền thống",p3:"Nhạc acoustic trực tiếp & vòng quay may mắn",p4:"DJ, bốc thăm giải nhất, giải nhì & đếm ngược lúc nửa đêm",
@@ -632,7 +675,7 @@ nav_ph:"Ảnh",ph_title:"Ảnh của bạn",ph_kicker:"Chia sẻ khoảnh khắc
 nav_ct:"Liên hệ",ct_title:"Liên hệ",ct_kicker:"Có câu hỏi? Nhắn cho chúng mình",nav_menu:"Thực đơn",nav_room:"Phòng",menu_title:"Thực đơn",menu_kicker:"Tiệc cưới",menu_std:"Thực đơn",menu_veg:"Món chay",room_title:"Phòng của bạn",room_kicker:"Phòng & bản đồ resort",villa_h:"Biệt thự Bến Hồ · các tầng",n31:"Đêm 31/12",n01:"Đêm 01/01",rm_none:"Không ở lại",rm_open:"Đang xác nhận",rm_sup:"Phòng Superior trong khách sạn – nhận số phòng tại lễ tân",rm_extra:"thêm 2 giường phụ",rm_ext:"Phòng riêng trong khách sạn – nhận số phòng tại lễ tân",room_none:"Chưa có phòng cho bạn – hãy liên hệ với chúng mình nhé.",room_l:"Phòng",floor_l:"Tầng",area_l:"Khu",room_with:"Ở cùng phòng",zoom_in:"Phóng to bản đồ",zoom_out:"Thu nhỏ bản đồ",lg_lake:"Villa 1 · Biệt thự Bến Hồ",lg_ours:"Biệt thự 2–5",lg_fac:"Nhà hàng, hồ bơi…",lg_oth:"Khu khách sạn",lg_pk:"Bãi đỗ xe",map_hint:"Chạm vào một toà nhà để xem thông tin",fl0:"Tầng dưới",fl1:"Tầng này (lối vào)",fl2:"Tầng trên",cal_btn:"📅 Thêm vào lịch",hello:"Xin chào {n}!",who_t:"Bạn là ai?",who_s:"Chọn tên của bạn – ứng dụng sẽ hiện chỗ ngồi, phòng và trò chơi của bạn.",who_pick:"– Chọn tên –",not_you:"Không phải bạn? Đổi tên",hello_t:"Rất vui vì bạn đến chung vui.",c_seat:"Bàn {t} · Ghế {p}",c_room:"Phòng {r}",live_bus:"Xe đang trên đường đến Đà Lạt – dự kiến đến lúc 15:00",live_nye:"Còn {t} đến nửa đêm 🎆",live_ny:"Chúc mừng năm mới! 🎆",live_now:"Bây giờ:",live_next:"Tiếp theo:",live_at:"lúc",live_wait:"Hôm nay là ngày trọng đại! Bắt đầu lúc 14:30",live_back:"Hôm nay 12:00: xe về TP. Hồ Chí Minh · trả phòng trước 12:00",wx_h:"Thời tiết Đà Lạt",wx_typ:"Cuối tháng 12, Đà Lạt thường khô ráo và dễ chịu: ban ngày khoảng 20–23 °C, buổi tối và ban đêm se lạnh khoảng 12–15 °C. Nhớ mang áo khoác cho buổi tối bên hồ nhé.",wx_live:"Dự báo",wx_rain:"Mưa",story_title:"Câu chuyện của chúng mình",story_kicker:"Mọi chuyện bắt đầu thế nào",sp_play:"Phát cùng nhạc",sp_pause:"Tạm dừng",sp_ch:"Chương",ph2_title:"Sổ tay giao tiếp",ph2_kicker:"Deutsch · Tiếng Việt",ph2_hint:"Chạm DE hoặc VI để nghe cách phát âm.",nav_phr:"Giao tiếp",g_title:"Tìm người bí ẩn",g_kicker:"Trò chơi làm quen",g_who:"Bạn là ai?",g_pick:"Hãy chọn tên của bạn ở trên – hoặc mở đường link riêng của bạn.",g_draw:"Bốc thăm",g_find:"Hãy tìm người phù hợp với câu này:",g_guess:"Mình nghĩ đó là …",g_check:"Kiểm tra",g_send:"Gửi",g_ph:"Chọn tên",g_tell:"Gửi đáp án cho cô dâu chú rể 📲",g_msg:"Tìm người bí ẩn: Mình ({me}) đã tìm ra {n}! 🎉\nCâu: “{s}”\n({t})",g_due:"⏰ Hãy gửi đáp án cho cô dâu chú rể trước 19:15 (trước điệu nhảy đầu tiên) nhé! Đáp án công bố khi tráng miệng.",g_ok:"Chính xác! 🎉 Bạn đã tìm ra {n}.",g_no:"Chưa đúng – hỏi thêm mọi người nhé!",g_soon:"Trò chơi sắp bắt đầu – chúng mình đang thu thập các câu.",g_not:"Chưa có câu cho bạn – hỏi cô dâu chú rể nhé.",nav_game:"Trò chơi",mu_title:"Yêu cầu bài hát",mu_kicker:"Cho sàn nhảy",mu_label:"Bài hát nào nhất định phải có?",mu_btn:"Gửi bài hát qua WhatsApp",mu_msg:"Yêu cầu bài hát cho đám cưới: ",in_title:"Lưu thành ứng dụng",in_kicker:"Luôn trong tầm tay",in_ios:"iPhone: chạm “Chia sẻ” rồi “Thêm vào MH chính”.",in_and:"Android: chạm nút bên dưới – hoặc “Cài đặt ứng dụng” trong menu trình duyệt.",in_btn:"Cài đặt ứng dụng",in_done:"Ứng dụng đã được cài đặt. 🎉",footer:"Rất mong được đón tiếp bạn!"}};
 const TIMES=["14:30","15:00","16:00","17:30","18:30","19:00","19:15","19:30","20:00","22:00"];
 
-const T1=[["Soni","Sara"],["My","Hazu"],["Thanh7,5","Thanh +1"],["Duy","Trung"],["","Sang"],["Jimmy","Hanh"],["Thao","Thao HN"],["Mit","Khoi Pham"],["Bo","Viet"],["Bap","Tran"],["RB","By"],["Mo Ut","Duong 4"],["Cau Ut","Di 4"],["Kien","Di 5"],["Me Yen",""],["Cha Hau","Di Sen"]];
+const T1=[["Soni","Sara"],["Mi","Hazu"],["Thanh7,5","Thanh +1"],["Duy","Trung"],["","Sang"],["Jimmy","Hanh"],["Thao","Thao HN"],["Mit","Khoi Pham"],["Bo","Viet"],["Bap","Tran"],["RB","By"],["Mo Ut","Duong 4"],["Cau Ut","Di 4"],["Kien","Di 5"],["Me Yen",""],["Cha Hau","Di Sen"]];
 const T2=[["Leia","Khoa vo"],["Viky","Khoa"],["Clara","Idir"],["Henry","Tracy"],["Leo","QA"],["Feli","Shawn"],["Jan","Maxi"],["Nina","Melli"],["Lena","Caro"],["Dennis","Tobi"],["Basti","Kai"],["Salo","David"],["Inge","Jonas"],["Claire","Martin"],["Joey","Stephie"]];
 const G=[];
 [[T1,1],[T2,2]].forEach(([t,n])=>t.forEach((r,i)=>r.forEach((name,side)=>G.push({name,table:n,seat:t.length-i,row:i,side}))));
@@ -745,7 +788,7 @@ document.getElementById("tab-veg").onclick=()=>{menuKind="veg";renderMenu()};
 // Zimmerzuteilung hier eintragen: "Name": "Zimmernummer"  (Name genau wie im Sitzplan)
 // Zimmereinteilung: Name (wie im Sitzplan): [Nacht 31.12., Nacht 01.01.]
 // V1-R12 = Villa 1 (Lakeside Villa) Zimmer 12 · SUP = Superior-Zimmer im Hotel · - = keine Übernachtung · ? = noch offen · + = mit 2 Zusatzbetten
-const ROOMS={"Stephie": ["V4-R1", "V4-R1"], "Martin": ["V4-R1", "V4-R1"], "Jonas": ["V5-R1", "V5-R1"], "Inge": ["V4-R2", "V4-R2"], "Joey": ["V4-R3", "V4-R3"], "Claire": ["V4-R3", "V4-R3"], "David": ["V4-R2", "V4-R2"], "Salo": ["V5-R2", "V5-R2"], "Basti": ["V5-R2", "V5-R2"], "Melli": ["V1-R1", "V1-R1"], "Maxi": ["V1-R1", "V1-R1"], "Tobi": ["V1-R2", "V1-R2"], "Caro": ["V1-R2", "V1-R2"], "Jan": ["V1-R3", "V1-R3"], "Nina": ["V1-R3", "V1-R3"], "Dennis": ["V1-R4", "V1-R4"], "Lena": ["V1-R4", "V1-R4"], "Kai": ["V1-R12", "V1-R12"], "Leo": ["V1-R14", "V1-R14"], "Feli": ["V1-R14", "V1-R14"], "Jimmy": ["V1-R5", "V1-R5"], "Thanh7,5": ["V1-R8", "V1-R8"], "Thanh +1": ["V1-R8", "V1-R8"], "Soni": ["SUP", "SUP"], "My": ["SUP", "SUP"], "Hazu": ["V1-R6", "V1-R6"], "Sara": ["V1-R6", "V1-R6"], "Khoa": ["-", "EXT"], "Khoa vo": ["-", "EXT"], "Idir": ["V1-R7", "V1-R7"], "Tracy": ["V1-R7", "V1-R7"], "QA": ["-", "-"], "Shawn": ["-", "-"], "Viky": ["V1-R15", "V1-R15"], "Henry": ["V1-R9", "V1-R9"], "Clara": ["V1-R9", "V1-R9"], "Sang": ["-", "V1-R13"], "Trung": ["-", "SUP"], "Duy": ["-", "SUP"], "Thao HN": ["-", "-"],
+const ROOMS={"Stephie": ["V4-R1", "V4-R1"], "Martin": ["V4-R1", "V4-R1"], "Jonas": ["V5-R1", "V5-R1"], "Inge": ["V4-R2", "V4-R2"], "Joey": ["V4-R3", "V4-R3"], "Claire": ["V4-R3", "V4-R3"], "David": ["V4-R2", "V4-R2"], "Salo": ["V5-R2", "V5-R2"], "Basti": ["V5-R2", "V5-R2"], "Melli": ["V1-R1", "V1-R1"], "Maxi": ["V1-R1", "V1-R1"], "Tobi": ["V1-R2", "V1-R2"], "Caro": ["V1-R2", "V1-R2"], "Jan": ["V1-R3", "V1-R3"], "Nina": ["V1-R3", "V1-R3"], "Dennis": ["V1-R4", "V1-R4"], "Lena": ["V1-R4", "V1-R4"], "Kai": ["V1-R12", "V1-R12"], "Leo": ["V1-R14", "V1-R14"], "Feli": ["V1-R14", "V1-R14"], "Jimmy": ["V1-R5", "V1-R5"], "Thanh7,5": ["V1-R8", "V1-R8"], "Thanh +1": ["V1-R8", "V1-R8"], "Soni": ["SUP", "SUP"], "Mi": ["SUP", "SUP"], "Hazu": ["V1-R6", "V1-R6"], "Sara": ["V1-R6", "V1-R6"], "Khoa": ["-", "EXT"], "Khoa vo": ["-", "EXT"], "Idir": ["V1-R7", "V1-R7"], "Tracy": ["V1-R7", "V1-R7"], "QA": ["-", "-"], "Shawn": ["-", "-"], "Viky": ["V1-R15", "V1-R15"], "Henry": ["V1-R9", "V1-R9"], "Clara": ["V1-R9", "V1-R9"], "Sang": ["-", "V1-R13"], "Trung": ["-", "SUP"], "Duy": ["-", "SUP"], "Thao HN": ["-", "-"],
 "Khoi Pham": ["-", "-"], "Hanh": ["V1-R10", "V1-R10"], "Thao": ["V1-R11", "V1-R11"], "Mit": ["V1-R11", "V1-R11"], "Cha Hau": ["-", "V2-R1"], "Me Yen": ["-", "V2-R1"], "Di Sen": ["-", "V2-R2"], "Kien": ["-", "V3-R1"], "Di 5": ["-", "V3-R1"], "Di 4": ["-", "V3-R2"], "Duong 4": ["-", "V3-R2"], "By": ["-", "V3-R2"], "Cau Ut": ["-", "V3-R3+"], "Mo Ut": ["-", "V3-R3+"], "Tran": ["V2-R3", "V2-R3"], "Viet": ["V2-R3", "V2-R3"], "Sam": ["V5-R3", "V5-R3"], "Judy": ["V5-R3", "V5-R3"], "Leia": ["-", "EXT"]};
 const EXTRA=["Sam","Judy"];
 // Etagen der Lakeside Villa (Villa 1), wie auf dem Schild: oben 8721–8725, Eingang 8711–8715, unten 8701–8705
@@ -919,7 +962,7 @@ const STATEMENTS={
 "de": "War in der Schulzeit DJ",
 "vi": "Từng làm DJ hồi cấp 3"
 },
-"My": {
+"Mi": {
 "en": "Mekong lady living in Würzburg",
 "de": "Mekong-Lady, die in Würzburg lebt",
 "vi": "Cô gái miền Tây sông nước đang sống ở Würzburg"
@@ -1252,7 +1295,7 @@ const BIO={
 "de": "Aus Judys Schulzeit in Ho-Chi-Minh-Stadt",
 "vi": "Bạn cấp 3 của Judy ở TP. Hồ Chí Minh"
 },
-"My": {
+"Mi": {
 "en": "Wife of Judy's friend Soni from Munich",
 "de": "Frau von Judys Freund Soni aus München",
 "vi": "Vợ của Soni – bạn Judy ở Munich"
@@ -1621,11 +1664,87 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)spStop()});
 
 
 // ---------- App installieren ----------
-let deferred=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;renderInstall()});
-function renderInstall(){const d=I[L],t=document.getElementById("intext"),b=document.getElementById("inbtn");
-  if(matchMedia("(display-mode: standalone)").matches||navigator.standalone){t.textContent=d.in_done;b.hidden=true;return}
-  t.textContent=/iphone|ipad|ipod/i.test(navigator.userAgent)?d.in_ios:d.in_and;b.hidden=!deferred}
-document.getElementById("inbtn").onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;renderInstall()};
+Object.assign(I.de,{in_title:"Als App speichern",in_kicker:"Immer griffbereit – auch offline",
+in_bar_t:"Als App speichern",in_bar_s:"Immer einen Tipp entfernt",in_bar_go:"Speichern",in_bar_how:"So geht’s",
+in_sh_t:"Auf den Home-Bildschirm",in_sh_s:"Danach öffnest du Sitzplan, Zimmer & Ablauf mit einem Tipp – auch ohne Netz.",
+in_share_bar:"Tippe unten in der Leiste auf <b>Teilen</b>",in_share_dots:"Tippe unten rechts auf <b>⋯</b> und dann auf <b>Teilen</b>",in_share_top:"Tippe oben in der Adressleiste auf <b>Teilen</b>",
+in_add:"Scrolle etwas runter und tippe auf <b>Zum Home-Bildschirm</b>",in_ok:"Oben rechts auf <b>Hinzufügen</b> – fertig! 🎉",in_ok_ic:"Hinzufügen",
+in_inapp:"Der Link ist in einer anderen App geöffnet (z. B. WhatsApp, Zalo, Instagram). Speichern geht nur im Browser:",
+in_inapp_ios:"Tippe auf <b>⋯</b> oder <b>↗</b> und wähle <b>In Safari öffnen</b>",in_inapp_then:"Dann: <b>Teilen</b> → <b>Zum Home-Bildschirm</b>",
+in_copy:"Link kopieren",in_copied:"Link kopiert ✓ – jetzt in Safari einfügen",in_chrome:"In Chrome öffnen",
+in_and_menu:"Tippe oben rechts auf <b>⋮</b> (Menü)",in_and_add:"Wähle <b>App installieren</b> oder <b>Zum Startbildschirm hinzufügen</b>",in_and_ok:"Mit <b>Installieren</b> bestätigen – fertig! 🎉",
+in_btn:"App installieren",in_one:"Ein Tipp – fertig.",in_desk:"Öffne diese Seite auf deinem Handy, um sie dort als App zu speichern.",
+in_done:"Die App ist installiert. 🎉",in_close:"Schließen"});
+Object.assign(I.en,{in_title:"Save as an app",in_kicker:"Always at hand – even offline",
+in_bar_t:"Save as an app",in_bar_s:"Always one tap away",in_bar_go:"Save",in_bar_how:"Show me",
+in_sh_t:"Add to your Home Screen",in_sh_s:"Then seating, rooms & schedule open with one tap – even without signal.",
+in_share_bar:"Tap <b>Share</b> in the bar at the bottom",in_share_dots:"Tap <b>⋯</b> at the bottom right, then <b>Share</b>",in_share_top:"Tap <b>Share</b> in the address bar at the top",
+in_add:"Scroll down a little and tap <b>Add to Home Screen</b>",in_ok:"Tap <b>Add</b> at the top right – done! 🎉",in_ok_ic:"Add",
+in_inapp:"This link is open inside another app (e.g. WhatsApp, Zalo, Instagram). Saving only works in the browser:",
+in_inapp_ios:"Tap <b>⋯</b> or <b>↗</b> and choose <b>Open in Safari</b>",in_inapp_then:"Then: <b>Share</b> → <b>Add to Home Screen</b>",
+in_copy:"Copy link",in_copied:"Link copied ✓ – now paste it into Safari",in_chrome:"Open in Chrome",
+in_and_menu:"Tap <b>⋮</b> (menu) at the top right",in_and_add:"Choose <b>Install app</b> or <b>Add to Home screen</b>",in_and_ok:"Confirm with <b>Install</b> – done! 🎉",
+in_btn:"Install app",in_one:"One tap – done.",in_desk:"Open this page on your phone to save it there as an app.",
+in_done:"The app is installed. 🎉",in_close:"Close"});
+Object.assign(I.vi,{in_title:"Lưu thành ứng dụng",in_kicker:"Luôn trong tầm tay – cả khi không có mạng",
+in_bar_t:"Lưu thành ứng dụng",in_bar_s:"Luôn chỉ cách một chạm",in_bar_go:"Lưu",in_bar_how:"Xem cách",
+in_sh_t:"Thêm vào màn hình chính",in_sh_s:"Sau đó mở sơ đồ chỗ ngồi, phòng & lịch trình chỉ với một chạm – cả khi không có mạng.",
+in_share_bar:"Chạm <b>Chia sẻ</b> ở thanh phía dưới",in_share_dots:"Chạm <b>⋯</b> ở góc dưới bên phải, rồi chạm <b>Chia sẻ</b>",in_share_top:"Chạm <b>Chia sẻ</b> trên thanh địa chỉ phía trên",
+in_add:"Kéo xuống một chút và chạm <b>Thêm vào MH chính</b>",in_ok:"Chạm <b>Thêm</b> ở góc trên bên phải – xong! 🎉",in_ok_ic:"Thêm",
+in_inapp:"Đường link đang mở trong một ứng dụng khác (vd. WhatsApp, Zalo, Instagram). Chỉ lưu được trong trình duyệt:",
+in_inapp_ios:"Chạm <b>⋯</b> hoặc <b>↗</b> và chọn <b>Mở trong Safari</b>",in_inapp_then:"Sau đó: <b>Chia sẻ</b> → <b>Thêm vào MH chính</b>",
+in_copy:"Sao chép link",in_copied:"Đã sao chép ✓ – dán vào Safari nhé",in_chrome:"Mở trong Chrome",
+in_and_menu:"Chạm <b>⋮</b> (menu) ở góc trên bên phải",in_and_add:"Chọn <b>Cài đặt ứng dụng</b> hoặc <b>Thêm vào màn hình chính</b>",in_and_ok:"Xác nhận bằng <b>Cài đặt</b> – xong! 🎉",
+in_btn:"Cài đặt ứng dụng",in_one:"Một chạm – xong.",in_desk:"Mở trang này trên điện thoại để lưu thành ứng dụng.",
+in_done:"Ứng dụng đã được cài đặt. 🎉",in_close:"Đóng"});
+const IC={share:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-1"/></svg>',
+dots:'<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
+kebab:'<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>',
+plus:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg>',
+safari:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="currentColor"/></svg>',
+phone:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></svg>'};
+const UA=navigator.userAgent;
+const PF=(()=>{const ios=/iphone|ipad|ipod/i.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
+  const and=/android/i.test(UA);const inapp=/FBAN|FBAV|FB_IAB|Instagram|Line\/|Zalo|MicroMessenger|musical_ly|TikTok|Snapchat|Twitter|LinkedInApp|GSA\//i.test(UA);
+  const other=/CriOS|FxiOS|EdgiOS|OPiOS/.test(UA);const v=+((UA.match(/Version\/(\d+)/)||[])[1]||0);
+  return {ios,and,inapp,other,safari26:ios&&!other&&v>=26,mobile:ios||and||matchMedia("(pointer:coarse)").matches}})();
+let deferred=null;
+const isApp=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const step=(txt,ic)=>`<li><span>${txt}</span>${ic?`<span class="ic">${ic}</span>`:""}</li>`;
+function guide(){const d=I[L];
+  if(isApp())return `<p class="center">${d.in_done}</p>`;
+  const head=`<div class="inhead"><img src="icon-192.png" alt=""><div><b>${d.in_sh_t}</b><small>${d.in_sh_s}</small></div></div>`;
+  if(deferred)return head+`<button type="button" class="ingo inbig" data-inst>${d.in_btn}</button><p class="innote">${d.in_one}</p>`;
+  if(PF.ios&&PF.inapp)return head+`<p class="innote" style="text-align:left">${d.in_inapp}</p><ol class="insteps">${step(d.in_inapp_ios,IC.safari)}${step(d.in_inapp_then,IC.share)}</ol><button type="button" class="btn" data-copy>${d.in_copy}</button>`;
+  if(PF.ios){const first=PF.other?step(d.in_share_top,IC.share):PF.safari26?step(d.in_share_dots,IC.dots):step(d.in_share_bar,IC.share);
+    return head+`<ol class="insteps">${first}${step(d.in_add,IC.plus)}${step(d.in_ok,d.in_ok_ic)}</ol>`}
+  if(PF.and&&PF.inapp){const u=location.href.replace(/^https?:\/\//,"");
+    return head+`<p class="innote" style="text-align:left">${d.in_inapp}</p><div class="inrow"><a class="btn solid" href="intent://${u}#Intent;scheme=https;package=com.android.chrome;end">${d.in_chrome}</a><button type="button" class="btn" data-copy>${d.in_copy}</button></div>`}
+  if(PF.and)return head+`<ol class="insteps">${step(d.in_and_menu,IC.kebab)}${step(d.in_and_add,IC.plus)}${step(d.in_and_ok)}</ol>`;
+  return `<p class="center">${d.in_desk}</p>`}
+function wire(root){root.querySelectorAll("[data-inst]").forEach(b=>b.onclick=doInstall);
+  root.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{const u=location.origin+location.pathname+(ME?"?g="+encodeURIComponent(slug(ME)):"");
+    try{await navigator.clipboard.writeText(u)}catch(e){const t=document.createElement("textarea");t.value=u;document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(x){}t.remove()}
+    b.textContent=I[L].in_copied})}
+async function doInstall(){if(!deferred){openSheet();return}const p=deferred;deferred=null;p.prompt();try{await p.userChoice}catch(e){}hideBar();renderInstall()}
+const sheet=document.getElementById("insheet"),bar=document.getElementById("inbar");
+function openSheet(){hideBar();document.getElementById("insheet-c").innerHTML=guide();wire(sheet);document.getElementById("insheet-close").textContent=I[L].in_close;sheet.hidden=false}
+sheet.querySelectorAll("[data-close]").forEach(e=>e.onclick=()=>sheet.hidden=true);
+addEventListener("keydown",e=>{if(e.key==="Escape")sheet.hidden=true});
+function hideBar(){bar.hidden=true}
+function barOk(){if(isApp()||!(PF.mobile||deferred))return false;
+  try{const t=+localStorage.getItem("inbar")||0;if(Date.now()-t<3*864e5)return false}catch(e){}
+  return document.getElementById("live").hidden}
+function showBar(){if(!barOk()||!sheet.hidden)return;bar.hidden=false;renderBar()}
+function renderBar(){const d=I[L];document.getElementById("inbar-t").textContent=d.in_bar_t;document.getElementById("inbar-s").textContent=d.in_bar_s;
+  document.getElementById("inbar-go").textContent=deferred?d.in_bar_go:d.in_bar_how}
+document.getElementById("inbar-go").onclick=()=>deferred?doInstall():openSheet();
+document.getElementById("inbar-x").onclick=()=>{hideBar();try{localStorage.setItem("inbar",Date.now())}catch(e){}};
+function renderInstall(){const c=document.getElementById("incard");c.innerHTML=guide();wire(c);renderBar();
+  if(!sheet.hidden){document.getElementById("insheet-c").innerHTML=guide();wire(sheet);document.getElementById("insheet-close").textContent=I[L].in_close}}
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;renderInstall();if(bar.hidden)setTimeout(showBar,1500)});
+addEventListener("appinstalled",()=>{deferred=null;hideBar();sheet.hidden=true;renderInstall()});
+setTimeout(showBar,3500);
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 
 // ---------- Spiel: Finde die Person ----------
