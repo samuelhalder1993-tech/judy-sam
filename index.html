@@ -536,16 +536,6 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px 16px;border
 <div class="card" id="gamecard"></div>
 </section>
 
-<section id="music">
-<h2 class="serif" data-t="mu_title"></h2>
-<p class="kicker" data-t="mu_kicker"></p>
-<div class="card">
-<label for="song" data-t="mu_label"></label>
-<input id="song" type="text" autocomplete="off">
-<button type="button" class="btn solid" id="songbtn" data-t="mu_btn"></button>
-</div>
-</section>
-
 <section id="install">
 <h2 class="serif" data-t="in_title"></h2>
 <p class="kicker" data-t="in_kicker"></p>
@@ -1615,9 +1605,6 @@ spA.addEventListener("ended",()=>{spOn=false;cancelAnimationFrame(spRAF);spLabel
 let spAuto=true;["wheel","touchstart","keydown"].forEach(ev=>addEventListener(ev,e=>{if(spOn&&!(e.target.closest&&e.target.closest("#spbtn"))){spAuto=false;cancelAnimationFrame(spRAF)}},{passive:true}));
 document.addEventListener("visibilitychange",()=>{if(document.hidden)spStop()});
 
-// ---------- Musikwunsch ----------
-document.getElementById("songbtn").onclick=()=>{const v=document.getElementById("song").value.trim();if(!v)return document.getElementById("song").focus();
-  window.open(`https://wa.me/${SONG_TO}?text=${encodeURIComponent(I[L].mu_msg+v+(ME?" ("+ME+")":""))}`,"_blank","noopener")};
 
 // ---------- App installieren ----------
 let deferred=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;renderInstall()});
