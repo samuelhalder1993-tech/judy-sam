@@ -1,0 +1,26 @@
+{
+  "name": "Judy & Sam · 01.01.2027",
+  "short_name": "Judy & Sam",
+  "description": "Hochzeit von Judy & Sam – Sitzplatz, Ablauf, Anreise, Fotos",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF7F2",
+  "theme_color": "#FAF7F2",
+  "lang": "de",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

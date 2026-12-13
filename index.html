@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF7F2">
+<title>Judy & Sam · 01.01.2027</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Judy & Sam">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FAF7F2;--card:#FFFFFF;--ink:#3B3430;--muted:#6E625A;--line:#E9E1D7;--sand:#E8DFD3;--taupe:#8C7A6B;--deep:#5C4B3F}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Jost,-apple-system,"Segoe UI",sans-serif;font-weight:400;line-height:1.5}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+main{max-width:520px;margin:0 auto;padding:0 20px 64px}
+nav.lang{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:6px;padding:10px;background:rgba(250,247,242,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.lang button{font:inherit;font-size:13px;letter-spacing:.12em;padding:8px 14px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+nav.lang button[aria-pressed="true"]{background:var(--deep);border-color:var(--deep);color:#fff}
+.hero{text-align:center;padding:56px 0 36px}
+.mono{width:96px;height:96px;margin:0 auto 22px;border:1px solid var(--taupe);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;color:var(--deep);letter-spacing:.06em}
+.eyebrow{margin:0;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--taupe)}
+.hero h1{margin:10px 0 6px;font-weight:400;font-size:58px;line-height:1}
+.hero .date{font-size:24px;font-style:italic;color:var(--muted);margin:0}
+.hero .place{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:28px 0 0}
+.count div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 4px}
+.count b{display:block;font-family:"Cormorant Garamond",serif;font-size:32px;font-weight:500;line-height:1.1}
+.count span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.jump{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:28px 0 0}
+.jump a{font-size:13px;color:var(--deep);text-decoration:none;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+section{padding:36px 0;border-top:1px solid var(--line)}
+section h2{margin:0 0 4px;text-align:center;font-weight:400;font-size:36px}
+section .kicker{margin:0 0 22px;text-align:center;font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--taupe)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+label{display:block;font-size:14px;margin-bottom:8px;color:var(--muted)}
+select{width:100%;font:inherit;font-size:18px;padding:14px 16px;border:1px solid #CFC3B5;border-radius:12px;background:#fff;color:var(--ink)}
+select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+#result{margin-top:16px;display:none;text-align:center}
+#result .name{font-family:"Cormorant Garamond",serif;font-size:34px;margin:0}
+.big{display:flex;justify-content:center;gap:32px;margin:14px 0 4px}
+.big span{display:block;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.big b{font-family:"Cormorant Garamond",serif;font-size:44px;font-weight:500;color:var(--deep);line-height:1}
+.nb{font-size:15px;color:var(--muted);margin:12px 0 0}
+.nb b{color:var(--ink);font-weight:500}
+.map{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.blk{width:72%;text-align:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:8px;border-radius:8px;background:var(--sand);color:var(--deep)}
+.tables{display:flex;gap:28px}
+.t{display:grid;grid-template-columns:repeat(3,14px);gap:3px}
+.t i{width:14px;height:12px;border-radius:3px;background:var(--line)}
+.t i.bar{background:#D9CCBC;border-radius:0}
+.t i.me{background:var(--deep);box-shadow:0 0 0 3px rgba(92,75,63,.25)}
+.tl{text-align:center;font-size:12px;color:var(--muted);margin-top:4px}
+.btn{display:block;width:100%;margin-top:16px;padding:14px;font:inherit;font-size:15px;text-align:center;text-decoration:none;border-radius:12px;border:1px solid var(--deep);background:transparent;color:var(--deep);cursor:pointer}
+.btn.solid{background:var(--deep);color:#fff}
+#all:not([hidden]){margin-top:18px;display:flex;flex-direction:column;gap:20px}
+#all h3{margin:0 0 8px;text-align:center;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:24px}
+.full{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.full button{all:unset;cursor:pointer;padding:9px 10px;font-size:15px;border-bottom:1px solid #F3EEE8;min-height:20px}
+.full button.l{text-align:right}
+.full button:focus-visible{outline:2px solid var(--deep);outline-offset:-2px}
+.full span{display:flex;align-items:center;justify-content:center;background:var(--sand);color:var(--deep);font-size:13px;font-weight:500;border-bottom:1px solid #EFE7DC}
+.full .me{background:#F3EDE5;font-weight:500}
+.hint{text-align:center;font-size:12px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin:0}
+.tl-list{list-style:none;margin:0;padding:0;position:relative}
+.tl-list:before{content:"";position:absolute;left:62px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.tl-list li{display:grid;grid-template-columns:52px 1fr;gap:22px;padding:10px 0;position:relative}
+.tl-list li:after{content:"";position:absolute;left:58px;top:20px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1px solid var(--taupe)}
+.tl-list time{font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--deep);text-align:right;line-height:1.3}
+.tl-list strong{display:block;font-weight:500}
+.tl-list small{color:var(--muted);font-size:14px}
+.tl-list li.done time,.tl-list li.done strong,.tl-list li.done small{opacity:.45}
+.tl-list li.done strong{text-decoration:line-through;text-decoration-color:var(--taupe)}
+.tl-list li.done:after{background:var(--taupe);border-color:var(--taupe)}
+.tl-list li.now:after{background:var(--deep);border-color:var(--deep);box-shadow:0 0 0 5px rgba(92,75,63,.18);animation:pulse 2s infinite}
+.tl-list li.now{background:#F3EDE5;border-radius:12px;margin:0 -10px;padding:10px}
+.tl-list li.now:after{left:68px}
+.badge{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:999px;background:var(--deep);color:#fff;font-size:11px;letter-spacing:.1em;text-transform:uppercase;vertical-align:2px}
+.badge.next{background:transparent;color:var(--deep);border:1px solid var(--deep)}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(92,75,63,0)}}
+@media (prefers-reduced-motion:reduce){.tl-list li.now:after{animation:none}}
+.maplink{display:inline-block;margin-top:6px;padding:8px 14px;font-size:14px;color:var(--deep);text-decoration:none;border:1px solid var(--deep);border-radius:999px}
+.contacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.wa{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 6px;min-height:44px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--deep);text-decoration:none;text-align:center}
+.wa span{display:flex;flex-direction:column}
+.wa b{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:500;color:var(--ink)}
+.wa small{font-size:12px;color:var(--muted);letter-spacing:.08em}
+.swatches{display:flex;justify-content:center;gap:12px;margin:18px 0 6px}
+.swatches i{width:44px;height:44px;border-radius:50%;border:1px solid var(--line)}
+p.center{text-align:center;margin:0}
+.info{display:flex;flex-direction:column;gap:12px}
+.info .card h3{margin:0 0 4px;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:24px}
+.info .card p{margin:0;color:var(--muted);font-size:15px}
+.drinks{display:flex;flex-direction:column;gap:8px;margin:14px 0 0;padding:0;list-style:none;text-align:center}
+.drinks li{font-family:"Cormorant Garamond",serif;font-size:22px}
+#install{margin:22px 0 0;padding:14px 16px;text-align:center;font-size:14px;color:var(--muted)}
+#install b{color:var(--ink);font-weight:500}
+#install .btn{margin-top:10px}
+footer{text-align:center;padding-top:28px;color:var(--muted);font-size:14px}
+footer .serif{font-size:28px;color:var(--ink)}
+</style>
+</head>
+<body>
+<nav class="lang" aria-label="Sprache / Language / Ngôn ngữ">
+<button type="button" data-lang="de">DE</button>
+<button type="button" data-lang="en">EN</button>
+<button type="button" data-lang="vi">VI</button>
+</nav>
+<main>
+<header class="hero">
+<div class="mono serif" aria-hidden="true">J&thinsp;S</div>
+<p class="eyebrow" data-t="invite"></p>
+<h1 class="serif">Judy &amp; Sam</h1>
+<p class="date serif" data-t="date"></p>
+<p class="place">Terracotta Hotel &amp; Resort · Đà Lạt</p>
+<div class="count" aria-live="off">
+<div><b id="cd-d">–</b><span data-t="days"></span></div>
+<div><b id="cd-h">–</b><span data-t="hours"></span></div>
+<div><b id="cd-m">–</b><span data-t="mins"></span></div>
+<div><b id="cd-s">–</b><span data-t="secs"></span></div>
+</div>
+<div class="jump">
+<a href="#seat" data-t="nav_seat"></a><a href="#program" data-t="nav_prog"></a><a href="#venue" data-t="nav_venue"></a><a href="#photos" data-t="nav_ph"></a><a href="#quiz" data-t="nav_quiz"></a><a href="#contact" data-t="nav_ct"></a>
+</div>
+<div id="install" class="card" hidden><b data-t="inst_h"></b><br><span id="inst-t"></span><button id="inst-btn" class="btn solid" type="button" hidden data-t="inst_btn"></button></div>
+</header>
+
+<section id="seat">
+<h2 class="serif" data-t="seat_title"></h2>
+<p class="kicker" data-t="seat_kicker"></p>
+<div class="card">
+<label for="q" data-t="pick_label"></label>
+<select id="q"><option value="" data-t="pick"></option></select>
+<div id="result"></div>
+<button id="allbtn" class="btn" type="button" aria-expanded="false"></button>
+<div id="all" hidden></div>
+</div>
+</section>
+
+<section id="program">
+<h2 class="serif" data-t="prog_title"></h2>
+<p class="kicker" data-t="prog_kicker"></p>
+<ol class="tl-list" id="prog"></ol>
+</section>
+
+<section id="dress">
+<h2 class="serif" data-t="dress_title"></h2>
+<p class="kicker">Dress code</p>
+<div class="swatches" aria-hidden="true"><i style="background:#F4EFE7"></i><i style="background:#E6DACB"></i><i style="background:#CDBBA7"></i><i style="background:#A89584"></i><i style="background:#7E6E62"></i></div>
+<p class="center" data-t="dress_text"></p>
+</section>
+
+<section id="venue">
+<h2 class="serif" data-t="venue_title"></h2>
+<p class="kicker">Terracotta Hotel &amp; Resort</p>
+<div class="info">
+<div class="card"><h3 data-t="where"></h3><p data-t="venue_text"></p>
+<a class="btn solid" href="https://www.google.com/maps/search/?api=1&query=Terracotta+Hotel+%26+Resort+Dalat" target="_blank" rel="noopener" data-t="directions"></a></div>
+<div class="card"><h3 data-t="club_h"></h3><p data-t="club_t"></p>
+<a class="btn" href="https://maps.app.goo.gl/QPr6c2sn5iL4z8t38" target="_blank" rel="noopener" data-t="club_btn"></a></div>
+<div class="card"><h3 data-t="stay_h"></h3><p data-t="stay_t"></p></div>
+<div class="card"><h3 data-t="bus_h"></h3><p data-t="bus_t"></p></div>
+<div class="card"><h3 data-t="nye_h"></h3><p data-t="nye_t"></p></div>
+</div>
+</section>
+
+<section id="photos">
+<h2 class="serif" data-t="ph_title"></h2>
+<p class="kicker" data-t="ph_kicker"></p>
+<div class="card">
+<p class="center" data-t="ph_text"></p>
+<a class="btn solid" href="https://drive.google.com/drive/folders/1EKYOVlwyLWOUQlUkv5hF1-8E8_6UeaG7" target="_blank" rel="noopener" data-t="ph_btn"></a>
+</div>
+</section>
+
+<section id="quiz">
+<h2 class="serif" data-t="quiz_title"></h2>
+<p class="kicker" data-t="quiz_kicker"></p>
+<div class="card">
+<p class="center" data-t="quiz_text"></p>
+<ul class="drinks"><li>No. 1 · Little Sunshine</li><li>No. 2 · Bubbles &amp; Vows</li><li>No. 3 · The Last Hunt</li></ul>
+<a class="btn solid" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAMAALVxjlZUNjEzQ04zSU1CUDRTQVcxM1VQSzBRRE5CSy4u" target="_blank" rel="noopener" data-t="quiz_btn"></a>
+</div>
+</section>
+
+<section id="contact">
+<h2 class="serif" data-t="ct_title"></h2>
+<p class="kicker" data-t="ct_kicker"></p>
+<div class="contacts">
+<a class="wa" href="https://wa.me/491788387628" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .9a4 4 0 0 1-2.2-2.2l.9-1-1-2z"/></svg><span><b>Sam</b><small>WhatsApp</small></span></a>
+<a class="wa" href="https://wa.me/4915237230666" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .9a4 4 0 0 1-2.2-2.2l.9-1-1-2z"/></svg><span><b>Judy</b><small>WhatsApp</small></span></a>
+<a class="wa" href="https://wa.me/4915787404161" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .9a4 4 0 0 1-2.2-2.2l.9-1-1-2z"/></svg><span><b>David</b><small>WhatsApp</small></span></a>
+</div>
+</section>
+
+<footer>
+<p class="serif">Judy &amp; Sam</p>
+<p data-t="footer"></p>
+</footer>
+</main>
+
+<script>
+const I={
+de:{invite:"Wir heiraten",date:"Freitag, 1. Januar 2027",days:"Tage",hours:"Std.",mins:"Min.",secs:"Sek.",nav_seat:"Sitzplatz",nav_prog:"Ablauf",nav_venue:"Anreise",nav_quiz:"Drink-Quiz",
+seat_title:"Dein Platz",seat_kicker:"Finde deinen Sitzplatz",pick_label:"Wähle deinen Namen",pick:"– Name wählen –",all_show:"Alle Gäste anzeigen",all_hide:"Liste ausblenden",
+table:"Tafel",seatno:"Platz",across:"Gegenüber",next:"Neben dir",stage:"Bühne",couple:"Brautpaar",
+prog_title:"Ablauf",prog_kicker:"1. Januar 2027",
+p:[["Empfang","Ankommen & anstoßen"],["Trauung","Ehegelübde & Ringtausch"],["Fotos & Aktivitäten",""],["Abendessen","mit Spielen & Reden"],["Anschneiden der Torte",""],["Eröffnungstanz",""],["Eröffnung der Tanzfläche",""],["After Party","im Club La Tulipe Rouge · Open End …"]],
+now_l:"Jetzt",next_l:"Gleich",dress_title:"Dresscode",dress_text:"Bitte in sanften, neutralen Farbtönen – Creme, Sand, Beige, Taupe.",
+venue_title:"Location",where:"Wo wir feiern",venue_text:"Terracotta Hotel & Resort, Đà Lạt – eine Villa auf einer Halbinsel direkt am Tuyền-Lâm-See, ca. 6 km vom Zentrum entfernt.",directions:"Route in Google Maps",
+stay_h:"Übernachtung",stay_t:"Für den Hochzeitstag ist eine Unterkunft für euch organisiert.",bus_h:"Anreise",bus_t:"Ab Ho-Chi-Minh-Stadt fährt ein Bus nach Đà Lạt für euch.",
+club_h:"After Party",club_t:"Ab 22:00 Uhr feiern wir weiter im La Tulipe Rouge, einer Hip-Hop-Bar in Đà Lạt.",club_btn:"Route zum Club",nye_h:"Silvester",nye_t:"Am 31.12.2026 feiern wir mit einem Gala-Dinner und Countdown ins neue Jahr – ihr seid herzlich eingeladen!",
+nav_ph:"Fotos",ph_title:"Eure Fotos",ph_kicker:"Teilt eure Momente",ph_text:"Ladet eure schönsten Bilder und Videos in unser gemeinsames Album hoch – und schaut, was die anderen festgehalten haben.",ph_btn:"Zum Fotoalbum",quiz_title:"Drink-Quiz",quiz_kicker:"Mitmachen & gewinnen",quiz_text:"Probiere die drei Drinks, errate je zwei Zutaten und für wen der Drink steht. Die Auflösung gibt's zum Dessert.",quiz_btn:"Zum Quiz",
+nav_ct:"Kontakt",ct_title:"Kontakt",ct_kicker:"Fragen? Schreib uns",footer:"Wir freuen uns auf euch!",
+inst_h:"Als App speichern",inst_ios:"Tippe unten auf „Teilen“ und dann auf „Zum Home-Bildschirm“.",inst_and:"Speichere die Seite als App auf deinem Handy – funktioniert dann auch offline.",inst_btn:"App installieren"},
+en:{invite:"We're getting married",date:"Friday, 1 January 2027",days:"Days",hours:"Hours",mins:"Min",secs:"Sec",nav_seat:"Seat",nav_prog:"Schedule",nav_venue:"Venue",nav_quiz:"Drink quiz",
+seat_title:"Your Seat",seat_kicker:"Find your place",pick_label:"Choose your name",pick:"– Choose name –",all_show:"Show all guests",all_hide:"Hide list",
+table:"Table",seatno:"Seat",across:"Opposite",next:"Next to you",stage:"Stage",couple:"Bride & Groom",
+prog_title:"Schedule",prog_kicker:"1 January 2027",
+p:[["Welcome","Arrival & drinks"],["Wedding Ceremony","Vows & exchange of rings"],["Photos & Activities",""],["Dinner","with games & speeches"],["Cake Cutting",""],["First Dance",""],["Opening Dance Floor",""],["After Party","at La Tulipe Rouge club · open end …"]],
+now_l:"Now",next_l:"Up next",dress_title:"Dress Code",dress_text:"Please dress in soft neutral colours – cream, sand, beige, taupe.",
+venue_title:"Venue",where:"Where we celebrate",venue_text:"Terracotta Hotel & Resort, Đà Lạt – a lakeside villa on a peninsula by Tuyen Lam Lake, about 6 km from the city centre.",directions:"Get directions",
+stay_h:"Accommodation",stay_t:"Accommodation is provided for you on the wedding day.",bus_h:"Getting there",bus_t:"A bus from Ho Chi Minh City to Đà Lạt is provided.",
+club_h:"After Party",club_t:"From 22:00 the party continues at La Tulipe Rouge, a hip-hop bar in Đà Lạt.",club_btn:"Directions to the club",nye_h:"New Year's Eve",nye_t:"On 31 Dec 2026 we celebrate with a gala dinner and countdown – you're warmly invited!",
+nav_ph:"Photos",ph_title:"Your Photos",ph_kicker:"Share your moments",ph_text:"Upload your favourite photos and videos to our shared album – and see what everyone else captured.",ph_btn:"Open photo album",quiz_title:"Drink Quiz",quiz_kicker:"Play & win",quiz_text:"Taste the three drinks, guess two ingredients each and who the drink stands for. Answers revealed at dessert.",quiz_btn:"Go to quiz",
+nav_ct:"Contact",ct_title:"Contact",ct_kicker:"Questions? Message us",footer:"We can't wait to celebrate with you!",
+inst_h:"Save as app",inst_ios:"Tap “Share” below, then “Add to Home Screen”.",inst_and:"Save this page as an app on your phone – it then works offline too.",inst_btn:"Install app"},
+vi:{invite:"Chúng mình kết hôn",date:"Thứ Sáu, ngày 1 tháng 1 năm 2027",days:"Ngày",hours:"Giờ",mins:"Phút",secs:"Giây",nav_seat:"Chỗ ngồi",nav_prog:"Chương trình",nav_venue:"Địa điểm",nav_quiz:"Đố vui",
+seat_title:"Chỗ ngồi",seat_kicker:"Tìm chỗ ngồi của bạn",pick_label:"Chọn tên của bạn",pick:"– Chọn tên –",all_show:"Xem tất cả khách",all_hide:"Ẩn danh sách",
+table:"Bàn",seatno:"Ghế",across:"Đối diện",next:"Bên cạnh",stage:"Sân khấu",couple:"Cô dâu & Chú rể",
+prog_title:"Chương trình",prog_kicker:"Ngày 1 tháng 1 năm 2027",
+p:[["Đón khách","Chào đón & nâng ly"],["Lễ cưới","Trao lời thề & nhẫn cưới"],["Chụp ảnh & hoạt động",""],["Tiệc tối","cùng trò chơi & phát biểu"],["Cắt bánh cưới",""],["Điệu nhảy đầu tiên",""],["Mở màn sàn nhảy",""],["After Party","tại club La Tulipe Rouge · đến khuya …"]],
+now_l:"Đang diễn ra",next_l:"Sắp tới",dress_title:"Trang phục",dress_text:"Vui lòng mặc tông màu nhẹ nhàng, trung tính – kem, cát, be, nâu nhạt.",
+venue_title:"Địa điểm",where:"Nơi tổ chức",venue_text:"Terracotta Hotel & Resort, Đà Lạt – biệt thự trên bán đảo bên hồ Tuyền Lâm, cách trung tâm khoảng 6 km.",directions:"Chỉ đường",
+stay_h:"Chỗ ở",stay_t:"Chỗ ở trong ngày cưới đã được chuẩn bị cho bạn.",bus_h:"Di chuyển",bus_t:"Có xe buýt đưa đón từ TP. Hồ Chí Minh đến Đà Lạt.",
+club_h:"After Party",club_t:"Từ 22:00, tiệc tiếp tục tại La Tulipe Rouge – quán bar hip-hop ở Đà Lạt.",club_btn:"Chỉ đường đến club",nye_h:"Đêm Giao thừa",nye_t:"Ngày 31/12/2026 chúng mình có tiệc gala và đếm ngược chào năm mới – rất mong bạn đến chung vui!",
+nav_ph:"Ảnh",ph_title:"Ảnh của bạn",ph_kicker:"Chia sẻ khoảnh khắc",ph_text:"Hãy tải lên những bức ảnh và video đẹp nhất vào album chung – và xem những khoảnh khắc mọi người đã ghi lại.",ph_btn:"Mở album ảnh",quiz_title:"Đố vui đồ uống",quiz_kicker:"Chơi & nhận quà",quiz_text:"Thử ba ly đồ uống, đoán hai thành phần của mỗi ly và ly đó dành cho ai. Đáp án công bố khi tráng miệng.",quiz_btn:"Tham gia đố vui",
+nav_ct:"Liên hệ",ct_title:"Liên hệ",ct_kicker:"Có câu hỏi? Nhắn cho chúng mình",footer:"Rất mong được đón tiếp bạn!",
+inst_h:"Lưu thành ứng dụng",inst_ios:"Nhấn nút “Chia sẻ” bên dưới, rồi chọn “Thêm vào MH chính”.",inst_and:"Lưu trang này thành ứng dụng trên điện thoại – dùng được cả khi không có mạng.",inst_btn:"Cài đặt ứng dụng"}};
+const TIMES=["14:30","15:00","16:00","17:30","19:00","19:30","20:00","22:00"];
+
+const T1=[["Soni","Sara"],["My","Hazu"],["Thanh +1","Sang"],["Thanh7,5","Thu"],["Jimmy","Hanh"],["Thao","Thao HN"],["Mit","Khoi Pham"],["Bo","Viet"],["Bap","Tran"],["RB","By"],["Mo Ut","Duong 4"],["Cau Ut","Di 4"],["Quang","Di 5"],["Trinh","Kien"],["Me Yen","Di Suong"],["Cha Hau","Di Sen"]];
+const T2=[["Duy","Leia"],["Trung","Khoa vo"],["Viky","Khoa"],["Clara","Idir"],["Henry","Tracy"],["Leo","QA"],["Feli","Shawn"],["Jan","Vincent"],["Nina","Melli"],["Lena","Caro"],["Dennis","Tobi"],["Basti","Kai"],["Salo","David"],["Inge","Jonas"],["Claire","Martin"],["Joey","Stephie"]];
+const G=[];
+[[T1,1],[T2,2]].forEach(([t,n])=>t.forEach((r,i)=>r.forEach((name,side)=>G.push({name,table:n,seat:16-i,row:i,side}))));
+const TT=n=>n===1?T1:T2;
+
+let L="de",cur=null;
+try{const s=localStorage.getItem("lang");if(s&&I[s])L=s;else if((navigator.language||"").startsWith("vi"))L="vi";else if(!(navigator.language||"").startsWith("de"))L="en"}catch(e){}
+
+const q=document.getElementById("q"),res=document.getElementById("result"),all=document.getElementById("all"),allbtn=document.getElementById("allbtn");
+G.map((g,i)=>[g.name,i]).sort((a,b)=>a[0].localeCompare(b[0],"de")).forEach(([n,i])=>q.add(new Option(n,i)));
+
+function show(g){
+  const d=I[L],t=TT(g.table),across=t[g.row][1-g.side];
+  const nb=[t[g.row-1]?.[g.side],t[g.row+1]?.[g.side]].filter(Boolean);
+  let map="";
+  for(const n of [1,2]){let c="";for(let i=0;i<16;i++)for(let s=0;s<3;s++){const me=(n===g.table&&i===g.row&&((s===0&&g.side===0)||(s===2&&g.side===1)))?" me":"";c+=`<i class="${s===1?"bar":""}${me}"></i>`}
+    map+=`<div><div class="t">${c}</div><div class="tl">${d.table} ${n}</div></div>`}
+  res.innerHTML=`<p class="name">${g.name}</p>
+  <div class="big"><div><span>${d.table}</span><b>${g.table}</b></div><div><span>${d.seatno}</span><b>${g.seat}</b></div></div>
+  <p class="nb">${d.across}: <b>${across}</b><br>${d.next}: <b>${nb.join(", ")}</b></p>
+  <div class="map"><div class="blk">${d.stage}</div><div class="tables">${map}</div><div class="blk">${d.couple}</div></div>`;
+  res.style.display="block";
+}
+function renderAll(){
+  const d=I[L];let h=`<p class="hint">↑ ${d.stage}</p>`;
+  for(const n of [1,2]){let c="";G.forEach((g,i)=>{if(g.table!==n||g.side!==0)return;
+    c+=`<button class="l${cur===i?" me":""}" data-i="${i}">${g.name}</button><span>${g.seat}</span><button class="${cur===i+1?"me":""}" data-i="${i+1}">${G[i+1].name}</button>`});
+    h+=`<div><h3>${d.table} ${n}</h3><div class="full">${c}</div></div>`}
+  all.innerHTML=h+`<p class="hint">↓ ${d.couple}</p>`;
+}
+// Zeitpunkte in Vietnam-Zeit (UTC+7), egal welche Zeitzone das Handy hat
+const START=TIMES.map(t=>new Date(`2027-01-01T${t}:00+07:00`).getTime());
+const END=new Date("2027-01-02T04:00:00+07:00").getTime();
+const TEST=(()=>{try{const t=new URLSearchParams(location.search).get("t");return t?new Date(t+(/[+Z]/.test(t.slice(10))?"":"+07:00")).getTime()-Date.now():0}catch(e){return 0}})();
+const now=()=>Date.now()+TEST;
+function renderProg(){
+  const d=I[L],n=now();
+  const cur=START.findLastIndex((t,i)=>n>=t&&n<(START[i+1]??END));
+  const nxt=n<END?START.findIndex(t=>t>n):-1;
+  document.getElementById("prog").innerHTML=d.p.map((x,i)=>{
+    const end=START[i+1]??END,st=n>=end?"done":i===cur?"now":"";
+    const b=i===cur?`<span class="badge">${d.now_l}</span>`:i===nxt&&n>=START[0]-3600000?`<span class="badge next">${d.next_l}</span>`:"";
+    return `<li class="${st}"${i===cur?' aria-current="step"':""}><time>${TIMES[i]}</time><div><strong>${x[0]}${b}</strong>${x[1]?`<small>${x[1]}</small>`:""}${i===7?`<a class="maplink" href="https://maps.app.goo.gl/QPr6c2sn5iL4z8t38" target="_blank" rel="noopener">📍 ${d.club_btn}</a>`:""}</div></li>`}).join("");
+}
+setInterval(renderProg,30000);
+function apply(){
+  const d=I[L];document.documentElement.lang=L;
+  document.querySelectorAll("[data-t]").forEach(el=>{const v=d[el.dataset.t];if(typeof v==="string")el.textContent=v});
+  document.querySelectorAll("nav.lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===L));
+  renderProg();
+  allbtn.textContent=all.hidden?d.all_show:d.all_hide;
+  if(cur!==null)show(G[cur]);if(!all.hidden)renderAll();
+}
+document.querySelectorAll("nav.lang button").forEach(b=>b.addEventListener("click",()=>{L=b.dataset.lang;try{localStorage.setItem("lang",L)}catch(e){}apply()}));
+q.addEventListener("change",()=>{cur=q.value===""?null:+q.value;cur===null?res.style.display="none":show(G[cur]);if(!all.hidden)renderAll()});
+all.addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;cur=+b.dataset.i;q.value=String(cur);show(G[cur]);renderAll();document.getElementById("seat").scrollIntoView({behavior:"smooth"})});
+allbtn.addEventListener("click",()=>{all.hidden=!all.hidden;allbtn.setAttribute("aria-expanded",!all.hidden);allbtn.textContent=all.hidden?I[L].all_show:I[L].all_hide;if(!all.hidden)renderAll()});
+
+const target=new Date("2027-01-01T14:30:00+07:00").getTime();
+function tick(){let s=Math.max(0,Math.floor((target-now())/1000));
+  const v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];
+  ["d","h","m","s"].forEach((k,i)=>document.getElementById("cd-"+k).textContent=String(v[i]).padStart(k==="d"?1:2,"0"))}
+tick();setInterval(tick,1000);
+
+// App-Installation (PWA)
+const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const inst=document.getElementById("install"),instBtn=document.getElementById("inst-btn"),instT=document.getElementById("inst-t");
+let deferred=null;
+function instText(){instT.textContent=ios?I[L].inst_ios:I[L].inst_and}
+if(!standalone&&ios){inst.hidden=false}
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;if(!standalone){inst.hidden=false;instBtn.hidden=false}});
+instBtn.addEventListener("click",async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;inst.hidden=true});
+addEventListener("appinstalled",()=>{inst.hidden=true});
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+const _apply=apply;apply=function(){_apply();instText()};
+apply();
+</script>
+</body>
+</html>
