@@ -231,6 +231,8 @@ section h2{font-size:44px;font-style:italic;font-weight:400}
 .story li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
 .story img{display:block;width:calc(100% + 32px);margin:-16px -16px 14px;max-height:380px;object-fit:cover;border-radius:16px 16px 0 0}
 .story li{overflow:hidden}
+.story .duo{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:-16px -16px 14px}
+.story .duo img{width:100%;height:220px;margin:0;object-fit:cover;border-radius:0}
 .story time{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--deep)}
 .story strong{display:block;font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:500;margin:4px 0}
 .story p{margin:0;color:var(--muted);font-size:15px}
@@ -1326,6 +1328,7 @@ const STORY=[
 },
 {
 "date": "Januar 2025",
+"imgs": ["img/story-wg.jpg", "img/story-wohnung.jpg"],
 "de": [
 "Zurück in München",
 "Erst wohnen Sam und Judy zusammen in Judys WG-Zimmer – dann ziehen sie in ihre gemeinsame Wohnung in München."
@@ -1502,7 +1505,7 @@ document.getElementById("phrlist").addEventListener("click",e=>{const b=e.target
 
 // ---------- Geschichte ----------
 function renderStory(){const sec=document.getElementById("story");if(!STORY.length){sec.hidden=true;return}sec.hidden=false;
-  document.getElementById("storylist").innerHTML=STORY.map(s=>{const x=s[L]||s.de||s.en;return `<li>${s.img?`<img src="${s.img}" alt="${x[0]}" loading="lazy">`:""}<time>${s.date}</time><strong>${x[0]}</strong><p>${x[1]||""}</p></li>`}).join("")}
+  document.getElementById("storylist").innerHTML=STORY.map(s=>{const x=s[L]||s.de||s.en;return `<li>${s.img?`<img src="${s.img}" alt="${x[0]}" loading="lazy">`:""}${s.imgs?`<div class="duo">${s.imgs.map(u=>`<img src="${u}" alt="${x[0]}" loading="lazy">`).join("")}</div>`:""}<time>${s.date}</time><strong>${x[0]}</strong><p>${x[1]||""}</p></li>`}).join("")}
 
 // ---------- Musikwunsch ----------
 document.getElementById("songbtn").onclick=()=>{const v=document.getElementById("song").value.trim();if(!v)return document.getElementById("song").focus();
