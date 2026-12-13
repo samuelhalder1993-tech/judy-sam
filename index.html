@@ -195,9 +195,9 @@ section h2{font-size:44px;font-style:italic;font-weight:400}
 .mapwrap.zoom{overflow:auto}.mapwrap.zoom .mapin{width:200%}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:10px 0 0;padding:0;list-style:none;font-size:12px;color:var(--muted)}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.villa{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 12px}
+.villa[hidden]{display:none}.villa{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 12px}
 .villa h3{margin:0 0 10px;text-align:center;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:22px}
-.floor{border-top:1px solid var(--line);padding:10px 0}
+.floor{border-top:1px solid var(--line);padding:10px 0}.floor:last-child{padding-bottom:0}
 .floor.on .fh strong{color:var(--deep)}
 .fh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
 .fh strong{font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}.fh small{font-size:12px;color:var(--muted)}
@@ -269,6 +269,25 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px 16px;border
 .pb.on{background:var(--deep);color:#fff}
 .plegend{display:flex;gap:10px;justify-content:center;margin:10px 0 0;font-size:12px}
 .lg{padding:3px 8px;border-radius:6px}.lg.me{background:var(--deep);color:#fff}.lg.nbh{background:var(--sand);color:var(--ink)}
+
+/* Karte: kräftiger für Handy */
+.lakebg{fill:#9DC2C9}.land{fill:#D6DEC0;stroke:#8FB0A8;stroke-width:6}
+.lakelabel{fill:#2F5960;font-weight:600}
+.tree{fill:#5F8455}
+.road path{stroke:#FFFFFF;stroke-width:16}
+.square{fill:#EBC0AC;stroke:#B9826C;stroke-width:2.5}.sqlabel{fill:#7E2F2D;font-weight:700}
+.plaza{fill:#C9B8A2}
+.bld rect{stroke-width:3}
+.bld text{fill:#2A1E1C;font-weight:700}
+.ours rect{fill:#FFFFFF;stroke:#93403E}
+.oth rect{fill:#B9AEA2;stroke:#7D7064}.oth text{fill:#2F2722}
+.fac rect{fill:#EFC5B4;stroke:#A0584A}.split{stroke:#A0584A;stroke-width:2}
+.roof{fill:#EFC5B4;stroke:#93403E;stroke-width:2.5}.roofline{stroke:#C98E82;stroke-width:2}.bld .sub{fill:#4A302C;font-weight:600}
+.wed rect{fill:#EFC5B4;stroke:#A0584A}.arch{stroke:#7E2F2D;stroke-width:3}.dots{fill:#A0584A}
+.wedlabel{fill:#7E2F2D;font-weight:700}
+.gate path{fill:#7E2F2D}
+.pk rect{fill:#2F5C8C}
+.bld.on rect,.bld.on .roof{fill:#93403E;stroke:#5E2523}.bld.on text,.bld.on .sub{fill:#fff}
 </style>
 </head>
 <body>
@@ -427,7 +446,7 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px 16px;border
 <g class="pk"><rect x="306" y="532" width="24" height="24" rx="4"/><text x="318" y="550" text-anchor="middle">P</text><rect x="620" y="592" width="24" height="24" rx="4"/><text x="632" y="610" text-anchor="middle">P</text><rect x="842" y="666" width="24" height="24" rx="4"/><text x="854" y="684" text-anchor="middle">P</text></g>
 </svg>
 </div></div>
-<ul class="legend"><li><i style="background:#FFFBF8;border:3px solid #A95452"></i><span data-t="lg_lake"></span></li><li><i style="background:#FFFBF8;border:2px solid #A95452;border-top:4px solid #F6E3DA"></i><span data-t="lg_ours"></span></li><li><i style="background:#F6E3DA;border:2px solid #C98E82"></i><span data-t="lg_fac"></span></li><li><i style="background:#DDD6CE"></i><span data-t="lg_oth"></span></li><li><i style="background:#5B7FA6"></i><span data-t="lg_pk"></span></li></ul>
+<ul class="legend"><li><i style="background:#FFFFFF;border:3px solid #93403E"></i><span data-t="lg_lake"></span></li><li><i style="background:#FFFFFF;border:2px solid #93403E;border-top:4px solid #EFC5B4"></i><span data-t="lg_ours"></span></li><li><i style="background:#EFC5B4;border:2px solid #A0584A"></i><span data-t="lg_fac"></span></li><li><i style="background:#B9AEA2;border:2px solid #7D7064"></i><span data-t="lg_oth"></span></li><li><i style="background:#2F5C8C"></i><span data-t="lg_pk"></span></li></ul>
 <p class="maphint" data-t="map_hint"></p>
 <div id="areainfo" class="areainfo" aria-live="polite"></div>
 </section>
@@ -673,15 +692,15 @@ function selectArea(id){curArea=id;
   mapin.querySelectorAll(".bld").forEach(g=>g.classList.toggle("on",g.id==="b-"+id));
   const a=AREAS.find(x=>x.id===id);info.innerHTML=a?`<strong>${a.n[L]}</strong><span>${a.s[L]}</span>`:""}
 [...G.map((g,i)=>[g.name,String(i)]).filter(x=>x[0]),...EXTRA.map(n=>[n,"x:"+n])].sort((a,b)=>a[0].localeCompare(b[0],"de")).forEach(([n,v])=>rq.add(new Option(n,v)));
-function renderVilla(sel){const d=I[L];const nights=[0,1];
+function renderVilla(sel){const d=I[L];const V=document.getElementById("villa");sel=(sel||[]).filter(Boolean);if(!sel.length){V.innerHTML="";V.hidden=true;return}V.hidden=false;const nights=[0,1];
   const occ=r=>{const s=new Set();nights.forEach(i=>Object.keys(ROOMS).forEach(n=>{if(ROOMS[n][i]==="V1-"+r)s.add(n)}));return [...s]};
   const nums={fl2:"8721–8725",fl1:"8711–8715",fl0:"8701–8705"};
   let h=`<h3>${d.villa_h}</h3>`;
-  ["fl2","fl1","fl0"].forEach(k=>{const rs=FLOORS[k];
-    let boxes=rs.map(r=>`<div class="rm${sel&&sel===r?" me":""}"><b>${r}</b><span>${occ(r).join(" · ")}</span></div>`).join("");
+  ["fl2","fl1","fl0"].filter(k=>FLOORS[k].some(r=>sel.includes(r))).forEach(k=>{const rs=FLOORS[k];
+    let boxes=rs.map(r=>`<div class="rm${sel.includes(r)?" me":""}"><b>${r}</b><span>${occ(r).join(" · ")}</span></div>`).join("");
     for(let i=rs.length;i<5;i++)boxes+='<div class="rm empty"><b>·</b><span></span></div>';
-    h+=`<div class="floor${sel&&rs.includes(sel)?" on":""}"><div class="fh"><strong>${d[k]}</strong><small>${nums[k]}</small></div><div class="rms">${boxes}</div></div>`});
-  document.getElementById("villa").innerHTML=h}
+    h+=`<div class="floor on"><div class="fh"><strong>${d[k]}</strong><small>${nums[k]}</small></div><div class="rms">${boxes}</div></div>`});
+  V.innerHTML=h}
 function roomText(c){const d=I[L];if(!c||c==="-")return {t:d.rm_none};if(c==="?")return {t:d.rm_open};if(c==="SUP")return {t:d.rm_sup};if(c==="EXT")return {t:d.rm_ext};
   const m=c.match(/^V(\d)-R(\d+)(\+?)$/);if(!m)return {t:c};
   const fl=m[1]==="1"?floorOfR("R"+m[2]):null;
@@ -690,11 +709,11 @@ function renderRoom(){const d=I[L];if(rq.value===""){rr.innerHTML="";renderVilla
   if(!ROOMS[rq.value.startsWith("x:")?rq.value.slice(2):G[+rq.value].name])selectArea(null);
   const name=rq.value.startsWith("x:")?rq.value.slice(2):G[+rq.value].name,room=ROOMS[name];
   if(!room){rr.innerHTML=`<p>${d.room_none}</p>`;renderVilla(null);return}
-  let h='<div class="nights">',hl=null,selR=null;
+  let h='<div class="nights">',hl=null,selR=[];
   [["n31",0],["n01",1]].forEach(([k,i])=>{const c=room[i],x=roomText(c);
     const mates=(c&&c!=="-"&&c!=="?"&&c!=="SUP")?Object.keys(ROOMS).filter(n=>n!==name&&ROOMS[n][i]===c):[];
     if(x.area)hl=x.area;
-    if(x.r)selR=x.r;
+    if(x.r&&!selR.includes(x.r))selR.push(x.r);
     h+=`<div class="night"><span class="nl">${d[k]}</span>${x.big?`<div class="num">${x.big}</div>`:""}<p><b>${x.t}</b></p>${x.fl?`<p>${x.fl}</p>`:""}${mates.length?`<p>${d.room_with}: <b>${mates.join(", ")}</b></p>`:""}</div>`});
   rr.innerHTML=h+'</div>';selectArea(hl);renderVilla(selR)}
 rq.addEventListener("change",()=>{renderRoom();if(rq.value!==""&&!rq.value.startsWith("x:")&&q.value!==rq.value){q.value=rq.value;q.dispatchEvent(new Event("change"))}});
