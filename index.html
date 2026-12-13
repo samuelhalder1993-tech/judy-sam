@@ -703,14 +703,14 @@ f.src=`https://www.youtube-nocookie.com/embed/${yt.dataset.id}?autoplay=1&playsi
 // ===== MENÜ =====
 const MENU={std:[
  ["Bánh ngàn lớp sốt kem nấm","Blätterteig mit Pilzrahmsauce","Puff pastry with creamy mushroom sauce"],
- ["Súp sò điệp tam tơ","Jakobsmuschel-Suppe","Scallop soup"],
+ ["Súp cua","Krabbensuppe","Crab meat soup"],
  ["Gỏi bưởi hải sản – Phồng tôm","Pomelo-Salat mit Meeresfrüchten & Krabbenchips","Pomelo & seafood salad with prawn crackers"],
  ["Cá tầm nướng áp chảo sốt bơ chanh","Gebratener Stör mit Zitronenbutter","Pan-seared sturgeon with lemon butter sauce"],
  ["Tôm chiên trái thơm","Knusprige Garnelen mit Ananas","Crispy prawns with pineapple"],
- ["Salad trái cây nhiệt đới","Tropischer Fruchtsalat","Tropical fruit salad"],
- ["Sườn nướng – Xôi lá cẩm","Gegrillte Rippchen & violetter Klebreis","Grilled ribs & purple sticky rice"],
- ["Gà hầm pesto – Bánh bao chiên","Geschmortes Hähnchen mit Pesto & frittierte Bao","Braised pesto chicken & fried bao buns"],
- ["Bánh tiramisu","Tiramisu","Tiramisu"]],
+ ["Ragu nấm","Pilzragout","Mushroom ragout"],
+ ["Vịt nướng – Xôi lá cẩm","Gegrillte Ente & violetter Klebreis","Grilled duck & purple sticky rice"],
+ ["Gà hầm pesto","Geschmortes Hähnchen mit Pesto","Braised pesto chicken"],
+ ["Chè","Chè – vietnamesische süße Suppe","Chè – Vietnamese sweet soup"]],
 veg:[
  ["Bánh ngàn lớp sốt kem nấm","Blätterteig mit Pilzrahmsauce","Puff pastry with creamy mushroom sauce"],
  ["Súp bí đỏ","Kürbissuppe","Pumpkin soup"],
@@ -720,7 +720,7 @@ veg:[
  ["Salad trái cây nhiệt đới","Tropischer Fruchtsalat","Tropical fruit salad"],
  ["Sườn chay – Xôi lá cẩm","Vegetarische „Rippchen“ & violetter Klebreis","Vegetarian „ribs“ & purple sticky rice"],
  ["Lagu chay – Bánh mì","Vegetarisches Ragout mit Baguette","Vegetarian ragout with baguette"],
- ["Bánh tiramisu","Tiramisu","Tiramisu"]]};
+ ["Chè","Chè – vietnamesische süße Suppe","Chè – Vietnamese sweet soup"]]};
 let menuKind="std";
 function renderMenu(){
   document.getElementById("menulist").innerHTML=MENU[menuKind].map(([vi,de,en])=>{
