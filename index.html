@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="J &amp; S">
 <title>Judy & Sam · 01.01.2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap">
 <style>
 :root{color-scheme:only light}html,body{background:#FCF3EC}
 *{box-sizing:border-box}
@@ -225,6 +225,8 @@ section h2{font-size:44px;font-style:italic;font-weight:400}
 .areainfo strong{display:block;font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:500}
 .areainfo span{font-size:14px;color:var(--muted)}
 .mapin svg{font-family:Jost,sans-serif}
+/* Jost hat keine vietnamesischen Zeichen – in VI eine passende Schrift mit Vietnamesisch */
+html[lang=vi] body,html[lang=vi] .mapin svg,html[lang=vi] :is(button,select,input,textarea){font-family:"Be Vietnam Pro",-apple-system,"Segoe UI",sans-serif}
 .lakebg{fill:#CFE0E2}.land{fill:#E7EADB;stroke:#C8D6CF;stroke-width:6}
 .lakelabel{font:italic 30px "Cormorant Garamond",Georgia,serif;fill:#5F8288}
 .tree{fill:#9CB08F}
