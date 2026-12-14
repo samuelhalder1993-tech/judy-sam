@@ -823,7 +823,7 @@ function selectArea(id){curArea=id;
   mapin.querySelectorAll(".bld").forEach(g=>g.classList.toggle("on",g.id==="b-"+id));
   const a=AREAS.find(x=>x.id===id);info.innerHTML=a?`<strong>${a.n[L]}</strong><span>${a.s[L]}</span>`:""}
 [...G.map((g,i)=>[g.name,String(i)]).filter(x=>x[0]),...EXTRA.map(n=>[n,"x:"+n])].sort((a,b)=>a[0].localeCompare(b[0],"de")).forEach(([n,v])=>rq.add(new Option(n,v)));
-function renderVilla(sel){const d=I[L];const V=document.getElementById("villa");sel=(sel||[]).filter(Boolean);if(!sel.length){V.innerHTML="";V.hidden=true;return}V.hidden=false;const nights=[0,1];
+function renderVilla(sel,nts){const d=I[L];const V=document.getElementById("villa");sel=(sel||[]).filter(Boolean);if(!sel.length){V.innerHTML="";V.hidden=true;return}V.hidden=false;const nights=nts&&nts.length?nts:[0,1];
   const occ=r=>{const s=new Set();nights.forEach(i=>Object.keys(ROOMS).forEach(n=>{if(ROOMS[n][i]==="V1-"+r)s.add(n)}));return [...s]};
   const nums={fl2:"8721–8725",fl1:"8711–8715",fl0:"8701–8705"};
   let h=`<h3>${d.villa_h}</h3>`;
@@ -840,13 +840,13 @@ function renderRoom(){const d=I[L];if(rq.value===""){rr.innerHTML="";renderVilla
   if(!ROOMS[rq.value.startsWith("x:")?rq.value.slice(2):G[+rq.value].name])selectArea(null);
   const name=rq.value.startsWith("x:")?rq.value.slice(2):G[+rq.value].name,room=ROOMS[name];
   if(!room){rr.innerHTML=`<p>${d.room_none}</p>`;renderVilla(null);return}
-  let h='<div class="nights">',hl=null,selR=[];
+  let h='<div class="nights">',hl=null,selR=[],selN=[];
   [["n31",0],["n01",1]].forEach(([k,i])=>{const c=room[i],x=roomText(c);
     const mates=(c&&c!=="-"&&c!=="?"&&c!=="SUP")?Object.keys(ROOMS).filter(n=>n!==name&&ROOMS[n][i]===c):[];
     if(x.area)hl=x.area;
-    if(x.r&&!selR.includes(x.r))selR.push(x.r);
+    if(x.r){if(!selR.includes(x.r))selR.push(x.r);selN.push(i)}
     h+=`<div class="night"><span class="nl">${d[k]}</span>${x.big?`<div class="num">${x.big}</div>`:""}<p><b>${x.t}</b></p>${x.fl?`<p>${x.fl}</p>`:""}${mates.length?`<p>${d.room_with}: <b>${mates.join(", ")}</b></p>`:""}</div>`});
-  rr.innerHTML=h+'</div>';selectArea(hl);renderVilla(selR)}
+  rr.innerHTML=h+'</div>';selectArea(hl);renderVilla(selR,selN.slice(0,1))}
 rq.addEventListener("change",()=>{renderRoom();if(rq.value!==""&&!rq.value.startsWith("x:")&&q.value!==rq.value){q.value=rq.value;q.dispatchEvent(new Event("change"))}});
 q.addEventListener("change",()=>{if(q.value!==rq.value){rq.value=q.value;renderRoom()}});
 const _apply=apply;apply=function(){_apply();renderMenu();renderRoom();if(curArea)selectArea(curArea);document.getElementById("map-wed").textContent=d_wed[L];renderPills()};
