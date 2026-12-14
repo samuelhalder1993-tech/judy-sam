@@ -67,7 +67,7 @@ section .kicker{margin:0 0 22px;text-align:center;font-size:12px;letter-spacing:
 label{display:block;font-size:14px;margin-bottom:8px;color:var(--muted)}
 select{width:100%;font:inherit;font-size:18px;padding:14px 16px;border:1px solid #CFC3B5;border-radius:12px;background:#fff;color:var(--ink)}
 select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
-#result{margin-top:16px;display:none;text-align:center}
+#result{margin-top:16px;text-align:center}
 #result .name{font-family:"Cormorant Garamond",serif;font-size:34px;margin:0}
 .big{display:flex;justify-content:center;gap:32px;margin:14px 0 4px}
 .big span{display:block;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
@@ -317,6 +317,15 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px 16px;border
 .pn.free{color:#CDBDB6}
 .pn.nbh{background:var(--sand);color:var(--ink)}
 .pn.me{background:var(--deep);color:#fff;font-weight:600}
+button.pn{all:unset;box-sizing:border-box;font-size:10.5px;line-height:1.15;padding:3px 3px;border-radius:5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:20px;display:flex;align-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button.pn.l{justify-content:flex-end;text-align:right}button.pn.nbh{background:var(--sand);color:var(--ink)}button.pn.me{background:var(--deep);color:#fff;font-weight:600}
+button.pn.sel{outline:1.5px solid var(--deep);outline-offset:-1.5px;color:var(--ink)}button.pn:focus-visible{outline:2px solid var(--deep)}
+.ptap{margin:0 0 10px;font-size:12px;color:var(--deep);letter-spacing:.04em}
+.pinfo{margin:12px auto 0;max-width:340px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:left;font-size:14px;line-height:1.45}
+.pinfo strong{display:block;font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:500;color:var(--ink)}
+.pinfo .pi-seat{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--deep)}
+.pinfo .pi-bio{margin:6px 0 0;color:var(--muted)}
+.pinfo .pi-en{display:inline-block;margin-top:8px;padding:2px 10px;border-radius:999px;font-size:12px;background:var(--sand);color:var(--deep)}.pinfo .pi-en.no{background:#F1ECE7;color:var(--muted)}
 .pb{background:#EBC9BE;color:var(--deep);font-size:9px;display:flex;align-items:center;justify-content:center}
 .pb.on{background:var(--deep);color:#fff}
 .plegend{display:flex;gap:10px;justify-content:center;margin:10px 0 0;font-size:12px}
@@ -448,8 +457,6 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px 16px;border
 <label for="q" data-t="pick_label"></label>
 <select id="q"><option value="" data-t="pick"></option></select>
 <div id="result"></div>
-<button id="allbtn" class="btn" type="button" aria-expanded="false"></button>
-<div id="all" hidden></div>
 </div>
 </section>
 
@@ -677,39 +684,40 @@ const TIMES=["14:30","15:00","16:00","17:30","18:30","19:00","19:15","19:30","20
 
 const T1=[["Soni","Sara"],["Mi","Hazu"],["Thanh7,5","Thanh +1"],["Duy","Trung"],["","Sang"],["Jimmy","Hanh"],["Thao","Thao HN"],["Mit","Khoi Pham"],["Bo","Viet"],["Bap","Tran"],["RB","By"],["Mo Ut","Duong 4"],["Cau Ut","Di 4"],["Kien","Di 5"],["Me Yen",""],["Cha Hau","Di Sen"]];
 const T2=[["Leia","Khoa vo"],["Viky","Khoa"],["Clara","Idir"],["Henry","Tracy"],["Leo","QA"],["Feli","Shawn"],["Jan","Maxi"],["Nina","Melli"],["Lena","Caro"],["Dennis","Tobi"],["Basti","Kai"],["Salo","David"],["Inge","Jonas"],["Claire","Martin"],["Joey","Stephie"]];
+// Englisch: ganz Tafel 2 und Tafel 1 Tisch 16–6 und 3
+const ENSEATS={1:[16,15,14,13,12,11,10,9,8,7,6,3],2:"all"};
 const G=[];
 [[T1,1],[T2,2]].forEach(([t,n])=>t.forEach((r,i)=>r.forEach((name,side)=>G.push({name,table:n,seat:t.length-i,row:i,side}))));
 const TT=n=>n===1?T1:T2;
+const speaksEn=g=>ENSEATS[g.table]==="all"||ENSEATS[g.table].includes(g.seat);
+const IX={de:{tap:"👆 Tippe auf einen Namen für mehr Infos",en_y:"🇬🇧 Spricht Englisch",en_n:"Spricht kaum Englisch"},
+en:{tap:"👆 Tap any name for more info",en_y:"🇬🇧 Speaks English",en_n:"Speaks little English"},
+vi:{tap:"👆 Chạm vào tên để xem thêm thông tin",en_y:"🇬🇧 Nói được tiếng Anh",en_n:"Ít nói tiếng Anh"}};
+let sel=null;
 
 let L="de",cur=null;
 try{const s=localStorage.getItem("lang");if(s&&I[s])L=s;else if((navigator.language||"").startsWith("vi"))L="vi";else if(!(navigator.language||"").startsWith("de"))L="en"}catch(e){}
 
-const q=document.getElementById("q"),res=document.getElementById("result"),all=document.getElementById("all"),allbtn=document.getElementById("allbtn");
+const q=document.getElementById("q"),res=document.getElementById("result");
 G.map((g,i)=>[g.name,i]).filter(x=>x[0]).sort((a,b)=>a[0].localeCompare(b[0],"de")).forEach(([n,i])=>q.add(new Option(n,i)));
 
 function show(g){
-  const d=I[L],t=TT(g.table),across=t[g.row][1-g.side]||"–";
-  const nb=[t[g.row-1]?.[g.side],t[g.row+1]?.[g.side]].filter(Boolean);
-  const nbSet=new Set([across,...nb]);
-  const cell=(n,cl)=>`<span class="pn ${cl}${n===g.name?" me":nbSet.has(n)?" nbh":""}${n?"":" free"}">${n===g.name?"★ ":""}${n||"–"}</span>`;
+  const d=I[L],x=IX[L];let across=null,nb=[],nbSet=new Set();
+  if(g){const t=TT(g.table);across=t[g.row][1-g.side]||"–";nb=[t[g.row-1]?.[g.side],t[g.row+1]?.[g.side]].filter(Boolean);nbSet=new Set([across,...nb])}
+  const cell=(n,cl,k)=>n?`<button type="button" class="pn ${cl}${g&&n===g.name?" me":nbSet.has(n)?" nbh":""}${sel===k?" sel":""}" data-k="${k}">${g&&n===g.name?"★ ":""}${n}</button>`:`<span class="pn ${cl} free">–</span>`;
   let plan="";
   for(const n of [1,2]){const tt=TT(n);let rows="";
-    tt.forEach((r,i)=>{rows+=cell(r[0],"l")+`<span class="pb${n===g.table&&i===g.row?" on":""}">${tt.length-i}</span>`+cell(r[1],"r")});
-    plan+=`<div class="ptab${n===g.table?" mine":""}"><div class="ph">${d.table} ${n}</div><div class="pg">${rows}</div></div>`}
-  res.innerHTML=`<p class="name">${g.name}</p>
+    tt.forEach((r,i)=>{const k0=G.findIndex(z=>z.table===n&&z.row===i&&z.side===0);rows+=cell(r[0],"l",k0)+`<span class="pb${g&&n===g.table&&i===g.row?" on":""}">${tt.length-i}</span>`+cell(r[1],"r",k0+1)});
+    plan+=`<div class="ptab${g&&n===g.table?" mine":""}"><div class="ph">${d.table} ${n}</div><div class="pg">${rows}</div></div>`}
+  let info="";
+  if(sel!==null&&G[sel]){const p=G[sel],en=speaksEn(p),bio=BIO[p.name]?(BIO[p.name][L]||BIO[p.name].en):"";
+    info=`<div class="pinfo" id="pinfo"><strong>${p.name}</strong><span class="pi-seat">${d.table} ${p.table} · ${d.seatno} ${p.seat}</span>${bio?`<p class="pi-bio">${bio}</p>`:""}<span class="pi-en${en?"":" no"}">${en?x.en_y:x.en_n}</span></div>`}
+  const head=g?`<p class="name">${g.name}</p>
   <div class="big"><div><span>${d.table}</span><b>${g.table}</b></div><div><span>${d.seatno}</span><b>${g.seat}</b></div></div>
-  <p class="nb">${d.across}: <b>${across}</b>${bioOf(across)}<br>${d.next}: <b>${nb.join(", ")}</b>${nb.map(bioOf).join("")}</p>
-  <div class="plan"><div class="pstage">▲ ${d.stage}</div><div class="ptabs">${plan}</div><div class="pcouple">♥ ${d.couple}</div>
-  <p class="plegend"><span class="lg me">★ ${d.you}</span><span class="lg nbh">${d.yournb}</span></p></div>`;
-  res.style.display="block";
-}
-function renderAll(){
-  const d=I[L];let h=`<p class="hint">↑ ${d.stage}</p>`;
-  for(const n of [1,2]){let c="";G.forEach((g,i)=>{if(g.table!==n||g.side!==0)return;
-    const cell=(k,cl)=>G[k].name?`<button class="${cl}${cur===k?" me":""}" data-i="${k}">${G[k].name}</button>`:`<button class="${cl} free" disabled>–</button>`;
-    c+=cell(i,"l")+`<span>${g.seat}</span>`+cell(i+1,"")});
-    h+=`<div><h3>${d.table} ${n}</h3><div class="full">${c}</div></div>`}
-  all.innerHTML=h+`<p class="hint">↓ ${d.couple}</p>`;
+  <p class="nb">${d.across}: <b>${across}</b>${bioOf(across)}<br>${d.next}: <b>${nb.join(", ")}</b>${nb.map(bioOf).join("")}</p>`:"";
+  res.innerHTML=`${head}
+  <div class="plan"><p class="ptap">${x.tap}</p><div class="pstage">▲ ${d.stage}</div><div class="ptabs">${plan}</div><div class="pcouple">♥ ${d.couple}</div>
+  ${g?`<p class="plegend"><span class="lg me">★ ${d.you}</span><span class="lg nbh">${d.yournb}</span></p>`:""}${info}</div>`;
 }
 // Zeitpunkte in Vietnam-Zeit (UTC+7), egal welche Zeitzone das Handy hat
 const START=TIMES.map(t=>new Date(`2027-01-01T${t}:00+07:00`).getTime());
@@ -731,13 +739,11 @@ function apply(){
   document.querySelectorAll("[data-t]").forEach(el=>{const v=d[el.dataset.t];if(typeof v==="string")el.textContent=v});
   document.querySelectorAll("nav.lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===L));
   renderProg();
-  allbtn.textContent=all.hidden?d.all_show:d.all_hide;
-  if(cur!==null)show(G[cur]);if(!all.hidden)renderAll();
+  show(cur===null?null:G[cur]);
 }
 document.querySelectorAll("nav.lang button").forEach(b=>b.addEventListener("click",()=>{L=b.dataset.lang;try{localStorage.setItem("lang",L)}catch(e){}apply()}));
-q.addEventListener("change",()=>{cur=q.value===""?null:+q.value;cur===null?res.style.display="none":show(G[cur]);if(!all.hidden)renderAll()});
-all.addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;cur=+b.dataset.i;q.value=String(cur);show(G[cur]);renderAll();document.getElementById("seat").scrollIntoView({behavior:"smooth"})});
-allbtn.addEventListener("click",()=>{all.hidden=!all.hidden;allbtn.setAttribute("aria-expanded",!all.hidden);allbtn.textContent=all.hidden?I[L].all_show:I[L].all_hide;if(!all.hidden)renderAll()});
+q.addEventListener("change",()=>{cur=q.value===""?null:+q.value;sel=null;show(cur===null?null:G[cur])});
+res.addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;const k=+b.dataset.k;sel=sel===k?null:k;show(cur===null?null:G[cur]);const pi=document.getElementById("pinfo");if(pi)pi.scrollIntoView({behavior:"smooth",block:"nearest"})});
 
 const target=new Date("2027-01-01T14:30:00+07:00").getTime();
 function tick(){let s=Math.max(0,Math.floor((target-now())/1000));
