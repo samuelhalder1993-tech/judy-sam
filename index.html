@@ -1758,10 +1758,19 @@ if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceW
 
 // ---------- Spiel: Finde die Person ----------
 // Jede Person wird genau einmal gezogen und niemand zieht sich selbst (fester Ring aus gemischter Liste).
-function seeded(a){let h=2166136261;return ()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return ((h>>>0)%100000)/100000}}
-function assignment(){const ppl=Object.keys(STATEMENTS).filter(n=>STATEMENTS[n]).sort((a,b)=>a.localeCompare(b,"de"));const r=seeded();
-  for(let i=ppl.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[ppl[i],ppl[j]]=[ppl[j],ppl[i]]}
-  const m={};ppl.forEach((p,i)=>m[p]=ppl[(i+1)%ppl.length]);return ppl.length>1?m:{}}
+function seeded(a){let h=(2166136261^Math.imul(a,16777619))>>>0||1;return ()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return ((h>>>0)%100000)/100000}}
+// Gesuchte Person sitzt nie in der Nähe: nicht an derselben Tafel innerhalb von 3 Reihen (auch nicht gegenüber).
+// Hängt nur von Namen + Sitzplan ab – passt sich bei Änderungen automatisch an.
+const GAME_ROUND=2; // erhöhen = Sätze neu mischen
+const seatOf=n=>G.find(g=>g.name===n);
+const near=(a,b)=>{const x=seatOf(a),y=seatOf(b);return !!(x&&y&&x.table===y.table&&Math.abs(x.row-y.row)<=3)};
+function assignment(){const base=Object.keys(STATEMENTS).filter(n=>STATEMENTS[n]).sort((a,b)=>a.localeCompare(b,"de"));if(base.length<2)return {};
+  const r=seeded(GAME_ROUND),shuf=x=>{x=x.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
+  const start=shuf(base)[0],path=[start],used=new Set(path);let steps=0;
+  const dfs=()=>{if(++steps>200000)return false;const last=path[path.length-1];
+    if(path.length===base.length)return !near(last,start);
+    for(const c of shuf(base.filter(n=>!used.has(n)&&!near(last,n)))){path.push(c);used.add(c);if(dfs())return true;path.pop();used.delete(c)}return false};
+  const ok=dfs(),ppl=ok?path:base,m={};ppl.forEach((p,i)=>m[p]=ppl[(i+1)%ppl.length]);return m}
 const ASSIGN=assignment();
 const gstate=()=>{try{return JSON.parse(localStorage.getItem("game")||"{}")}catch(e){return {}}};
 const gsave=o=>{try{localStorage.setItem("game",JSON.stringify(o))}catch(e){}};
