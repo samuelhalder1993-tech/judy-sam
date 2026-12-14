@@ -684,12 +684,12 @@ const TIMES=["14:30","15:00","16:00","17:30","18:30","19:00","19:15","19:30","20
 
 const T1=[["Soni","Sara"],["Mi","Hazu"],["Thanh7,5","Thanh +1"],["Duy","Trung"],["","Sang"],["Jimmy","Hanh"],["Thao","Thao HN"],["Mit","Khoi Pham"],["Bo","Viet"],["Bap","Tran"],["RB","By"],["Mo Ut","Duong 4"],["Cau Ut","Di 4"],["Kien","Di 5"],["Me Yen",""],["Cha Hau","Di Sen"]];
 const T2=[["Leia","Khoa vo"],["Viky","Khoa"],["Clara","Idir"],["Henry","Tracy"],["Leo","QA"],["Feli","Shawn"],["Jan","Maxi"],["Nina","Melli"],["Lena","Caro"],["Dennis","Tobi"],["Basti","Kai"],["Salo","David"],["Inge","Jonas"],["Claire","Martin"],["Joey","Stephie"]];
-// Englisch: ganz Tafel 2 und Tafel 1 Tisch 16–6 und 3
-const ENSEATS={1:[16,15,14,13,12,11,10,9,8,7,6,3],2:"all"};
+// Gäste, die Englisch sprechen (nach Namen – bleibt richtig, auch wenn sich die Sitzordnung ändert)
+const EN_SPEAKERS=new Set(["Leia", "Khoa vo", "Viky", "Khoa", "Clara", "Idir", "Henry", "Tracy", "Leo", "QA", "Feli", "Shawn", "Jan", "Maxi", "Nina", "Melli", "Lena", "Caro", "Dennis", "Tobi", "Basti", "Kai", "Salo", "David", "Inge", "Jonas", "Claire", "Martin", "Joey", "Stephie", "Soni", "Sara", "Mi", "Hazu", "Thanh7,5", "Thanh +1", "Duy", "Trung", "Sang", "Jimmy", "Hanh", "Thao", "Thao HN", "Mit", "Khoi Pham", "Bo", "Viet", "Bap", "Tran", "RB", "By", "Kien", "Di 5"]);
 const G=[];
 [[T1,1],[T2,2]].forEach(([t,n])=>t.forEach((r,i)=>r.forEach((name,side)=>G.push({name,table:n,seat:t.length-i,row:i,side}))));
 const TT=n=>n===1?T1:T2;
-const speaksEn=g=>ENSEATS[g.table]==="all"||ENSEATS[g.table].includes(g.seat);
+const speaksEn=g=>EN_SPEAKERS.has(g.name);
 const IX={de:{tap:"👆 Tippe auf einen Namen für mehr Infos",en_y:"🇬🇧 Spricht Englisch",en_n:"Spricht kaum Englisch"},
 en:{tap:"👆 Tap any name for more info",en_y:"🇬🇧 Speaks English",en_n:"Speaks little English"},
 vi:{tap:"👆 Chạm vào tên để xem thêm thông tin",en_y:"🇬🇧 Nói được tiếng Anh",en_n:"Ít nói tiếng Anh"}};
