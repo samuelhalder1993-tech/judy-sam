@@ -151,7 +151,10 @@ nav.lang button[aria-pressed="true"]{background:var(--deep);border-color:var(--d
 @keyframes kb{from{transform:scale(1.14)}to{transform:scale(1)}}
 /* Neues Cover: Schrift ist im Bild – eigenes Logo ausblenden, oben nicht abdunkeln, sanfter Zoom von oben */
 .bnr.cover .bnr-logo{display:none}
-@media (max-width:620px){nav.lang:not(.solid){padding:8px 10px;gap:5px}nav.lang:not(.solid) button{min-height:28px;padding:4px 10px;font-size:11px}}
+.bnr.cover{width:100vw;margin-left:calc(50% - 50vw)}
+/* Sprachauswahl über dem Banner: rechts am Rand untereinander */
+nav.lang:not(.solid){flex-direction:column;align-items:flex-end;pointer-events:none}
+nav.lang:not(.solid) button{pointer-events:auto;min-width:48px}
 .bnr.cover .bnr-img{object-position:50% 0;transform-origin:50% 0;animation-name:kbc}
 @keyframes kbc{from{transform:scale(1.07)}to{transform:scale(1)}}
 .bnr.cover .bnr-shade{background:linear-gradient(180deg,rgba(28,22,18,0) 0%,rgba(28,22,18,0) 78%,rgba(28,22,18,.18) 90%,#FCF3EC 100%)}
@@ -823,7 +826,7 @@ function tick(){let s=Math.max(0,Math.floor((target-now())/1000));
   ["d","h","m","s"].forEach((k,i)=>document.getElementById("cd-"+k).textContent=String(v[i]).padStart(k==="d"?1:2,"0"))}
 tick();setInterval(tick,1000);
 document.querySelectorAll("#gallery img").forEach(img=>img.addEventListener("error",()=>{img.remove();const g=document.getElementById("gallery");if(g&&!g.querySelector("img"))g.remove()}));
-const nav=document.querySelector("nav.lang"),heroEl=document.querySelector(".hero");
+const nav=document.querySelector("nav.lang"),heroEl=document.querySelector(".bnr")||document.querySelector(".hero");
 const onScroll=()=>nav.classList.toggle("solid",window.scrollY>heroEl.offsetHeight-70);
 window.addEventListener("scroll",onScroll,{passive:true});onScroll();
 if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:0,rootMargin:"0px 0px -12% 0px"});
