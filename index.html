@@ -151,8 +151,8 @@ nav.lang button[aria-pressed="true"]{background:var(--deep);border-color:var(--d
 @keyframes kb{from{transform:scale(1.14)}to{transform:scale(1)}}
 /* Neues Cover: Schrift ist im Bild – eigenes Logo ausblenden, oben nicht abdunkeln, sanfter Zoom von oben */
 .bnr.cover .bnr-logo{display:none}
-.bnr.cover::before{content:"";position:absolute;inset:-40px;background:url(img/hero-cover.jpg) center top/cover;filter:blur(22px) brightness(.8)}
-@media (max-width:620px){.bnr.cover .bnr-img{top:60px;height:calc(100% - 60px);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 46px);mask-image:linear-gradient(180deg,transparent 0,#000 46px)}}
+.bnr.cover{background:#2b3020}
+@media (max-width:620px){.bnr.cover .bnr-img{top:60px;height:calc(100% - 60px);-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.25) 0,#000 34px);mask-image:linear-gradient(180deg,rgba(0,0,0,.25) 0,#000 34px)}}
 .bnr.cover .bnr-img{object-position:50% 0;transform-origin:50% 0;animation-name:kbc}
 @keyframes kbc{from{transform:scale(1.07)}to{transform:scale(1)}}
 .bnr.cover .bnr-shade{background:linear-gradient(180deg,rgba(28,22,18,0) 0%,rgba(28,22,18,0) 78%,rgba(28,22,18,.18) 90%,#FCF3EC 100%)}
