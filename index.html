@@ -155,7 +155,16 @@ nav.lang button[aria-pressed="true"]{background:var(--deep);border-color:var(--d
 /* Sprachauswahl über dem Banner: rechts am Rand untereinander */
 nav.lang:not(.solid){flex-direction:column;align-items:flex-end;pointer-events:none}
 nav.lang:not(.solid) button{pointer-events:auto;min-width:48px}
-.bnr.cover .bnr-img{object-position:50% 0;transform-origin:50% 0;animation-name:kbc}
+.bnr-art{position:absolute;inset:0}.fly{display:none}
+.bnr.cover .bnr-art{inset:auto;left:50%;top:0;width:max(100vw,calc(max(100svh,520px)*1013/1552));aspect-ratio:1013/1552;transform-origin:50% 0;animation:kbw 22s ease-out both}
+.bnr.cover .bnr-img{object-fit:fill;animation:none;transform:none}
+@keyframes kbw{from{transform:translateX(-50%) scale(1.07)}to{transform:translateX(-50%) scale(1)}}
+/* Nón lá & Brezel fliegen ein */
+.bnr.cover .fly{display:block;position:absolute;opacity:0;will-change:transform,opacity}
+.fly-hat{left:37.71%;top:24.10%;width:9.48%;animation:flyL 1.7s 1s cubic-bezier(.22,.9,.3,1.12) forwards}
+.fly-pretzel{left:53.60%;top:23.97%;width:8.19%;animation:flyR 1.7s 1.25s cubic-bezier(.22,.9,.3,1.12) forwards}
+@keyframes flyL{from{opacity:0;transform:translate(-420%,-140%) rotate(-40deg) scale(.6)}35%{opacity:1}to{opacity:1;transform:none}}
+@keyframes flyR{from{opacity:0;transform:translate(420%,-140%) rotate(220deg) scale(.6)}35%{opacity:1}to{opacity:1;transform:none}}
 @keyframes kbc{from{transform:scale(1.07)}to{transform:scale(1)}}
 .bnr.cover .bnr-shade{background:linear-gradient(180deg,rgba(28,22,18,0) 0%,rgba(28,22,18,0) 78%,rgba(28,22,18,.18) 90%,#FCF3EC 100%)}
 .bnr-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,22,18,.6) 0%,rgba(28,22,18,.3) 30%,rgba(28,22,18,0) 52%,rgba(28,22,18,0) 70%,rgba(28,22,18,.28) 88%,rgba(252,243,236,.0) 94%,#FCF3EC 100%)}
@@ -289,7 +298,7 @@ html[lang=vi] body,html[lang=vi] .mapin svg,html[lang=vi] :is(button,select,inpu
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(540deg);opacity:0}}
 .bnr{animation:fadein 1.2s ease both}
 @keyframes fadein{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.petals{display:none}.bnr-img,.bnr-logo,.bnr-down span{animation:none}.live .dot{animation:none}}
+@media (prefers-reduced-motion:reduce){.petals{display:none}.bnr-img,.bnr-art,.bnr-logo,.bnr-down span{animation:none}.bnr.cover .bnr-art{transform:translateX(-50%)}.bnr.cover .fly{animation:none;opacity:1}.live .dot{animation:none}}
 .wxd{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;text-align:center}
 .wxd div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 4px;font-size:13px;color:var(--muted)}
 .wxd b{display:block;font-family:"Cormorant Garamond",serif;font-size:24px;color:var(--ink);font-weight:500}
@@ -480,7 +489,7 @@ body.after .count,body.after #hello,body.after #duebar,body.after #dress,body.af
 <header class="hero">
 <div class="petals" aria-hidden="true"></div>
 <div class="bnr cover" role="img" aria-label="J | S · 01.01.2027 – Terracotta Resort am Tuyền-Lâm-See">
-<img class="bnr-img" src="img/hero-cover.jpg" alt="" fetchpriority="high" decoding="async">
+<div class="bnr-art"><img class="bnr-img" src="img/hero-cover2.jpg" alt="" fetchpriority="high" decoding="async"><img class="fly fly-hat" src="img/hat.png" alt=""><img class="fly fly-pretzel" src="img/pretzel.png" alt=""></div>
 <div class="bnr-shade"></div>
 <div class="bnr-logo"><span class="bnr-small">Terracotta · Đà Lạt</span><div class="bnr-mono"><span>J</span><i></i><span>S</span></div><span class="bnr-date">01 · 01 · 2027</span></div>
 <a class="bnr-down" href="#willkommen" aria-label="Weiter"><span></span></a>
@@ -1904,7 +1913,7 @@ document.querySelectorAll("#thanks img[data-fb]").forEach(im=>im.addEventListene
 {const n=document.getElementById("tyn");if(n&&typeof G!=="undefined")n.textContent=G.length}
 let tyFired=false,tyHeroSet=false;
 function tyExtras(on){const h=document.querySelector(".bnr-img");
-  if(on&&!tyHeroSet){tyHeroSet=true;const t=new Image();t.onload=()=>{h.src="img/hochzeit.jpg";h.parentNode.classList.remove("cover")};t.src="img/hochzeit.jpg"}
+  if(on&&!tyHeroSet){tyHeroSet=true;const t=new Image();t.onload=()=>{h.src="img/hochzeit.jpg";h.closest(".bnr").classList.remove("cover")};t.src="img/hochzeit.jpg"}
   if(on&&!tyFired){tyFired=true;let k="ty-conf";try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}setTimeout(()=>{try{confetti()}catch(e){}},700)}}
 const _apply4=apply;apply=function(){_apply4();renderThanks()};
 const _setMe4=setMe;setMe=function(n,s){_setMe4(n,s);renderThanks()};
