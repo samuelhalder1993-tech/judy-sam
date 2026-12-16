@@ -501,10 +501,29 @@ body.after .count,body.after #hello,body.after #duebar,body.after #dress,body.af
 .live.mini{left:auto;right:12px;margin:0;padding:0;background:none;box-shadow:none;width:auto}
 .lv-pill{display:flex;align-items:center;gap:8px;font:inherit;font-size:13px;color:#fff;background:var(--deep);border:0;border-radius:999px;padding:10px 14px;box-shadow:0 10px 24px -10px rgba(80,30,30,.55);cursor:pointer}
 @media (prefers-reduced-motion:reduce){.live.rich.soon{animation:none}}
+
+/* Hintergrundmusik: Frage + Schalter */
+.mu-ask{position:fixed;left:12px;right:12px;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 74px);z-index:31;max-width:360px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 14px 34px -12px rgba(62,46,43,.35);text-align:center;animation:muIn .6s cubic-bezier(.2,.8,.3,1) both}
+.mu-ask b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:22px;color:var(--ink)}
+.mu-ask small{display:block;color:var(--muted);font-size:13px;margin:2px 0 10px}
+.mu-ask div{display:flex;gap:8px;justify-content:center}
+.mu-ask button{font:inherit;font-size:14px;min-height:42px;padding:8px 18px;border-radius:999px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--muted)}
+.mu-ask button.yes{background:var(--deep);border-color:var(--deep);color:#fff}
+@keyframes muIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.mu-btn{position:fixed;top:12px;left:14px;z-index:6;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,251,248,.8);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;gap:2px;cursor:pointer;color:var(--deep);padding:0}
+.mu-btn i{display:block;width:3px;height:6px;border-radius:2px;background:currentColor}
+.mu-btn.on i{animation:muBar .9s ease-in-out infinite alternate}.mu-btn.on i:nth-child(2){animation-delay:.3s}.mu-btn.on i:nth-child(3){animation-delay:.6s}.mu-btn.on i:nth-child(4){animation-delay:.15s}
+.mu-btn:not(.on)::after{content:"";position:absolute;width:26px;height:1.5px;background:currentColor;transform:rotate(-45deg)}
+.mu-btn[hidden],.mu-ask[hidden]{display:none}
+@keyframes muBar{from{height:4px}to{height:16px}}
+@media (prefers-reduced-motion:reduce){.mu-btn.on i{animation:none;height:10px}.mu-ask{animation:none}}
 </style>
 </head>
 <body>
 <div id="live" class="live" hidden role="status"></div>
+<audio id="mu" src="https://assets.cinelove.me/mp3/744fac10-6555-48a7-b265-715d7684a943.mp3" preload="none" loop></audio>
+<button type="button" class="mu-btn" id="mu-btn" hidden><i></i><i></i><i></i><i></i></button>
+<div class="mu-ask" id="mu-ask" role="dialog" hidden><b id="mu-q"></b><small id="mu-s"></small><div><button type="button" class="yes" id="mu-yes"></button><button type="button" id="mu-no"></button></div></div>
 <div id="inbar" class="inbar" hidden><img src="icon-192.png" alt=""><div class="intx"><b id="inbar-t"></b><small id="inbar-s"></small></div><button type="button" class="go" id="inbar-go"></button><button type="button" class="x" id="inbar-x" aria-label="×">×</button></div>
 <div id="insheet" class="insheet" hidden role="dialog" aria-modal="true"><div class="bg" data-close></div><div class="box"><div class="grab"></div><div id="insheet-c"></div><button type="button" class="btn" data-close id="insheet-close"></button></div></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
@@ -1960,6 +1979,37 @@ function tyExtras(on){const h=document.querySelector(".bnr-img");
 const _apply4=apply;apply=function(){_apply4();renderThanks()};
 const _setMe4=setMe;setMe=function(n,s){_setMe4(n,s);renderThanks()};
 renderThanks();setInterval(renderThanks,60000);
+</script>
+
+<script>
+// ---------- Hintergrundmusik (fragt einmal, merkt sich die Antwort) ----------
+(function(){
+const T={de:{q:"Musik abspielen?",s:"Unser Lied zur Hochzeit – jederzeit oben links ein- und ausschaltbar.",y:"Ja, gern",n:"Nein, danke",on:"Musik aus",off:"Musik an"},
+en:{q:"Play some music?",s:"Our wedding song – turn it on or off anytime, top left.",y:"Yes, please",n:"No, thanks",on:"Music off",off:"Music on"},
+vi:{q:"Bạn có muốn nghe nhạc không?",s:"Bài hát cưới của chúng mình – bật/tắt bất cứ lúc nào ở góc trên bên trái.",y:"Có",n:"Không, cảm ơn",on:"Tắt nhạc",off:"Bật nhạc"}};
+const au=document.getElementById("mu"),btn=document.getElementById("mu-btn"),ask=document.getElementById("mu-ask");
+const lang=()=>{try{return localStorage.getItem("lang")||document.documentElement.lang||"de"}catch(e){return "de"}};
+const t=()=>T[lang()]||T.de;
+let pref=null;try{pref=localStorage.getItem("music")}catch(e){}
+let want=pref==="on";
+const save=v=>{try{localStorage.setItem("music",v)}catch(e){}};
+function label(){const d=t();btn.setAttribute("aria-label",want?d.on:d.off);btn.title=want?d.on:d.off;btn.classList.toggle("on",want&&!au.paused);
+  document.getElementById("mu-q").textContent=d.q;document.getElementById("mu-s").textContent=d.s;document.getElementById("mu-yes").textContent=d.y;document.getElementById("mu-no").textContent=d.n}
+function play(){au.volume=0;const p=au.play();if(p&&p.then)p.then(()=>{let v=0;const f=setInterval(()=>{v=Math.min(.6,v+.04);au.volume=v;if(v>=.6)clearInterval(f)},120);label()}).catch(()=>{armGesture()});label()}
+function stop(){au.pause();label()}
+function armGesture(){const go=()=>{["pointerdown","keydown","touchstart"].forEach(e=>removeEventListener(e,go,true));if(want&&au.paused)play()};["pointerdown","keydown","touchstart"].forEach(e=>addEventListener(e,go,{capture:true,once:true}))}
+btn.onclick=()=>{want=!want;save(want?"on":"off");want?play():stop()};
+document.getElementById("mu-yes").onclick=()=>{ask.hidden=true;want=true;save("on");btn.hidden=false;play()};
+document.getElementById("mu-no").onclick=()=>{ask.hidden=true;want=false;save("off");btn.hidden=false;label()};
+au.addEventListener("play",label);au.addEventListener("pause",label);
+// Pause, wenn die Seite im Hintergrund ist oder ein Video läuft
+document.addEventListener("visibilitychange",()=>{if(document.hidden)au.pause();else if(want)play()});
+document.addEventListener("play",e=>{if(e.target!==au&&e.target.tagName==="VIDEO")au.pause()},true);
+document.addEventListener("pause",e=>{if(e.target!==au&&e.target.tagName==="VIDEO"&&want)play()},true);
+document.querySelectorAll("nav.lang button").forEach(b=>b.addEventListener("click",()=>setTimeout(label,0)));
+label();
+if(pref){btn.hidden=false;if(want)play()}else setTimeout(()=>{ask.hidden=false;label()},5600);
+})();
 </script>
 </body>
 </html>
