@@ -126,7 +126,8 @@ select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--deep);
 .tone span{font-size:14px;color:var(--ink);text-align:left}
 .tone-scale{display:grid;grid-template-columns:1fr auto 1fr;margin:8px 104px 0 0;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .tone-scale span:last-child{text-align:right}.tone-scale span:nth-child(2){opacity:.6}
-.dc-tone{margin:16px 0 0;padding:12px 14px;border-radius:12px;background:var(--sand);color:var(--ink);font-size:14.5px;text-align:center;line-height:1.45}
+.dc-tone{margin:14px 0 0;padding:8px 12px;border-radius:12px;background:var(--sand);color:var(--deep);font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:16px;text-align:center;line-height:1.35}
+#dress>p.center{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:17px;line-height:1.4;color:var(--deep);max-width:30em;margin-left:auto;margin-right:auto}
 .dc-wx{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .dc-wx>div{display:flex;align-items:center;gap:10px;justify-content:center;padding:10px;border:1px solid var(--line);border-radius:12px}
 .dc-wx span{display:flex;flex-direction:column;line-height:1.2;text-align:left}.dc-wx small{color:var(--muted);font-size:12px}.dc-wx b{font-weight:500;font-size:16px}
@@ -576,7 +577,6 @@ body.after .count,body.after #hello,body.after #duebar,body.after #dress,body.af
 <p class="dc-script serif" data-t="dc_sub"></p>
 <div class="card">
 <div class="tones"><div class="tone"><div class="tone-bar" style="background:linear-gradient(90deg,#F2E0C8,#DDB98E 50%,#B98E5F)"></div><span data-t="dc_sand"></span></div><div class="tone"><div class="tone-bar" style="background:linear-gradient(90deg,#F6D5D3,#E7AFAD 50%,#C98280)"></div><span data-t="dc_rose"></span></div><div class="tone"><div class="tone-bar" style="background:linear-gradient(90deg,#FEEEE4,#FCD8C3 50%,#EBB394)"></div><span data-t="dc_peach"></span></div><div class="tone"><div class="tone-bar" style="background:linear-gradient(90deg,#F4F4F5,#E5E4E6 50%,#BDBBC1)"></div><span data-t="dc_grey"></span></div></div>
-<div class="tone-scale" aria-hidden="true"><span data-t="dc_lighter"></span><span>←&nbsp;·&nbsp;→</span><span data-t="dc_darker"></span></div>
 <p class="dc-tone" data-t="dc_tone"></p>
 <div class="dc-wx"><div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#D9A85E" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="#F3D9A4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg><span><small data-t="dc_day"></small><b>22–26 °C</b></span></div><div><svg viewBox="0 0 24 24" width="22" height="22" fill="#EBD7AE" stroke="#C9A46A" stroke-width="1.4" stroke-linejoin="round"><path d="M19 15.2A7.5 7.5 0 0 1 8.8 5a7.5 7.5 0 1 0 10.2 10.2z"/></svg><span><small data-t="dc_night"></small><b>12–16 °C</b></span></div></div>
 </div>
@@ -757,13 +757,13 @@ vi:{invite:"Chúng mình kết hôn",date:"Thứ Sáu, ngày 1 tháng 1 năm 202
 seat_title:"Chỗ ngồi",seat_kicker:"Tìm chỗ ngồi của bạn",pick_label:"Chọn tên của bạn",pick:"– Chọn tên –",all_show:"Xem tất cả khách",all_hide:"Ẩn danh sách",
 table:"Bàn",seatno:"Ghế",you:"Bạn",yournb:"Người ngồi cạnh",across:"Đối diện",next:"Bên cạnh",stage:"Sân khấu",couple:"Cô dâu & Chú rể",
 prog_title:"Chương trình",prog_kicker:"Ngày 1 tháng 1 năm 2027",
-p:[["Đón khách","Chào đón & nâng ly"],["Lễ cưới","Trao lời thề & nhẫn cưới"],["Chụp ảnh & hoạt động","Photo hoặc video booth, shisha lounge hoặc quầy bar, giao lưu"],["Tiệc tối","Phát biểu của phù rể & phù dâu, lời cảm ơn của cô dâu chú rể"],["Biểu diễn âm nhạc & món chính","nhiều tiết mục âm nhạc trong lúc phục vụ món chính"],["Cắt bánh cưới",""],["Trò chơi nhỏ đám cưới",""],["Điệu nhảy đầu tiên",""],["Mở màn sàn nhảy",""],["After Party","tại club La Tulipe Rouge · đến khuya …"]],
+p:[["Đón khách","Ký tên chúc mừng, thưởng thức đồ uống và đồ ăn nhẹ"],["Lễ cưới","Trao lời thề & nhẫn cưới"],["Chụp ảnh & hoạt động","Photo hoặc video booth, shisha lounge hoặc quầy bar, giao lưu"],["Tiệc tối","Đôi lời gửi gắm của người thân và lời cảm ơn của cô dâu chú rể"],["Biểu diễn âm nhạc & món chính","nhiều tiết mục âm nhạc trong lúc phục vụ món chính"],["Cắt bánh cưới",""],["Trò chơi đám cưới",""],["Điệu nhảy đầu tiên",""],["Nào mình cùng quẩy",""],["After Party","tại club La Tulipe Rouge · đến khuya …"]],
 now_l:"Đang diễn ra",next_l:"Sắp tới",film_title:"Một chút cảm xúc",film_kicker:"Cùng xem nhé",dress_title:"Trang phục",dress_text:"Chúng mình rất vui nếu mọi người chọn trang phục theo bảng màu trung tính nhẹ nhàng này – để buổi tiệc thật hài hòa và đẹp.",dc_sub:"Soft Neutral Colors",dc_sand:"Be cát",dc_rose:"Hồng phấn",dc_peach:"Hồng đào",dc_grey:"Xám nhạt",dc_lighter:"nhạt hơn",dc_darker:"đậm hơn",dc_tone:"Màu có thể nhạt hơn hoặc đậm hơn một chút – miễn là vẫn cùng tông màu.",dc_day:"Ban ngày",dc_night:"Buổi tối",
 venue_title:"Địa điểm",where:"Nơi tổ chức",venue_text:"Terracotta Hotel & Resort, Đà Lạt – biệt thự trên bán đảo bên hồ Tuyền Lâm, cách trung tâm khoảng 6 km.",directions:"Chỉ đường",
 stay_h:"Chỗ ở",stay_t:"Chỗ ở tại Terracotta Resort trong ngày cưới đã được chuẩn bị cho bạn.",ci_t:"từ 14:00",co_t:"trước 12:00 trưa",addr:"Địa chỉ",hotel_btn:"Xem resort trên Google Maps",bus_h:"Xe từ TP. Hồ Chí Minh",bus_t:"Chúng mình đã chuẩn bị xe đưa đón đi Đà Lạt và về.",bus_meet:"Điểm hẹn",bus_out:"Chiều đi",bus_out_t:"31/12/2026 · khởi hành 8:00 sáng · đến Đà Lạt khoảng 15:00",bus_back:"Chiều về",bus_back_t:"02/01/2027 · khởi hành khoảng 12:00 trưa · về lại điểm hẹn",bus_btn:"Xem điểm hẹn trên Google Maps",
 club_h:"After Party",club_t:"Từ 22:00, tiệc tiếp tục tại La Tulipe Rouge – quán bar hip-hop ở Đà Lạt.",club_btn:"Chỉ đường đến club",nye_h:"Đêm Giao thừa",nye_t:"Từ 18:30 ngày 31/12/2026 chúng mình có tiệc buffet BBQ, chương trình giải trí và đếm ngược chào năm mới – rất mong bạn đến chung vui!",nye_act_h:"Trước bữa tối",nye_act_t:"Sau khi đến resort, mọi người có thể:",a1:"Phòng gym",a2:"Massage",a3:"Tennis",a4:"Bi-a",a5:"Giao lưu cùng nhau",a6:"Thư giãn trong công viên xinh đẹp",nye_prog_h:"Chương trình buổi tối",p1:"Đón khách, check-in & lời chúc năm mới",p2:"Ăn tối, violin, ảo thuật, chú hề bong bóng, game show & cồng chiêng truyền thống",p3:"Nhạc acoustic trực tiếp & vòng quay may mắn",p4:"DJ, bốc thăm giải nhất, giải nhì & đếm ngược lúc nửa đêm",
 nav_ph:"Ảnh",ph_title:"Ảnh của bạn",ph_kicker:"Chia sẻ khoảnh khắc",ph_text:"Hãy tải lên những bức ảnh và video đẹp nhất vào album chung – và xem những khoảnh khắc mọi người đã ghi lại.",ph_btn:"Mở album ảnh",quiz_title:"Đố vui đồ uống",quiz_kicker:"Chơi & nhận quà",quiz_text:"Thử ba ly đồ uống, đoán hai thành phần của mỗi ly và ly đó dành cho ai. Đáp án công bố khi tráng miệng.",quiz_btn:"Tham gia đố vui",quiz_due:"⏰ Gửi đáp án trước 19:15 (trước điệu nhảy đầu tiên) nhé!",due_bar:"Đố vui đồ uống & Tìm người bí ẩn: gửi đáp án trước 19:15 (trước điệu nhảy đầu tiên) nhé!",
-nav_ct:"Liên hệ",ct_title:"Liên hệ",ct_kicker:"Có câu hỏi? Nhắn cho chúng mình",nav_menu:"Thực đơn",nav_room:"Phòng",menu_title:"Thực đơn",menu_kicker:"Tiệc cưới",menu_std:"Thực đơn",menu_veg:"Món chay",room_title:"Phòng của bạn",room_kicker:"Phòng & bản đồ resort",villa_h:"Biệt thự Bến Hồ · các tầng",n31:"Đêm 31/12",n01:"Đêm 01/01",rm_none:"Không ở lại",rm_open:"Đang xác nhận",rm_sup:"Phòng Superior trong khách sạn – nhận số phòng tại lễ tân",rm_extra:"thêm 2 giường phụ",rm_ext:"Phòng riêng trong khách sạn – nhận số phòng tại lễ tân",room_none:"Chưa có phòng cho bạn – hãy liên hệ với chúng mình nhé.",room_l:"Phòng",floor_l:"Tầng",area_l:"Khu",room_with:"Ở cùng phòng",zoom_in:"Phóng to bản đồ",zoom_out:"Thu nhỏ bản đồ",lg_lake:"Villa 1 · Biệt thự Bến Hồ",lg_ours:"Biệt thự 4–7",lg_fac:"Nhà hàng, hồ bơi…",lg_oth:"Khu khách sạn",lg_pk:"Bãi đỗ xe",map_hint:"Chạm vào một toà nhà để xem thông tin",fl0:"Tầng dưới",fl1:"Tầng này (lối vào)",fl2:"Tầng trên",cal_btn:"📅 Thêm vào lịch",hello:"Xin chào {n}!",who_t:"Bạn là ai?",who_s:"Chọn tên của bạn – ứng dụng sẽ hiện chỗ ngồi, phòng và trò chơi của bạn.",who_pick:"– Chọn tên –",not_you:"Không phải bạn? Đổi tên",hello_t:"Rất vui vì bạn đến chung vui.",c_seat:"Bàn {t} · Ghế {p}",c_room:"Phòng {r}",live_bus:"Xe đang trên đường đến Đà Lạt – dự kiến đến lúc 15:00",live_nye:"Còn {t} đến nửa đêm 🎆",live_ny:"Chúc mừng năm mới! 🎆",live_in:"sau {m} phút",live_now:"Bây giờ:",live_next:"Tiếp theo:",live_at:"lúc",live_wait:"Hôm nay là ngày trọng đại! Bắt đầu lúc 14:00",live_back:"Hôm nay 12:00: xe về TP. Hồ Chí Minh · trả phòng trước 12:00",ty_g:"khách mời",ty_l:"ngôn ngữ",ty_y:"lời “Đồng ý”",ty_h:"Cảm ơn!",ty_k:"Vì một ngày thật đáng nhớ",ty_eye:"Chúng mình đã kết hôn",ty_me:"Cảm ơn {n}!",ty_t:"Cảm ơn mọi người đã cùng chúng mình ăn mừng ở Đà Lạt – dù đến từ Đức, từ TP. Hồ Chí Minh hay từ xa hơn nữa. Chính các bạn đã làm cho ngày này trở nên thật đặc biệt. Mong mọi người đã về nhà bình an!",ty_ph:"Hãy tiếp tục tải ảnh và video lên album nhé – chúng mình trân trọng từng khoảnh khắc.",ty_film:"Phim cưới sẽ sớm có mặt ngay tại đây trong ứng dụng.",ty_film_btn:"Xem phim",ty_sign:"Thương mến, Judy, Sam & Aya",wx_h:"Thời tiết Đà Lạt",wx_typ:"Cuối tháng 12, Đà Lạt thường khô ráo và dễ chịu: ban ngày khoảng 22–26 °C, buổi tối và ban đêm se lạnh khoảng 12–16 °C. Nhớ mang áo khoác cho buổi tối bên hồ nhé.",wx_live:"Dự báo",wx_rain:"Mưa",story_title:"Câu chuyện của chúng mình",story_kicker:"Mọi chuyện bắt đầu thế nào",sp_play:"Phát cùng nhạc",sp_pause:"Tạm dừng",sp_ch:"Chương",ph2_title:"Sổ tay giao tiếp",ph2_kicker:"Deutsch · Tiếng Việt",ph2_hint:"Chạm DE hoặc VI để nghe cách phát âm.",nav_phr:"Giao tiếp",g_title:"Tìm người bí ẩn",g_kicker:"Trò chơi làm quen",g_who:"Bạn là ai?",g_pick:"Hãy chọn tên của bạn ở trên – hoặc mở đường link riêng của bạn.",g_draw:"Bốc thăm",g_find:"Hãy tìm người phù hợp với câu này:",g_guess:"Mình nghĩ đó là …",g_check:"Kiểm tra",g_send:"Gửi",g_ph:"Chọn tên",g_tell:"Gửi đáp án cho cô dâu chú rể 📲",g_msg:"Tìm người bí ẩn: Mình ({me}) đã tìm ra {n}! 🎉\nCâu: “{s}”\n({t})",g_due:"⏰ Hãy gửi đáp án cho cô dâu chú rể trước 19:15 (trước điệu nhảy đầu tiên) nhé! Đáp án công bố khi tráng miệng.",g_ok:"Chính xác! 🎉 Bạn đã tìm ra {n}.",g_no:"Chưa đúng – hỏi thêm mọi người nhé!",g_soon:"Trò chơi sắp bắt đầu – chúng mình đang thu thập các câu.",g_not:"Chưa có câu cho bạn – hỏi cô dâu chú rể nhé.",nav_game:"Trò chơi",mu_title:"Yêu cầu bài hát",mu_kicker:"Cho sàn nhảy",mu_label:"Bài hát nào nhất định phải có?",mu_btn:"Gửi bài hát qua WhatsApp",mu_msg:"Yêu cầu bài hát cho đám cưới: ",in_title:"Lưu thành ứng dụng",in_kicker:"Luôn trong tầm tay",in_ios:"iPhone: chạm “Chia sẻ” rồi “Thêm vào MH chính”.",in_and:"Android: chạm nút bên dưới – hoặc “Cài đặt ứng dụng” trong menu trình duyệt.",in_btn:"Cài đặt ứng dụng",in_done:"Ứng dụng đã được cài đặt. 🎉",footer:"Rất mong được đón tiếp bạn!"}};
+nav_ct:"Liên hệ",ct_title:"Liên hệ",ct_kicker:"Có câu hỏi? Nhắn cho chúng mình",nav_menu:"Thực đơn",nav_room:"Phòng",menu_title:"Thực đơn",menu_kicker:"Tiệc cưới",menu_std:"Thực đơn",menu_veg:"Món chay",room_title:"Phòng của bạn",room_kicker:"Phòng & bản đồ resort",villa_h:"Biệt thự Bến Hồ · các tầng",n31:"Đêm 31/12",n01:"Đêm 01/01",rm_none:"Không ở lại",rm_open:"Đang xác nhận",rm_sup:"Phòng Superior trong khách sạn – nhận số phòng tại lễ tân",rm_extra:"thêm 2 giường phụ",rm_ext:"Phòng riêng trong khách sạn – nhận số phòng tại lễ tân",room_none:"Chưa có phòng cho bạn – hãy liên hệ với chúng mình nhé.",room_l:"Phòng",floor_l:"Tầng",area_l:"Khu",room_with:"Ở cùng phòng",zoom_in:"Phóng to bản đồ",zoom_out:"Thu nhỏ bản đồ",lg_lake:"Villa 1 · Biệt thự Bến Hồ",lg_ours:"Biệt thự 4–7",lg_fac:"Nhà hàng, hồ bơi…",lg_oth:"Khu khách sạn",lg_pk:"Bãi đỗ xe",map_hint:"Chạm vào một toà nhà để xem thông tin",fl0:"Tầng dưới",fl1:"Tầng này (lối vào)",fl2:"Tầng trên",cal_btn:"📅 Thêm vào lịch",hello:"Xin chào {n}!",who_t:"Bạn là ai?",who_s:"Chọn tên của bạn – ứng dụng sẽ hiện chỗ ngồi, phòng và trò chơi của bạn.",who_pick:"– Chọn tên –",not_you:"Không phải bạn? Đổi tên",hello_t:"Rất vui vì bạn đến chung vui.",c_seat:"Bàn {t} · Ghế {p}",c_room:"Phòng {r}",live_bus:"Xe đang trên đường đến Đà Lạt – dự kiến đến lúc 15:00",live_nye:"Còn {t} đến nửa đêm 🎆",live_ny:"Chúc mừng năm mới! 🎆",live_in:"sau {m} phút",live_now:"Bây giờ:",live_next:"Tiếp theo:",live_at:"lúc",live_wait:"Hôm nay là ngày trọng đại! Bắt đầu lúc 14:00",live_back:"Hôm nay 12:00: xe về TP. Hồ Chí Minh · trả phòng trước 12:00",ty_g:"khách mời",ty_l:"ngôn ngữ",ty_y:"lời “Đồng ý”",ty_h:"Cảm ơn!",ty_k:"Vì một ngày thật đáng nhớ",ty_eye:"Chúng mình đã kết hôn",ty_me:"Cảm ơn {n}!",ty_t:"Cảm ơn mọi người đã cùng chúng mình ăn mừng ở Đà Lạt – dù đến từ Đức, từ TP. Hồ Chí Minh hay từ xa hơn nữa. Chính các bạn đã làm cho ngày này trở nên thật đặc biệt. Mong mọi người đã về nhà bình an!",ty_ph:"Hãy tiếp tục tải ảnh và video lên album nhé – chúng mình trân trọng từng khoảnh khắc.",ty_film:"Phim cưới sẽ sớm có mặt ngay tại đây trong ứng dụng.",ty_film_btn:"Xem phim",ty_sign:"Thương mến, Judy, Sam & Aya",wx_h:"Thời tiết Đà Lạt",wx_typ:"Cuối tháng 12, Đà Lạt thường khô ráo và dễ chịu: ban ngày khoảng 22–26 °C, buổi tối và ban đêm se lạnh khoảng 12–16 °C. Nhớ mang áo khoác cho buổi tối bên hồ nhé.",wx_live:"Dự báo",wx_rain:"Mưa",story_title:"Câu chuyện của chúng mình",story_kicker:"Mọi chuyện bắt đầu thế nào",sp_play:"Phát cùng nhạc",sp_pause:"Tạm dừng",sp_ch:"Chương",ph2_title:"Sổ tay giao tiếp",ph2_kicker:"Deutsch · Tiếng Việt",ph2_hint:"Chạm DE hoặc VI để nghe cách phát âm.",nav_phr:"Giao tiếp",g_title:"Tìm người bí ẩn",g_kicker:"Trò chơi làm quen",g_who:"Bạn là ai?",g_pick:"Hãy chọn tên của bạn ở trên – hoặc mở đường link riêng của bạn.",g_draw:"Bốc thăm",g_find:"Hãy tìm người phù hợp với câu này:",g_guess:"Mình nghĩ đó là …",g_check:"Kiểm tra",g_send:"Gửi",g_ph:"Chọn tên",g_tell:"Gửi đáp án cho cô dâu chú rể 📲",g_msg:"Tìm người bí ẩn: Mình ({me}) đã tìm ra {n}! 🎉\nCâu: “{s}”\n({t})",g_due:"⏰ Hãy gửi đáp án cho cô dâu chú rể trước 19:15 (trước điệu nhảy đầu tiên) nhé! Đáp án công bố khi tráng miệng.",g_ok:"Chính xác! 🎉 Bạn đã tìm ra {n}.",g_no:"Chưa đúng – hỏi thêm mọi người nhé!",g_soon:"Trò chơi sắp bắt đầu – chúng mình đang thu thập các câu.",g_not:"Chưa có câu cho bạn – hỏi cô dâu chú rể nhé.",nav_game:"Trò chơi",mu_title:"Yêu cầu bài hát",mu_kicker:"Cho sàn nhảy",mu_label:"Bài hát nào nhất định phải có?",mu_btn:"Gửi bài hát qua WhatsApp",mu_msg:"Yêu cầu bài hát cho đám cưới: ",in_title:"Lưu thành ứng dụng",in_kicker:"Luôn trong tầm tay",in_ios:"iPhone: chạm “Chia sẻ” rồi “Thêm vào MH chính”.",in_and:"Android: chạm nút bên dưới – hoặc “Cài đặt ứng dụng” trong menu trình duyệt.",in_btn:"Cài đặt ứng dụng",in_done:"Ứng dụng đã được cài đặt. 🎉",footer:"Cảm ơn bạn đã trở thành một phần trong câu chuyện tình yêu của chúng mình."}};
 const TIMES=["14:00","14:30","15:30","17:00","18:00","19:00","19:15","19:30","20:00","22:00"];
 
 const T1=[["MK","Sara"],["Soni","Hazu"],["Mi","Sang"],["Xuan","Hanh"],["Thanh7,5","Thao HN"],["Jimmy","Khoi Pham"],["Thao","Tran"],["Mit","Viet"],["Bo","RB"],["Bap","Mo Ut"],["Cau Ut","Duong 4"],["Ly","Di 4"],["Kien","By"],["Di 5","Di Quynh"],["Me Yen","Di Huong"],["Cha Hau","Di Sen"]];
@@ -1453,6 +1453,8 @@ const BIO={
 const STORY=[
 {
 "date": "13.05.2023 · München",
+"date_en": "13.05.2023 · Munich",
+"date_vi": "13.05.2023, ở Munich",
 "de": [
 "Kennengelernt & das erste Date",
 "„Hiii – it’s me Judy“: die erste Nachricht. Zum ersten Date ist Sam 5 Minuten zu spät – erst geht es auf einen langen Spaziergang an der Isar, danach ins Café Glück. Dort bestellt Judy ein Cola-Weizen, und beide hinterlassen einen bleibenden Eindruck :)"
@@ -1485,6 +1487,7 @@ const STORY=[
 },
 {
 "date": "September 2023",
+"date_vi": "Tháng 9.2023",
 "de": [
 "Sam wandert nach Vietnam aus",
 "Ein Ticket nach Saigon – und eine Fernbeziehung zwischen München und Vietnam beginnt."
@@ -1495,12 +1498,13 @@ const STORY=[
 ],
 "vi": [
 "Sam chuyển sang Việt Nam",
-"Một tấm vé đến Sài Gòn – và chuyện tình xa giữa Munich và Việt Nam bắt đầu."
+"Một tấm vé đến Sài Gòn – và chuyện tình yêu xa giữa Munich và Việt Nam bắt đầu."
 ],
 "img": "img/story-vietnam.jpg"
 },
 {
 "date": "November 2023",
+"date_vi": "Tháng 11.2023",
 "de": [
 "Überraschung zum Geburtstag",
 "Judy überrascht Sam an seinem Geburtstag in Vietnam – und bleibt zwei Monate."
@@ -1511,12 +1515,13 @@ const STORY=[
 ],
 "vi": [
 "Bất ngờ ngày sinh nhật",
-"Judy tạo bất ngờ cho Sam vào ngày sinh nhật anh ở Việt Nam – và ở lại hai tháng."
+"Judy tạo bất ngờ cho Sam vào ngày sinh nhật anh ở Việt Nam – và sắp xếp công việc để ở lại Việt Nam 2 tháng."
 ],
 "img": "img/story-besuch.jpg"
 },
 {
 "date": "April 2024",
+"date_vi": "Tháng 4.2024",
 "de": [
 "Abenteuer Taiwan",
 "Gemeinsame Reise nach Taipeh – Streetfood, Berge und viel zu wenig Schlaf."
@@ -1527,12 +1532,14 @@ const STORY=[
 ],
 "vi": [
 "Phiêu lưu Đài Loan",
-"Cùng nhau đến Đài Bắc – ẩm thực đường phố, núi non và rất ít giấc ngủ."
+"Cùng nhau đến Đài Bắc – khám phá ẩm thực, đường phố, núi non và rất ít giấc ngủ."
 ],
 "img": "img/story-taiwan.jpg"
 },
 {
 "date": "Dezember 2024",
+"date_en": "December 2024",
+"date_vi": "Tháng 12.2024",
 "de": [
 "Hongkong zu zweit",
 "Judy und Sam treffen sich in Hongkong."
@@ -1549,6 +1556,8 @@ const STORY=[
 },
 {
 "date": "Januar 2025",
+"date_en": "January 2025",
+"date_vi": "Tháng 1.2025",
 "imgs": ["img/story-wg.jpg", "img/story-wohnung.jpg"],
 "de": [
 "Zurück in München",
@@ -1565,6 +1574,8 @@ const STORY=[
 },
 {
 "date": "Februar 2025",
+"date_en": "February 2025",
+"date_vi": "Tháng 2.2025",
 "de": [
 "Positiver Test",
 "Die schönste Nachricht: Ein Baby ist unterwegs."
@@ -1580,6 +1591,8 @@ const STORY=[
 },
 {
 "date": "September 2025 · Marokko",
+"date_en": "September 2025 · Morocco",
+"date_vi": "Tháng 9.2025, ở Ma-rốc",
 "img": "img/story-babymoon.jpg",
 "de": [
 "Babymoon in Marokko",
@@ -1612,6 +1625,8 @@ const STORY=[
 },
 {
 "date": "September 2026 · Nordmazedonien",
+"date_en": "September 2026 · North Macedonia",
+"date_vi": "Tháng 9.2026, ở Bắc Macedonia",
 "de": [
 "Der Antrag",
 "Auf einem Boot in Nordmazedonien fragt Sam – und Judy sagt Ja. 💍"
@@ -1628,6 +1643,7 @@ const STORY=[
 },
 {
 "date": "01.01.2027 · Đà Lạt",
+"date_vi": "01.01.2027, ở Đà Lạt",
 "de": [
 "Wir sagen Ja",
 "Am Tuyền-Lâm-See – mit euch."
@@ -1637,7 +1653,7 @@ const STORY=[
 "By Tuyen Lam Lake – with all of you."
 ],
 "vi": [
-"Chúng mình nói “Có”",
+"Chúng mình trao lời hẹn ước",
 "Bên hồ Tuyền Lâm – cùng tất cả mọi người."
 ],
 "img": "img/story-hochzeit.jpg"
@@ -1738,7 +1754,7 @@ document.getElementById("phrlist").addEventListener("click",e=>{const b=e.target
 function renderStory(){const sec=document.getElementById("story");if(!STORY.length){sec.hidden=true;return}sec.hidden=false;const d=I[L];
   document.getElementById("storylist").innerHTML=STORY.map((s,n)=>{const x=s[L]||s.de||s.en;
     const ph=s.img?`<img src="${s.img}" alt="${x[0]}" loading="lazy">`:s.imgs?`<div class="duo">${s.imgs.map(u=>`<img src="${u}" alt="${x[0]}" loading="lazy">`).join("")}</div>`:"";
-    return `<li><div class="st-card">${ph?`<div class="st-ph">${ph}<time class="st-date">${s.date}</time></div>`:""}<div class="st-body"><span class="st-no">${d.sp_ch} ${String(n+1).padStart(2,"0")}${ph?"":" · "+s.date}</span><strong>${x[0]}</strong><p>${x[1]||""}</p></div></div></li>`}).join("");
+    return `<li><div class="st-card">${ph?`<div class="st-ph">${ph}<time class="st-date">${s["date_"+L]||s.date}</time></div>`:""}<div class="st-body"><span class="st-no">${d.sp_ch} ${String(n+1).padStart(2,"0")}${ph?"":" · "+(s["date_"+L]||s.date)}</span><strong>${x[0]}</strong><p>${x[1]||""}</p></div></div></li>`}).join("");
   stObserve();spLabel()}
 // Zeitleiste: Kapitel einblenden, Linie füllt sich beim Scrollen
 let stIO=null;
