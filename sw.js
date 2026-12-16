@@ -1,6 +1,6 @@
 // Offline-Cache für die Hochzeits-App. Schnell: Bilder, Schriften & Icons kommen sofort aus dem Cache (und werden im Hintergrund aktualisiert);
 // die Seite selbst kommt frisch aus dem Netz – bei schwachem Netz nach spätestens 2,5 s aus dem Cache.
-const CACHE = "js-wedding-v59";
+const CACHE = "js-wedding-v60";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 const IMGS = ["img/hero-cover4.jpg","img/hl-tag.png","img/hl-j.png","img/hl-bar.png","img/hl-s.png","img/hl-wedding.png","img/hl-date.png","img/hl-hat.png","img/hl-x.png","img/hl-pretzel.png", "img/stay-terracotta.jpg", "img/bus-dalat.jpg", "img/nye-dalat.jpg"]; // werden nach der Installation still vorgeladen
 self.addEventListener("install", e => {
