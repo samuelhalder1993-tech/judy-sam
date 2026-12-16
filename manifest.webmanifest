@@ -1,13 +1,13 @@
 {
-  "name": "Nón lá x Brezel",
-  "short_name": "Nón lá x Brezel",
+  "name": "Judy & Sam · 01.01.2027",
+  "short_name": "J & S",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#FCF3EC",
   "theme_color": "#FCF3EC",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+    {"src": "icon2-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon2-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
   ]
 }
