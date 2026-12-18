@@ -932,9 +932,9 @@ nav_ct:"Liên hệ",ct_title:"Liên hệ",ct_kicker:"Có câu hỏi? Nhắn cho 
 const TIMES=["14:00","14:30","15:30","17:00","18:00","19:00","19:15","19:30","20:00","22:00"];
 
 const T1=[["Minh Khôi","Sara"],["Sơn","Hazu"],["Mi","Sang"],["Xuân","Hạnh Bùi"],["Thành","Thảo Đỗ"],["Jimmy","N.Khôi Phạm"],["Vanessa","Trân"],["Mít Vân","Zhu Yue"],["Bơ","Ruby"],["Bắp","Mợ Út"],["Cậu Út","Dượng 4"],["Ly","Dì Tư"],["Kiên","By - Như Ngọc"],["Dì Năm","Dì Quỳnh"],["Mẹ Yến","Dì Hương"],["Cha Hậu","Dì Sen"]];
-const T2=[["Duy","Leia"],["Trung","Yến Thuý"],["Viky","Khoa"],["Clara","Idir"],["Henry","Tracy"],["Leo","Quỳnh Anh"],["Feli","Shawn"],["Jan","Vincent"],["Nina","Meli"],["Lena","Caro"],["Dennis","Tobi"],["Basti","Kai"],["Salo","David"],["Jonas","Inge"],["Claire","Martin"],["Joey","Stephie"]];
+const T2=[["Duy","Leia"],["Trung","Yến Thuý"],["Vicky","Khoa"],["Clara","Idir"],["Henry","Tracy"],["Leo","Quỳnh Anh"],["Feli","Shawn"],["Jan","Vincent"],["Nina","Meli"],["Lena","Caro"],["Dennis","Tobi"],["Basti","Kai"],["Salo","David"],["Jonas","Inge"],["Claire","Martin"],["Joey","Stephie"]];
 // Gäste, die Englisch sprechen (nach Namen – bleibt richtig, auch wenn sich die Sitzordnung ändert)
-const EN_SPEAKERS=new Set(["Leia", "Yến Thuý", "Viky", "Khoa", "Clara", "Idir", "Henry", "Tracy", "Leo", "Quỳnh Anh", "Feli", "Shawn", "Jan", "Vincent", "Nina", "Meli", "Lena", "Caro", "Dennis", "Tobi", "Basti", "Kai", "Salo", "David", "Inge", "Jonas", "Claire", "Martin", "Joey", "Stephie", "Sơn", "Sara", "Mi", "Hazu", "Thành", "Xuân", "Duy", "Trung", "Sang", "Jimmy", "Hạnh Bùi", "Vanessa", "Thảo Đỗ", "Mít Vân", "N.Khôi Phạm", "Bơ", "Zhu Yue", "Bắp", "Trân", "Ruby", "By - Như Ngọc", "Kiên", "Dì Năm"]);
+const EN_SPEAKERS=new Set(["Leia", "Yến Thuý", "Vicky", "Khoa", "Clara", "Idir", "Henry", "Tracy", "Leo", "Quỳnh Anh", "Feli", "Shawn", "Jan", "Vincent", "Nina", "Meli", "Lena", "Caro", "Dennis", "Tobi", "Basti", "Kai", "Salo", "David", "Inge", "Jonas", "Claire", "Martin", "Joey", "Stephie", "Sơn", "Sara", "Mi", "Hazu", "Thành", "Xuân", "Duy", "Trung", "Sang", "Jimmy", "Hạnh Bùi", "Vanessa", "Thảo Đỗ", "Mít Vân", "N.Khôi Phạm", "Bơ", "Zhu Yue", "Bắp", "Trân", "Ruby", "By - Như Ngọc", "Kiên", "Dì Năm"]);
 const G=[];
 [[T1,1],[T2,2]].forEach(([t,n])=>t.forEach((r,i)=>r.forEach((name,side)=>G.push({name,table:n,seat:t.length-i,row:i,side}))));
 const TT=n=>n===1?T1:T2;
@@ -1043,7 +1043,7 @@ document.getElementById("tab-veg").onclick=()=>{menuKind="veg";renderMenu()};
 // Zimmerzuteilung hier eintragen: "Name": "Zimmernummer"  (Name genau wie im Sitzplan)
 // Zimmereinteilung: Name (wie im Sitzplan): [Nacht 31.12., Nacht 01.01.]
 // V1-R12 = Villa 1 (Lakeside Villa) Zimmer 12 · SUP = Superior-Zimmer im Hotel · - = keine Übernachtung · ? = noch offen · + = mit 2 Zusatzbetten
-const ROOMS={"Minh Khôi": ["SUP", "SUP"], "Ly": ["V1-R13", "V5-R3"], "Stephie": ["V7-R1", "V7-R1"], "Martin": ["V7-R1", "V7-R1"], "Jonas": ["V6-R1", "V6-R1"], "Inge": ["V7-R2", "V7-R2"], "Joey": ["V7-R3", "V7-R3"], "Claire": ["V7-R3", "V7-R3"], "David": ["V7-R2", "V7-R2"], "Salo": ["V6-R2", "V6-R2"], "Basti": ["V6-R2", "V6-R2"], "Meli": ["V1-R1", "V1-R1"], "Vincent": ["V1-R1", "V1-R1"], "Tobi": ["V1-R2", "V1-R2"], "Caro": ["V1-R2", "V1-R2"], "Jan": ["V1-R3", "V1-R3"], "Nina": ["V1-R3", "V1-R3"], "Dennis": ["V1-R4", "V1-R4"], "Lena": ["V1-R4", "V1-R4"], "Kai": ["V6-R3", "V6-R3"], "Leo": ["V1-R14", "V1-R14"], "Feli": ["V1-R14", "V1-R14"], "Jimmy": ["V1-R10", "V1-R10"], "Thành": ["V1-R8", "V1-R8"], "Xuân": ["V1-R8", "V1-R8"], "Sơn": ["SUP", "SUP"], "Mi": ["SUP", "SUP"], "Hazu": ["V1-R6", "V1-R6"], "Sara": ["V1-R6", "V1-R6"], "Khoa": ["-", "EXT"], "Yến Thuý": ["-", "EXT"], "Idir": ["V1-R7", "V1-R7"], "Tracy": ["V1-R7", "V1-R7"], "Quỳnh Anh": ["V1-R12", "V1-R12"], "Shawn": ["V1-R12", "V1-R12"], "Viky": ["V1-R15", "V1-R15"], "Henry": ["V1-R9", "V1-R9"], "Clara": ["V1-R9", "V1-R9"], "Sang": ["-", "V1-R13"], "Trung": ["-", "SUP"], "Duy": ["-", "SUP"], "Thảo Đỗ": ["-", "-"],
+const ROOMS={"Minh Khôi": ["SUP", "SUP"], "Ly": ["V1-R13", "V5-R3"], "Stephie": ["V7-R1", "V7-R1"], "Martin": ["V7-R1", "V7-R1"], "Jonas": ["V6-R1", "V6-R1"], "Inge": ["V7-R2", "V7-R2"], "Joey": ["V7-R3", "V7-R3"], "Claire": ["V7-R3", "V7-R3"], "David": ["V7-R2", "V7-R2"], "Salo": ["V6-R2", "V6-R2"], "Basti": ["V6-R2", "V6-R2"], "Meli": ["V1-R1", "V1-R1"], "Vincent": ["V1-R1", "V1-R1"], "Tobi": ["V1-R2", "V1-R2"], "Caro": ["V1-R2", "V1-R2"], "Jan": ["V1-R3", "V1-R3"], "Nina": ["V1-R3", "V1-R3"], "Dennis": ["V1-R4", "V1-R4"], "Lena": ["V1-R4", "V1-R4"], "Kai": ["V6-R3", "V6-R3"], "Leo": ["V1-R14", "V1-R14"], "Feli": ["V1-R14", "V1-R14"], "Jimmy": ["V1-R10", "V1-R10"], "Thành": ["V1-R8", "V1-R8"], "Xuân": ["V1-R8", "V1-R8"], "Sơn": ["SUP", "SUP"], "Mi": ["SUP", "SUP"], "Hazu": ["V1-R6", "V1-R6"], "Sara": ["V1-R6", "V1-R6"], "Khoa": ["-", "EXT"], "Yến Thuý": ["-", "EXT"], "Idir": ["V1-R7", "V1-R7"], "Tracy": ["V1-R7", "V1-R7"], "Quỳnh Anh": ["V1-R12", "V1-R12"], "Shawn": ["V1-R12", "V1-R12"], "Vicky": ["V1-R15", "V1-R15"], "Henry": ["V1-R9", "V1-R9"], "Clara": ["V1-R9", "V1-R9"], "Sang": ["-", "V1-R13"], "Trung": ["-", "SUP"], "Duy": ["-", "SUP"], "Thảo Đỗ": ["-", "-"],
 "N.Khôi Phạm": ["-", "-"], "Hạnh Bùi": ["V1-R5", "V1-R5"], "Vanessa": ["V1-R11", "V1-R11"], "Mít Vân": ["V1-R11", "V1-R11"], "Cha Hậu": ["-", "V5-R1"], "Mẹ Yến": ["-", "V5-R1"], "Dì Sen": ["-", "V5-R2"], "Dì Quỳnh": ["-", "V5-R1"], "Dì Hương": ["-", "V5-R1"], "Kiên": ["V1-R13", "V5-R3"], "Dì Năm": ["-", "V4-R1"], "Dì Tư": ["-", "V4-R2"], "Dượng 4": ["-", "V4-R2"], "By - Như Ngọc": ["-", "V4-R2"], "Cậu Út": ["-", "V4-R3+"], "Mợ Út": ["-", "V4-R3+"], "Trân": ["-", "V4-R1"], "Zhu Yue": ["-", "V4-R1"], "Sam": ["EXT", "EXT"], "Judy": ["EXT", "EXT"], "Leia": ["-", "EXT"]};
 const EXTRA=["Sam","Judy"];
 // Etagen der Lakeside Villa (Villa 1), wie auf dem Schild: oben 8721–8725, Eingang 8711–8715, unten 8701–8705
@@ -1293,7 +1293,7 @@ const STATEMENTS={
 "de": "Ex-Arzt, jetzt Trader",
 "vi": "Từng là bác sĩ, giờ là trader"
 },
-"Viky": {
+"Vicky": {
 "en": "Used to work for a Saigon nightlife company",
 "de": "Hat früher für eine Nightlife-Firma in Saigon gearbeitet",
 "vi": "Từng làm cho một công ty giải trí về đêm ở Sài Gòn"
@@ -1471,7 +1471,7 @@ const BIO={
 "de": "Sams Ex-Kollegin bei Robert Walters in Ho-Chi-Minh-Stadt und gute Freundin",
 "vi": "Bạn và đồng nghiệp cũ của Sam ở Robert Walters, TP. Hồ Chí Minh"
 },
-"Viky": {
+"Vicky": {
 "en": "Sam's friend and former colleague at Robert Walters in Ho Chi Minh City",
 "de": "Sams Ex-Kollegin bei Robert Walters in Ho-Chi-Minh-Stadt und gute Freundin",
 "vi": "Bạn và đồng nghiệp cũ của Sam ở Robert Walters, TP. Hồ Chí Minh"
@@ -1835,7 +1835,7 @@ const STORY=[
 const SONG_TO="491788387628"; // Songwünsche gehen per WhatsApp an Sam
 // =====================================================================
 const slug=x=>x.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/gi,"d").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-const RENAMED={"Thao": "Vanessa", "Viet": "Zhu Yue", "Maxi": "Vincent", "MK": "Minh Khôi", "Soni": "Sơn", "Xuan": "Xuân", "Thanh7,5": "Thành", "Mit": "Mít Vân", "Bo": "Bơ", "Bap": "Bắp", "Cau Ut": "Cậu Út", "Kien": "Kiên", "Di 5": "Dì Năm", "Me Yen": "Mẹ Yến", "Cha Hau": "Cha Hậu", "Hanh": "Hạnh Bùi", "Thao HN": "Thảo Đỗ", "Khoi Pham": "N.Khôi Phạm", "Tran": "Trân", "RB": "Ruby", "Mo Ut": "Mợ Út", "Duong 4": "Dượng 4", "Di 4": "Dì Tư", "By": "By - Như Ngọc", "Di Quynh": "Dì Quỳnh", "Di Huong": "Dì Hương", "Di Sen": "Dì Sen", "Khoa vo": "Yến Thuý", "QA": "Quỳnh Anh"};
+const RENAMED={"Viky": "Vicky", "Thao": "Vanessa", "Viet": "Zhu Yue", "Maxi": "Vincent", "MK": "Minh Khôi", "Soni": "Sơn", "Xuan": "Xuân", "Thanh7,5": "Thành", "Mit": "Mít Vân", "Bo": "Bơ", "Bap": "Bắp", "Cau Ut": "Cậu Út", "Kien": "Kiên", "Di 5": "Dì Năm", "Me Yen": "Mẹ Yến", "Cha Hau": "Cha Hậu", "Hanh": "Hạnh Bùi", "Thao HN": "Thảo Đỗ", "Khoi Pham": "N.Khôi Phạm", "Tran": "Trân", "RB": "Ruby", "Mo Ut": "Mợ Út", "Duong 4": "Dượng 4", "Di 4": "Dì Tư", "By": "By - Như Ngọc", "Di Quynh": "Dì Quỳnh", "Di Huong": "Dì Hương", "Di Sen": "Dì Sen", "Khoa vo": "Yến Thuý", "QA": "Quỳnh Anh"};
 const OLDNAME=Object.fromEntries(Object.entries(RENAMED).map(([a,b])=>[b,a]));
 const ALLNAMES=[...G.map(g=>g.name).filter(Boolean),...EXTRA];
 // Sonderzugang ohne Platz & Zimmer, mit Passwort (sieht die Dankesworte jederzeit)
