@@ -1834,7 +1834,7 @@ function bioOf(n){return n&&BIO[n]?`<span class="bio">${n}: ${BIO[n][L]||BIO[n].
 let ME=null;
 
 // ---------- Persönlicher Link ?g=name ----------
-function renderPicker(){const d=I[L],h=document.getElementById("hello");const opts=ALLNAMES.filter(n=>n!==TA).sort((a,b)=>a.localeCompare(b,"de")).map(n=>`<option>${n}</option>`).join("");
+function renderPicker(){const d=I[L],h=document.getElementById("hello");const opts=ALLNAMES.slice().sort((a,b)=>a.localeCompare(b,"de")).map(n=>`<option>${n}</option>`).join("");
   h.innerHTML=`<strong>${d.who_t}</strong><span>${d.who_s}</span><select id="mepick" aria-label="${d.who_t}"><option value="">${d.who_pick}</option>${opts}</select>`;h.hidden=false;
   document.getElementById("mepick").onchange=e=>{const n=e.target.value;if(!n)return;try{localStorage.setItem("me",n)}catch(x){}setMe(n)}}
 function setMe(name,silent){ME=name;const d=I[L],h=document.getElementById("hello");
