@@ -2187,7 +2187,8 @@ function renderLcm(){if(lcmFor(ME)&&ME!==TA&&Date.now()>=VN("2027-01-01","12:00"
   {const c=START.findLastIndex(t=>n>=t);if(fresh&&c>=0&&n<END&&c!==lcmAutoMin){lcmAutoMin=c;liveMin=c;renderLive()}}
   // neue Rede freigeschaltet → dorthin wechseln und einmal hinscrollen
   if(nw>=0&&nw!==spSeen&&ME!==TA){spSeen=nw;spT=nw;let k="lcm-seen-"+nw;let go=true;try{if(sessionStorage.getItem(k))go=false;else sessionStorage.setItem(k,1)}catch(e){}if(go)setTimeout(()=>sec.scrollIntoView({behavior:"smooth",block:"start"}),400)}
-  lcmPaint();document.getElementById("lcmtext").style.setProperty("--lcm",lcmZ);
+  if(!document.getElementById("sptxt")&&!document.querySelector("#loicamon .lcm-gh[open]"))lcmPaint(); // nicht neu zeichnen, solange bearbeitet wird
+  document.getElementById("lcmtext").style.setProperty("--lcm",lcmZ);
   sec.querySelector(".lcm-new").hidden=!fresh;}
 document.querySelectorAll("#loicamon [data-lcm]").forEach(b=>b.onclick=()=>{lcmZ=Math.min(1.6,Math.max(.8,Math.round((lcmZ+.15*+b.dataset.lcm)*100)/100));try{localStorage.setItem("lcmz",lcmZ)}catch(e){}document.getElementById("lcmtext").style.setProperty("--lcm",lcmZ)});
 const _setMe5=setMe;setMe=function(n,s){_setMe5(n,s);renderLcm()};
