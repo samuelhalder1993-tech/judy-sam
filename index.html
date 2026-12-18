@@ -156,7 +156,8 @@ nav.lang button[aria-pressed="true"]{background:var(--deep);border-color:var(--d
 .bnr.cover{width:100vw;margin-left:calc(50% - 50vw)}
 /* Sprachauswahl: immer gleiche Position und Anordnung (nebeneinander, oben rechts) – springt beim Scrollen nicht */
 nav.lang:not(.solid){pointer-events:none}
-nav.lang:not(.solid) button{pointer-events:auto;min-width:48px}
+nav.lang:not(.solid) button{pointer-events:auto}
+nav.lang button{min-width:48px}
 .bnr-art{position:absolute;inset:0}.fly{display:none}
 .bnr.cover .bnr-art{inset:auto;left:50%;top:0;width:max(100vw,calc(max(100svh,520px)*941/1671));aspect-ratio:941/1671;transform-origin:50% 0;animation:kbw 22s ease-out both}
 .bnr.cover .bnr-img{object-fit:fill;animation:none;transform:none}
