@@ -2129,8 +2129,7 @@ const SPEECH=[
   {id:"tz",l:"Phù dâu & phù rể",h:"Phát biểu của phù dâu & phù rể",at:VN("2027-01-01","17:00"),k:["de","en","vi"]},
   {id:"bp",l:"Cô dâu & chú rể",h:"Lời cảm ơn của cô dâu chú rể",at:VN("2027-01-01","17:00"),k:["en","vi"]},
   {id:"vow",l:"Lời thề",h:"Lời thề của cô dâu chú rể",at:VN("2027-01-01","14:30"),k:["en","vi"]},
-  // Rede von Judys Mama (Trauzeugin) – vi + en zeitverschlüsselt in speeches.json (tl.me, tl["me@en"]); Gäste ohne Englisch sehen beide Sprachen
-  {id:"me",l:"Mẹ cô dâu",h:"Phát biểu của mẹ cô dâu",at:VN("2027-01-01","17:00"),k:["vi","en"],gk:["vi","en"]}
+  {id:"me",l:"Mẹ cô dâu",h:"Phát biểu của mẹ cô dâu",at:VN("2027-01-01","17:00"),k:["vi","en"]}
 ];
 const SPT={};let taReady=false; // entschlüsselte Texte: SPT[id][lang]
 const spTxt=(i,k)=>(SPT[SPEECH[i].id]||{})[k]||[];
@@ -2138,13 +2137,13 @@ const spTxt=(i,k)=>(SPT[SPEECH[i].id]||{})[k]||[];
 let tlP=null;const spBusy={};
 const tlLoad=()=>tlP||(tlP=new Promise((ok,no)=>{const x=document.createElement("script");x.src="tlock.js?v=2";x.onload=()=>ok(window.TL);x.onerror=()=>{tlP=null;no()};document.head.appendChild(x)}));
 function spFetch(){if(!lcmFor(ME)||ME===TA)return;SPEECH.forEach(sp=>{const c=SP_TL[sp.id];if(!c||spBusy[sp.id]||(SPT[sp.id]||{}).vi||Date.now()<sp.at)return;spBusy[sp.id]=1;
-  tlLoad().then(async T=>{const x=await T.decrypt(c),ce=SP_TL[sp.id+"@en"],en=ce?await T.decrypt(ce).then(JSON.parse).catch(()=>null):null;return [x,en]}).then(([x,en])=>{if(SP_TL[sp.id]!==c)return;SPT[sp.id]=Object.assign(SPT[sp.id]||{},{vi:JSON.parse(x)},en?{en}:{});spSrc[sp.id]=c;renderLcm()}).catch(()=>{}).finally(()=>{spBusy[sp.id]=0})})}
+  tlLoad().then(T=>T.decrypt(c)).then(x=>{if(SP_TL[sp.id]!==c)return;SPT[sp.id]=Object.assign(SPT[sp.id]||{},{vi:JSON.parse(x)});spSrc[sp.id]=c;renderLcm()}).catch(()=>{}).finally(()=>{spBusy[sp.id]=0})})}
 const SP_LN={de:"Deutsch",en:"English",vi:"Tiếng Việt"};
 let spT=1,spL={},spSeen=-1;try{const v=JSON.parse(localStorage.getItem("sptab")||"null");if(v){spT=v.t;spL=v.l||{}}}catch(e){}
 const lcmHTML=a=>a.length?a.map(x=>x.startsWith("## ")?`<p class="lcm-who serif">${x.slice(3)}</p>`:`<p>${x}</p>`).join(""):`<p class="lcm-empty">Chưa có nội dung</p>`;
 // welche Reden sieht ME gerade?
 const spVis=()=>ME===TA?(taReady?SPEECH.map((_,i)=>i):[]):lcmFor(ME)?SPEECH.map((_,i)=>i).filter(i=>now()>=SPEECH[i].at&&spTxt(i,"vi").length>0):[];
-const spKeys=i=>ME===TA?SPEECH[i].k:(SPEECH[i].gk||["vi"]).filter(k=>spTxt(i,k).length);
+const spKeys=i=>ME===TA?SPEECH[i].k:["vi"];
 const spNewest=v=>v.reduce((m,i)=>m<0||SPEECH[i].at>SPEECH[m].at?i:m,-1);
 function lcmPaint(){const t=document.getElementById("lcmtext"),tabs=document.getElementById("lcmtabs"),lg=document.getElementById("lcmlangs"),ta=ME===TA,vis=spVis();
   if(!vis.includes(spT))spT=spNewest(vis);
@@ -2167,8 +2166,6 @@ function spParse(txt){const out=[];let cur=[];const push=()=>{if(cur.length){out
 // alles neu verschlüsseln und speeches.json über die GitHub-API ersetzen
 async function spPut(msg){if(!GH||!taRaw)throw Error("Chưa kết nối GitHub");const T=await tlLoad();const tl={};
   for(const sp of SPEECH){const vi=(SPT[sp.id]||{}).vi||[];if(vi.length)tl[sp.id]=await T.encrypt(sp.at,JSON.stringify(vi))}
-  // Einträge, die Tuan Anh nicht hat (z. B. Rede von Judys Mama), unverändert behalten
-  for(const id in SP_TL){const b=id.split("@")[0];if(!(id in tl)&&(id.includes("@")||!SPT[b]))tl[id]=SP_TL[id]}
   const all={};SPEECH.forEach(sp=>{if(SPT[sp.id])all[sp.id]=SPT[sp.id]});all._gh=GH;
   const iv=crypto.getRandomValues(new Uint8Array(12)),k=await crypto.subtle.importKey("raw",taRaw,"AES-GCM",false,["encrypt"]);
   const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},k,new TextEncoder().encode(JSON.stringify(all)));
