@@ -2114,6 +2114,12 @@ addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;renderI
 addEventListener("appinstalled",()=>{deferred=null;hideBar();sheet.hidden=true;renderInstall()});
 setTimeout(showBar,3500);
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+/* iPhone-App vom Homescreen lädt beim Zurückkehren nicht neu: beim Öffnen prüfen, ob es eine neue Version gibt, und dann neu laden */
+(function(){if(location.protocol!=="https:")return;let tag=null,busy=false;
+const ver=()=>fetch("index.html",{method:"HEAD",cache:"no-store"}).then(r=>r.ok?(r.headers.get("etag")||r.headers.get("last-modified")):null).catch(()=>null);
+ver().then(v=>{tag=v});
+const check=()=>{if(busy||!tag||document.visibilityState!=="visible")return;busy=true;ver().then(v=>{busy=false;if(v&&v!==tag){tag=v;location.reload()}})};
+document.addEventListener("visibilitychange",check);addEventListener("pageshow",e=>{if(e.persisted)check()});addEventListener("focus",check);})();
 
 // ---------- Spiel: Finde die Person ----------
 // Jede Person wird genau einmal gezogen und niemand zieht sich selbst (fester Ring aus gemischter Liste).
