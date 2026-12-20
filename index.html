@@ -320,6 +320,7 @@ html[lang=vi] body,html[lang=vi] .mapin svg,html[lang=vi] :is(button,select,inpu
 .myoutfit .new{position:absolute;top:14px;right:14px;padding:2px 9px;border-radius:999px;background:var(--deep);color:#fff;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
 .myoutfit h3{margin:0 0 4px;font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:500;color:var(--deep)}
 .myoutfit .of-sub{margin:0 0 12px;color:var(--muted);font-size:14px}
+.myoutfit .of-about{margin:0 0 14px;font-size:14.5px;line-height:1.5;font-style:italic}
 .myoutfit img{display:block;width:100%;max-width:300px;margin:0 auto 14px;border-radius:12px}
 .myoutfit ul{margin:0;padding:0;list-style:none}.myoutfit li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.45}
 .myoutfit li span:first-child{flex:none;width:22px;text-align:center}
@@ -1887,19 +1888,19 @@ rq.addEventListener("change",()=>{if(rq.value!==""){const n=rq.value.startsWith(
 const OUTFIT={"Kai":"grey","David":"grey","Tobi":"brown","Vincent":"brown","Dennis":"brown","Leo":"brown","Jonas":"brown","Jan":"brown"};
 const OF_KEY="outfit-seen-1";
 const OF_TX={
-de:{nw:"Neu",upd:"Neues Update für dich",upd_t:"Dein Ao-Dao-Outfit ist da",view:"Ansehen",h:"Dein Outfit",sub:"Ao Dao für die Hochzeit am 01.01.",
+de:{nw:"Neu",upd:"Neues Update für dich",upd_t:"Dein Ao-Dao-Outfit ist da",view:"Ansehen",h:"Dein Outfit",sub:"Für die Hochzeit am 01.01.",about:"Der <b>Ao Dao</b> ist eine Mischung aus klassischem Sakko und traditionellem vietnamesischem Áo dài – westliche und vietnamesische Kultur in einem Outfit.",
  grey:"Ao Dao in <b>Grau</b> mit <b>weißer Hose</b>",brown:"Ao Dao in <b>Braun</b> mit <b>weißer Hose</b>",
  grey_fit:"Dein Outfit wird für dich maßgeschneidert – Anprobe und Anpassungen sind vom <b>27. bis 29. Dezember</b> möglich.",
  brown_fit:"Die Hose wird nach deiner Größe und deinem Gewicht ausgewählt (Standardgrößen).",
  wish:"Hast du einen Wunsch? Sag Sam einfach Bescheid.",shoes:"Dazu passen <b>weiße Sneaker</b> perfekt.",btn:"Sam per WhatsApp schreiben",
  wa:"Hi Sam, zu meinem Ao Dao habe ich noch einen Wunsch: "},
-en:{nw:"New",upd:"New update for you",upd_t:"Your Ao Dao outfit is here",view:"View",h:"Your outfit",sub:"Ao Dao for the wedding on 1 January",
+en:{nw:"New",upd:"New update for you",upd_t:"Your Ao Dao outfit is here",view:"View",h:"Your outfit",sub:"For the wedding on 1 January",about:"The <b>Ao Dao</b> is a mix of a classic suit jacket and the traditional Vietnamese áo dài – Western and Vietnamese culture in one outfit.",
  grey:"Ao Dao in <b>grey</b> with <b>white trousers</b>",brown:"Ao Dao in <b>brown</b> with <b>white trousers</b>",
  grey_fit:"Your outfit is tailored for you – fittings and adjustments are possible from <b>27 to 29 December</b>.",
  brown_fit:"Your trousers are chosen based on your height and weight (standard sizes).",
  wish:"Any wishes? Just let Sam know.",shoes:"<b>White sneakers</b> go perfectly with it.",btn:"Message Sam on WhatsApp",
  wa:"Hi Sam, I have a wish for my Ao Dao: "},
-vi:{nw:"Mới",upd:"Cập nhật mới cho bạn",upd_t:"Trang phục Ao Dao của bạn đã có",view:"Xem",h:"Trang phục của bạn",sub:"Ao Dao cho lễ cưới ngày 01/01",
+vi:{nw:"Mới",upd:"Cập nhật mới cho bạn",upd_t:"Trang phục Ao Dao của bạn đã có",view:"Xem",h:"Trang phục của bạn",sub:"Cho lễ cưới ngày 01/01",about:"<b>Ao Dao</b> là sự kết hợp giữa áo vest cổ điển và áo dài truyền thống Việt Nam – văn hóa phương Tây và Việt Nam trong cùng một bộ trang phục.",
  grey:"Ao Dao màu <b>xám</b> với <b>quần trắng</b>",brown:"Ao Dao màu <b>nâu</b> với <b>quần trắng</b>",
  grey_fit:"Trang phục được may đo riêng cho bạn – có thể thử và chỉnh sửa từ <b>27 đến 29/12</b>.",
  brown_fit:"Quần được chọn theo chiều cao và cân nặng của bạn (size tiêu chuẩn).",
@@ -1910,7 +1911,7 @@ function ofMarkSeen(){try{localStorage.setItem(OF_KEY,"1")}catch(e){}document.ge
 function renderOutfit(){const box=document.getElementById("myoutfit"),toast=document.getElementById("oftoast"),c=ME&&OUTFIT[ME],t=OF_TX[L]||OF_TX.en;
   if(!c){box.hidden=true;box.innerHTML="";toast.hidden=true;return}
   const seen=ofSeen(),wa="https://wa.me/"+SONG_TO+"?text="+encodeURIComponent(t.wa);
-  box.innerHTML=`${seen?"":`<span class="new">${t.nw}</span>`}<h3>${t.h}</h3><p class="of-sub">${t.sub}</p><img src="img/aodai-${c}.jpg" alt="" loading="lazy"><ul>
+  box.innerHTML=`${seen?"":`<span class="new">${t.nw}</span>`}<h3>${t.h}</h3><p class="of-sub">${t.sub}</p><p class="of-about">${t.about}</p><img src="img/aodai-${c}.jpg" alt="" loading="lazy"><ul>
 <li><span>👔</span><span>${t[c]}</span></li><li><span>📏</span><span>${t[c+"_fit"]}</span></li><li><span>💬</span><span>${t.wish}</span></li><li><span>👟</span><span>${t.shoes}</span></li></ul>
 <p style="text-align:center"><a class="btn solid" href="${wa}" target="_blank" rel="noopener">${t.btn}</a></p>`;box.hidden=false;
   const h=document.getElementById("hello");if(!seen&&h&&!h.querySelector(".upd")&&h.querySelector("#meswitch")){const a=document.createElement("a");a.className="upd";a.href="#myoutfit";a.innerHTML=`🔔 <span><b>${t.upd}</b><br>${t.upd_t}</span><i>›</i>`;a.onclick=ofMarkSeen;h.querySelector(".chips").after(a)}
