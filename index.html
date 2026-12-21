@@ -1896,6 +1896,10 @@ function setMe(name,silent){ME=name;const d=I[L],h=document.getElementById("hell
 (function(){let n=null;try{const p=new URLSearchParams(location.search).get("g");if(p){n=ALLNAMES.find(x=>slug(x)===slug(p))||RENAMED[Object.keys(RENAMED).find(k=>slug(k)===slug(p))]||null;if(n)try{localStorage.setItem("me",n)}catch(e){}}if(!n){const m0=localStorage.getItem("me"),m=RENAMED[m0]||m0;if(m&&ALLNAMES.includes(m)){n=m;if(m!==m0)localStorage.setItem("me",m)}}}catch(e){}if(n)setTimeout(()=>setMe(n),0)})();
 q.addEventListener("change",()=>{if(q.value!==""){const n=G[+q.value].name;if(n!==ME){ME=n;renderGame()}}});
 rq.addEventListener("change",()=>{if(rq.value!==""){const n=rq.value.startsWith("x:")?rq.value.slice(2):G[+rq.value].name;if(n!==ME){ME=n;renderGame()}}});
+// Erste Namenswahl im Sitzplatz- oder Zimmer-Finder merken (spätere Suchen nach anderen Gästen überschreiben sie nicht)
+function rememberFirst(n){let has=null;try{has=localStorage.getItem("me")}catch(e){}if(has||!n||!ALLNAMES.includes(n))return;try{localStorage.setItem("me",n)}catch(e){}setMe(n,true)}
+q.addEventListener("change",()=>{if(q.value!=="")rememberFirst(G[+q.value].name)});
+rq.addEventListener("change",()=>{if(rq.value!=="")rememberFirst(rq.value.startsWith("x:")?rq.value.slice(2):G[+rq.value].name)});
 
 
 // ---------- Persönliches Áo-dài-Outfit (Groomsmen) ----------
