@@ -338,6 +338,7 @@ html[lang=vi] body,html[lang=vi] .mapin svg,html[lang=vi] :is(button,select,inpu
 .jga ol{margin:0;padding:0;list-style:none}.jga li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.45}
 .jga li:first-child{border-top:0}.jga .tm{flex:none;width:58px;font-weight:600;color:var(--deep)}.jga a{color:var(--deep)}
 .jga .gf{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--sand);font-size:14px;line-height:1.45}
+.jga .jga-date{margin:0 0 6px;font-size:15px;font-weight:600;color:var(--deep);letter-spacing:.02em}
 .jga .crew{margin:14px 0 0;font-size:13px;color:var(--muted)}
 .pushbox{max-width:420px;margin:12px auto 0;text-align:center}.pushbox .pu-btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;padding:10px 18px;min-height:44px;border-radius:999px;border:1px solid var(--deep);background:transparent;color:var(--deep);cursor:pointer;text-decoration:none}.pushbox .pu-sub,.pushbox .pu-ok{margin:6px 0 0;font-size:13px;color:var(--muted)}
 .myoutfit video{display:block;width:100%;max-width:320px;margin:0 auto 14px;border-radius:12px;background:#2b241f}
@@ -2019,22 +2020,22 @@ const JGA=["Sam","Tobi","Vincent","Jan","Leo","Kai","Jonas","David","Basti","Idi
 const JGA_HOTEL="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("La Vela Saigon Hotel");
 const JGA_GANGS="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("The Gangs Đa Kao Ho Chi Minh City");
 const JGA_TX={
-de:{title:"JGA",kicker:"Junggesellenabschied",h:"Was du wissen musst",
+de:{title:"JGA",kicker:"Junggesellenabschied",date:"Dienstag, 29. Dezember",h:"Was du wissen musst",
  s1:`<b>Start:</b> <a href="${JGA_HOTEL}" target="_blank" rel="noopener">La Vela Hotel</a> 📍`,s2:"ca. 30 Min. Fahrt zur ersten Location",s3:"Snacks &amp; Bier",s4:"Nächstes Essen",s5:"Club",
  dress:"👕 <b>Outfit:</b> sportlich für tagsüber, schick für den Club – du kannst dich zwischendurch umziehen.",
  gf:`💃 <b>Partnerinnen:</b> können zwischen 20:30 und 21:00 mit Judy zum Essen &amp; Trinken ins <a href="${JGA_GANGS}" target="_blank" rel="noopener">The Gangs in Đa Kao</a> und stoßen dann im Club zu uns.`,crew:"Dabei:"},
-en:{title:"Bachelor Party",kicker:"Stag do",h:"What you need to know",
+en:{title:"Bachelor Party",kicker:"Stag do",date:"Tuesday, 29 December",h:"What you need to know",
  s1:`<b>Start:</b> <a href="${JGA_HOTEL}" target="_blank" rel="noopener">La Vela Hotel</a> 📍`,s2:"approx. 30 min ride to the first location",s3:"Snacks &amp; beer",s4:"Next meal",s5:"Club",
  dress:"👕 <b>Outfit:</b> sporty for the day, chic for the club – there's an option to change in between.",
  gf:`💃 <b>Girlfriends:</b> can join Judy for food &amp; drinks at <a href="${JGA_GANGS}" target="_blank" rel="noopener">The Gangs in Đa Kao</a> at 8:30–9 pm and meet us in the club.`,crew:"Crew:"},
-vi:{title:"Tiệc độc thân",kicker:"Bachelor party",h:"Những điều cần biết",
+vi:{title:"Tiệc độc thân",kicker:"Bachelor party",date:"Thứ Ba, 29/12",h:"Những điều cần biết",
  s1:`<b>Bắt đầu:</b> <a href="${JGA_HOTEL}" target="_blank" rel="noopener">La Vela Hotel</a> 📍`,s2:"khoảng 30 phút di chuyển đến địa điểm đầu tiên",s3:"Đồ ăn vặt &amp; bia",s4:"Bữa ăn tiếp theo",s5:"Club",
  dress:"👕 <b>Trang phục:</b> thể thao cho ban ngày, lịch sự cho club – có thể thay đồ giữa chừng.",
  gf:`💃 <b>Bạn gái:</b> có thể cùng Judy đi ăn uống tại <a href="${JGA_GANGS}" target="_blank" rel="noopener">The Gangs ở Đa Kao</a> lúc 20:30–21:00, sau đó gặp tụi mình ở club.`,crew:"Thành viên:"}};
 function renderJga(){const sec=document.getElementById("jga"),on=!!(ME&&JGA.includes(ME)),t=JGA_TX[L]||JGA_TX.en;
   if(!on){sec.hidden=true;return}
   sec.querySelector("[data-t=jga_title]").textContent=t.title;sec.querySelector("[data-t=jga_kicker]").textContent=t.kicker;
-  document.getElementById("jgacard").innerHTML=`<h3>${t.h}</h3><ol>
+  document.getElementById("jgacard").innerHTML=`<p class="jga-date">📅 ${t.date}</p><h3>${t.h}</h3><ol>
 <li><span class="tm">12:15</span><span>${t.s1}</span></li>
 <li><span class="tm">🚐</span><span>${t.s2}</span></li>
 <li><span class="tm">14:30</span><span>${t.s3} 🍺</span></li>
