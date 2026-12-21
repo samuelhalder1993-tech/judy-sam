@@ -334,6 +334,7 @@ html[lang=vi] body,html[lang=vi] .mapin svg,html[lang=vi] :is(button,select,inpu
 .myoutfit .of-g.mine{background:var(--sand)}.myoutfit .of-g b{flex:none;width:52px}
 .myoutfit .sw{flex:none;width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.15);align-self:flex-start;margin-top:4px}
 .myoutfit .btn{margin-top:12px}
+.pushbox{max-width:420px;margin:12px auto 0;text-align:center}.pushbox .pu-btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;padding:10px 18px;min-height:44px;border-radius:999px;border:1px solid var(--deep);background:transparent;color:var(--deep);cursor:pointer;text-decoration:none}.pushbox .pu-sub,.pushbox .pu-ok{margin:6px 0 0;font-size:13px;color:var(--muted)}
 .myoutfit video{display:block;width:100%;max-width:320px;margin:0 auto 14px;border-radius:12px;background:#2b241f}
 .oftoast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;width:min(92vw,420px);display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--deep);color:#fff;box-shadow:0 12px 32px -10px rgba(0,0,0,.4);font-size:14px;line-height:1.35}
 .oftoast a{color:#fff;font-weight:600;white-space:nowrap}.oftoast button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer;min-width:32px;min-height:32px}
@@ -669,6 +670,7 @@ html.anim .tl-list:not(.ain)::before,html.anim .tl-list:not(.ain) li,html.anim .
 <p class="date serif" data-t="date"></p>
 <p class="place">Terracotta Hotel &amp; Resort · Đà Lạt</p>
 <div id="hello" class="hello" hidden></div>
+<div id="pushbox" class="pushbox" hidden></div>
 <div class="count" aria-live="off">
 <div><b id="cd-d">–</b><span data-t="days"></span></div>
 <div><b id="cd-h">–</b><span data-t="hours"></span></div>
@@ -1973,6 +1975,33 @@ const _setMe2=setMe;setMe=function(n,s){_setMe2(n,s);renderChoreo()};
 const _renderPicker2=renderPicker;renderPicker=function(){_renderPicker2();renderChoreo()};
 q.addEventListener("change",renderChoreo);rq.addEventListener("change",renderChoreo);
 const _apply6=apply;apply=function(){_apply6();renderChoreo()};
+
+// ---------- Push-Benachrichtigungen (OneSignal) ----------
+const OS_ID="b2a6d6b8-5ea5-474a-8952-5a748b88e426";
+const PU_TX={
+de:{on:"🔔 Push-Nachrichten aktivieren",sub:"Damit wir dir kurzfristige Infos schicken können – z. B. zu Bus, Ablauf oder Programm.",done:"🔔 Push-Nachrichten sind aktiv",ios:"🔔 Push-Nachrichten: erst die App zum Home-Bildschirm hinzufügen",blocked:"Push-Nachrichten sind in den Einstellungen deines Handys blockiert."},
+en:{on:"🔔 Turn on notifications",sub:"So we can send you last-minute info – e.g. about the bus, timing or programme.",done:"🔔 Notifications are on",ios:"🔔 Notifications: first add the app to your Home Screen",blocked:"Notifications are blocked in your phone's settings."},
+vi:{on:"🔔 Bật thông báo",sub:"Để chúng mình gửi bạn thông tin gấp – ví dụ về xe buýt, lịch trình hay chương trình.",done:"🔔 Thông báo đã bật",ios:"🔔 Thông báo: hãy thêm ứng dụng vào Màn hình chính trước",blocked:"Thông báo đang bị chặn trong cài đặt điện thoại của bạn."}};
+const puIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const puStandalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+let OS=null;
+function pushTags(){if(!OS||!ME)return;try{OS.User.addTags({name:ME,groomsman:CHOREO.includes(ME)?"1":"0"})}catch(e){}}
+function renderPush(){const b=document.getElementById("pushbox"),t=PU_TX[L]||PU_TX.en;if(!b)return;
+  if(location.protocol!=="https:"||!("serviceWorker" in navigator)){b.hidden=true;return}
+  if(puIOS&&!puStandalone){b.innerHTML=`<a class="pu-btn" href="#install">${t.ios}</a>`;b.hidden=false;return}
+  if(!("Notification" in window)||!("PushManager" in window)){b.hidden=true;return}
+  const perm=Notification.permission,opted=!!(OS&&OS.User.PushSubscription.optedIn);
+  if(perm==="granted"&&opted){b.innerHTML=`<p class="pu-ok">${t.done}</p>`;b.hidden=false;return}
+  if(perm==="denied"){b.innerHTML=`<p class="pu-ok">${t.blocked}</p>`;b.hidden=false;return}
+  b.innerHTML=`<button type="button" class="pu-btn" id="pubtn">${t.on}</button><p class="pu-sub">${t.sub}</p>`;b.hidden=false;
+  document.getElementById("pubtn").onclick=async()=>{if(!OS)return;try{if(Notification.permission==="granted")await OS.User.PushSubscription.optIn();else await OS.Notifications.requestPermission()}catch(e){}pushTags();renderPush()}}
+if(location.protocol==="https:"&&"serviceWorker" in navigator){window.OneSignalDeferred=window.OneSignalDeferred||[];
+  const sc=document.createElement("script");sc.src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js";sc.defer=true;document.head.appendChild(sc);
+  OneSignalDeferred.push(async function(O){try{await O.init({appId:OS_ID,safari_web_id:"web.onesignal.auto.41aef4b6-51a4-4778-92bc-f3aa3e26acde",serviceWorkerPath:"judy-sam/sw.js",serviceWorkerParam:{scope:"/judy-sam/"},notifyButton:{enable:false}});
+    OS=O;O.User.PushSubscription.addEventListener("change",()=>{pushTags();renderPush()});pushTags();renderPush()}catch(e){console.log("push init",e)}})}
+const _setMe3=setMe;setMe=function(n,s){_setMe3(n,s);pushTags();renderPush()};
+const _apply7=apply;apply=function(){_apply7();renderPush()};
+renderPush();
 // ---------- Live-Banner ----------
 const VN=(d,t)=>new Date(`${d}T${t}:00+07:00`).getTime();
 const LIVE_IC=["🥂","💍","📸","🍽️","🎶","🎂","🎲","💃","🪩","🌙"];let liveMin=null;
