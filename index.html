@@ -1948,13 +1948,13 @@ const CHOREO=["Jonas","Tobi","Vincent","Leo","Dennis","David","Jan","Kai","Tuan 
 const CH_KEY="choreo-seen-1";
 const CH_TX={
 de:{nw:"Neu",upd:"Neues Update für dich",upd_t:"Deine Einzug-Choreo ist da",view:"Ansehen",h:"Dein Einzug",sub:"Die Choreo zum Einzug – schau dir das Video in Ruhe an",
- glasses:"<b>Sonnenbrille</b> – bitte selbst mitbringen",prov:"<b>Bayerischer Hut</b>, <b>Ao-Dao-Gewand</b> und <b>Konfettikanonen</b> werden gestellt",
+ when:"<b>Einzug:</b> 01.01. um 14:45 Uhr",glasses:"<b>Sonnenbrille</b> – bitte selbst mitbringen",prov:"<b>Bayerischer Hut</b>, <b>Ao-Dao-Gewand</b> und <b>Konfettikanonen</b> werden gestellt",
  practice:"<b>Probe:</b> 31.12. nachmittags, vor der Silvesterparty",btn:"Fragen? Sam per WhatsApp schreiben",wa:"Hi Sam, zur Einzug-Choreo: "},
 en:{nw:"New",upd:"New update for you",upd_t:"Your entrance choreo is here",view:"View",h:"Your entrance",sub:"The entrance choreo – take your time to watch the video",
- glasses:"<b>Sunglasses</b> – please bring your own",prov:"<b>Bavarian hat</b>, <b>Ao Dao outfit</b> and <b>confetti cannons</b> will be provided",
+ when:"<b>Entrance:</b> 1 Jan at 2:45 pm",glasses:"<b>Sunglasses</b> – please bring your own",prov:"<b>Bavarian hat</b>, <b>Ao Dao outfit</b> and <b>confetti cannons</b> will be provided",
  practice:"<b>Rehearsal:</b> 31 Dec in the afternoon, before the New Year's Eve party",btn:"Questions? Message Sam on WhatsApp",wa:"Hi Sam, about the entrance choreo: "},
 vi:{nw:"Mới",upd:"Cập nhật mới cho bạn",upd_t:"Màn tiến vào của bạn đã có",view:"Xem",h:"Màn tiến vào",sub:"Biên đạo màn tiến vào – hãy xem kỹ video nhé",
- glasses:"<b>Kính râm</b> – bạn tự mang theo nhé",prov:"<b>Mũ Bavaria</b>, <b>trang phục Ao Dao</b> và <b>pháo giấy</b> sẽ được chuẩn bị sẵn",
+ when:"<b>Tiến vào:</b> 14:45 ngày 01/01",glasses:"<b>Kính râm</b> – bạn tự mang theo nhé",prov:"<b>Mũ Bavaria</b>, <b>trang phục Ao Dao</b> và <b>pháo giấy</b> sẽ được chuẩn bị sẵn",
  practice:"<b>Tập dượt:</b> chiều 31/12, trước tiệc giao thừa",btn:"Có câu hỏi? Nhắn Sam qua WhatsApp",wa:"Hi Sam, về màn tiến vào: "}};
 const chSeen=()=>{try{return localStorage.getItem(CH_KEY)==="1"}catch(e){return false}};
 function chMarkSeen(){try{localStorage.setItem(CH_KEY,"1")}catch(e){}document.getElementById("chtoast").hidden=true;const u=document.querySelector("#hello .chupd");if(u)u.remove();const n=document.querySelector("#mychoreo .new");if(n)n.remove();renderOutfit()}
@@ -1964,7 +1964,7 @@ function renderChoreo(){const box=document.getElementById("mychoreo"),toast=docu
   const seen=chSeen(),wa="https://wa.me/"+SONG_TO+"?text="+encodeURIComponent(t.wa);
   box.innerHTML=`${seen?"":`<span class="new">${t.nw}</span>`}<h3>${t.h}</h3><p class="of-sub">${t.sub}</p>
 <video src="video/einzug-choreo.mp4" poster="img/einzug-poster.jpg" controls playsinline preload="none"></video><ul>
-<li><span>🕶️</span><span>${t.glasses}</span></li><li><span>🎩</span><span>${t.prov}</span></li><li><span>🗓️</span><span>${t.practice}</span></li></ul>
+<li><span>⏰</span><span>${t.when}</span></li><li><span>🕶️</span><span>${t.glasses}</span></li><li><span>🎩</span><span>${t.prov}</span></li><li><span>🗓️</span><span>${t.practice}</span></li></ul>
 <p style="text-align:center"><a class="btn solid" href="${wa}" target="_blank" rel="noopener">${t.btn}</a></p>`;box.hidden=false;
   box.querySelector("video").addEventListener("play",()=>{if(!chSeen())chMarkSeen()});
   const h=document.getElementById("hello");if(!seen&&h&&h.querySelector("#meswitch")){const a=document.createElement("a");a.className="upd chupd";a.href="#mychoreo";a.innerHTML=`🔔 <span><b>${t.upd}</b><br>${t.upd_t}</span><i>›</i>`;a.onclick=chMarkSeen;h.querySelector(".chips").after(a)}
