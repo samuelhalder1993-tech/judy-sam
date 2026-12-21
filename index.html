@@ -334,6 +334,11 @@ html[lang=vi] body,html[lang=vi] .mapin svg,html[lang=vi] :is(button,select,inpu
 .myoutfit .of-g.mine{background:var(--sand)}.myoutfit .of-g b{flex:none;width:52px}
 .myoutfit .sw{flex:none;width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.15);align-self:flex-start;margin-top:4px}
 .myoutfit .btn{margin-top:12px}
+.jga h3{margin:0 0 10px;font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:500;color:var(--deep)}
+.jga ol{margin:0;padding:0;list-style:none}.jga li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.45}
+.jga li:first-child{border-top:0}.jga .tm{flex:none;width:58px;font-weight:600;color:var(--deep)}.jga a{color:var(--deep)}
+.jga .gf{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--sand);font-size:14px;line-height:1.45}
+.jga .crew{margin:14px 0 0;font-size:13px;color:var(--muted)}
 .pushbox{max-width:420px;margin:12px auto 0;text-align:center}.pushbox .pu-btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;padding:10px 18px;min-height:44px;border-radius:999px;border:1px solid var(--deep);background:transparent;color:var(--deep);cursor:pointer;text-decoration:none}.pushbox .pu-sub,.pushbox .pu-ok{margin:6px 0 0;font-size:13px;color:var(--muted)}
 .myoutfit video{display:block;width:100%;max-width:320px;margin:0 auto 14px;border-radius:12px;background:#2b241f}
 .oftoast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;width:min(92vw,420px);display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--deep);color:#fff;box-shadow:0 12px 32px -10px rgba(0,0,0,.4);font-size:14px;line-height:1.35}
@@ -716,6 +721,12 @@ html.anim .tl-list:not(.ain)::before,html.anim .tl-list:not(.ain) li,html.anim .
 <div class="jump">
 <a href="#seat" data-t="nav_seat"></a><a href="#program" data-t="nav_prog"></a><a href="#menu" data-t="nav_menu"></a><a href="#venue" data-t="nav_venue"></a><a href="#rooms" data-t="nav_room"></a><a href="#photos" data-t="nav_ph"></a><a href="#quiz" data-t="nav_quiz"></a><a href="#game" data-t="nav_game"></a><a href="#phrases" data-t="nav_phr"></a><a href="#contact" data-t="nav_ct"></a>
 </div>
+
+<section id="jga" hidden>
+<h2 class="serif" data-t="jga_title"></h2>
+<p class="kicker" data-t="jga_kicker"></p>
+<div class="card jga" id="jgacard"></div>
+</section>
 
 <section id="seat">
 <h2 class="serif" data-t="seat_title"></h2>
@@ -2002,6 +2013,39 @@ if(location.protocol==="https:"&&"serviceWorker" in navigator){window.OneSignalD
 const _setMe3=setMe;setMe=function(n,s){_setMe3(n,s);pushTags();renderPush()};
 const _apply7=apply;apply=function(){_apply7();renderPush()};
 renderPush();
+
+// ---------- JGA (nur für die Jungs) ----------
+const JGA=["Sam","Tobi","Vincent","Jan","Leo","Kai","Jonas","David","Basti","Idir","Khoa","Dennis"];
+const JGA_HOTEL="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("La Vela Saigon Hotel");
+const JGA_GANGS="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("The Gangs Đa Kao Ho Chi Minh City");
+const JGA_TX={
+de:{title:"JGA",kicker:"Junggesellenabschied",h:"Was du wissen musst",
+ s1:`<b>Start:</b> <a href="${JGA_HOTEL}" target="_blank" rel="noopener">La Vela Hotel</a> 📍`,s2:"ca. 30 Min. Fahrt zur ersten Location",s3:"Snacks &amp; Bier",s4:"Nächstes Essen",s5:"Club",
+ dress:"👕 <b>Outfit:</b> sportlich für tagsüber, schick für den Club – du kannst dich zwischendurch umziehen.",
+ gf:`💃 <b>Partnerinnen:</b> können zwischen 20:30 und 21:00 mit Judy zum Essen &amp; Trinken ins <a href="${JGA_GANGS}" target="_blank" rel="noopener">The Gangs in Đa Kao</a> und stoßen dann im Club zu uns.`,crew:"Dabei:"},
+en:{title:"Bachelor Party",kicker:"Stag do",h:"What you need to know",
+ s1:`<b>Start:</b> <a href="${JGA_HOTEL}" target="_blank" rel="noopener">La Vela Hotel</a> 📍`,s2:"approx. 30 min ride to the first location",s3:"Snacks &amp; beer",s4:"Next meal",s5:"Club",
+ dress:"👕 <b>Outfit:</b> sporty for the day, chic for the club – there's an option to change in between.",
+ gf:`💃 <b>Girlfriends:</b> can join Judy for food &amp; drinks at <a href="${JGA_GANGS}" target="_blank" rel="noopener">The Gangs in Đa Kao</a> at 8:30–9 pm and meet us in the club.`,crew:"Crew:"},
+vi:{title:"Tiệc độc thân",kicker:"Bachelor party",h:"Những điều cần biết",
+ s1:`<b>Bắt đầu:</b> <a href="${JGA_HOTEL}" target="_blank" rel="noopener">La Vela Hotel</a> 📍`,s2:"khoảng 30 phút di chuyển đến địa điểm đầu tiên",s3:"Đồ ăn vặt &amp; bia",s4:"Bữa ăn tiếp theo",s5:"Club",
+ dress:"👕 <b>Trang phục:</b> thể thao cho ban ngày, lịch sự cho club – có thể thay đồ giữa chừng.",
+ gf:`💃 <b>Bạn gái:</b> có thể cùng Judy đi ăn uống tại <a href="${JGA_GANGS}" target="_blank" rel="noopener">The Gangs ở Đa Kao</a> lúc 20:30–21:00, sau đó gặp tụi mình ở club.`,crew:"Thành viên:"}};
+function renderJga(){const sec=document.getElementById("jga"),on=!!(ME&&JGA.includes(ME)),t=JGA_TX[L]||JGA_TX.en;
+  if(!on){sec.hidden=true;return}
+  sec.querySelector("[data-t=jga_title]").textContent=t.title;sec.querySelector("[data-t=jga_kicker]").textContent=t.kicker;
+  document.getElementById("jgacard").innerHTML=`<h3>${t.h}</h3><ol>
+<li><span class="tm">12:15</span><span>${t.s1}</span></li>
+<li><span class="tm">🚐</span><span>${t.s2}</span></li>
+<li><span class="tm">14:30</span><span>${t.s3} 🍺</span></li>
+<li><span class="tm">18:30</span><span>${t.s4} 🍽️</span></li>
+<li><span class="tm">~23:00</span><span>${t.s5} 🪩</span></li></ol>
+<p class="gf" style="background:none;padding:12px 0 0;border-top:1px solid var(--line);border-radius:0">${t.dress}</p>
+<p class="gf">${t.gf}</p>
+<p class="crew">${t.crew} ${JGA.filter(n=>n!=="Sam").map(n=>n===ME?`<u>${n}</u>`:n).join(", ")}</p>`;sec.hidden=false}
+const _setMeJ=setMe;setMe=function(n,s){_setMeJ(n,s);renderJga()};
+const _applyJ=apply;apply=function(){_applyJ();renderJga()};
+q.addEventListener("change",renderJga);rq.addEventListener("change",renderJga);
 // ---------- Live-Banner ----------
 const VN=(d,t)=>new Date(`${d}T${t}:00+07:00`).getTime();
 const LIVE_IC=["🥂","💍","📸","🍽️","🎶","🎂","🎲","💃","🪩","🌙"];let liveMin=null;
