@@ -330,6 +330,7 @@ html[lang=vi] body,html[lang=vi] .mapin svg,html[lang=vi] :is(button,select,inpu
 .myoutfit .of-g.mine{background:var(--sand)}.myoutfit .of-g b{flex:none;width:52px}
 .myoutfit .sw{flex:none;width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.15);align-self:flex-start;margin-top:4px}
 .myoutfit .btn{margin-top:12px}
+.myoutfit video{display:block;width:100%;max-width:320px;margin:0 auto 14px;border-radius:12px;background:#2b241f}
 .oftoast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;width:min(92vw,420px);display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--deep);color:#fff;box-shadow:0 12px 32px -10px rgba(0,0,0,.4);font-size:14px;line-height:1.35}
 .oftoast a{color:#fff;font-weight:600;white-space:nowrap}.oftoast button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer;min-width:32px;min-height:32px}
 .live{position:fixed;left:10px;right:10px;bottom:10px;z-index:9;max-width:500px;margin:0 auto;background:var(--deep);color:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 12px 30px -10px rgba(80,30,30,.5);font-size:14px;display:flex;gap:10px;align-items:center}
@@ -758,8 +759,10 @@ html.anim .tl-list:not(.ain)::before,html.anim .tl-list:not(.ain) li,html.anim .
 <p class="center" data-t="dress_text"></p>
 <p class="center dc-casual" id="dccasual" data-t="dress_casual" style="font-size:15px"></p>
 <div id="myoutfit" class="card myoutfit" hidden></div>
+<div id="mychoreo" class="card myoutfit" hidden></div>
 </section>
 <div id="oftoast" class="oftoast" hidden role="status"></div>
+<div id="chtoast" class="oftoast" hidden role="status"></div>
 
 <section id="venue">
 <h2 class="serif" data-t="venue_title"></h2>
@@ -1928,6 +1931,39 @@ const _setMe=setMe;setMe=function(n,s){_setMe(n,s);renderOutfit()};
 const _renderPicker=renderPicker;renderPicker=function(){_renderPicker();renderOutfit()};
 q.addEventListener("change",renderOutfit);rq.addEventListener("change",renderOutfit);
 const _apply5=apply;apply=function(){_apply5();renderOutfit()};
+
+// ---------- Persönliche Einzug-Choreo (Groomsmen + Tuan Anh) ----------
+const CHOREO=["Jonas","Tobi","Vincent","Leo","Dennis","David","Jan","Kai","Tuan Anh"];
+const CH_KEY="choreo-seen-1";
+const CH_TX={
+de:{nw:"Neu",upd:"Neues Update für dich",upd_t:"Deine Einzug-Choreo ist da",view:"Ansehen",h:"Dein Einzug",sub:"Die Choreo zum Einzug – schau dir das Video in Ruhe an",
+ glasses:"<b>Sonnenbrille</b> – bitte selbst mitbringen",prov:"<b>Bayerischer Hut</b>, <b>Ao-Dao-Gewand</b> und <b>Konfettikanonen</b> werden gestellt",
+ practice:"<b>Probe:</b> 31.12. nachmittags, vor der Silvesterparty",btn:"Fragen? Sam per WhatsApp schreiben",wa:"Hi Sam, zur Einzug-Choreo: "},
+en:{nw:"New",upd:"New update for you",upd_t:"Your entrance choreo is here",view:"View",h:"Your entrance",sub:"The entrance choreo – take your time to watch the video",
+ glasses:"<b>Sunglasses</b> – please bring your own",prov:"<b>Bavarian hat</b>, <b>Ao Dao outfit</b> and <b>confetti cannons</b> will be provided",
+ practice:"<b>Rehearsal:</b> 31 Dec in the afternoon, before the New Year's Eve party",btn:"Questions? Message Sam on WhatsApp",wa:"Hi Sam, about the entrance choreo: "},
+vi:{nw:"Mới",upd:"Cập nhật mới cho bạn",upd_t:"Màn tiến vào của bạn đã có",view:"Xem",h:"Màn tiến vào",sub:"Biên đạo màn tiến vào – hãy xem kỹ video nhé",
+ glasses:"<b>Kính râm</b> – bạn tự mang theo nhé",prov:"<b>Mũ Bavaria</b>, <b>trang phục Ao Dao</b> và <b>pháo giấy</b> sẽ được chuẩn bị sẵn",
+ practice:"<b>Tập dượt:</b> chiều 31/12, trước tiệc giao thừa",btn:"Có câu hỏi? Nhắn Sam qua WhatsApp",wa:"Hi Sam, về màn tiến vào: "}};
+const chSeen=()=>{try{return localStorage.getItem(CH_KEY)==="1"}catch(e){return false}};
+function chMarkSeen(){try{localStorage.setItem(CH_KEY,"1")}catch(e){}document.getElementById("chtoast").hidden=true;const u=document.querySelector("#hello .chupd");if(u)u.remove();const n=document.querySelector("#mychoreo .new");if(n)n.remove();renderOutfit()}
+function renderChoreo(){const box=document.getElementById("mychoreo"),toast=document.getElementById("chtoast"),on=!!(ME&&CHOREO.includes(ME)),t=CH_TX[L]||CH_TX.en;
+  const old=document.querySelector("#hello .chupd");if(old)old.remove();
+  if(!on){box.hidden=true;box.innerHTML="";toast.hidden=true;return}
+  const seen=chSeen(),wa="https://wa.me/"+SONG_TO+"?text="+encodeURIComponent(t.wa);
+  box.innerHTML=`${seen?"":`<span class="new">${t.nw}</span>`}<h3>${t.h}</h3><p class="of-sub">${t.sub}</p>
+<video src="video/einzug-choreo.mp4" poster="img/einzug-poster.jpg" controls playsinline preload="none"></video><ul>
+<li><span>🕶️</span><span>${t.glasses}</span></li><li><span>🎩</span><span>${t.prov}</span></li><li><span>🗓️</span><span>${t.practice}</span></li></ul>
+<p style="text-align:center"><a class="btn solid" href="${wa}" target="_blank" rel="noopener">${t.btn}</a></p>`;box.hidden=false;
+  box.querySelector("video").addEventListener("play",()=>{if(!chSeen())chMarkSeen()});
+  const h=document.getElementById("hello");if(!seen&&h&&h.querySelector("#meswitch")){const a=document.createElement("a");a.className="upd chupd";a.href="#mychoreo";a.innerHTML=`🔔 <span><b>${t.upd}</b><br>${t.upd_t}</span><i>›</i>`;a.onclick=chMarkSeen;h.querySelector(".chips").after(a)}
+  if(!seen){document.getElementById("oftoast").hidden=true;toast.innerHTML=`<span>🔔</span><span><b>${t.upd}</b><br>${t.upd_t}</span><a href="#mychoreo" id="chgo">${t.view}</a><button type="button" aria-label="×" id="chx">×</button>`;toast.hidden=false;
+    document.getElementById("chgo").onclick=chMarkSeen;document.getElementById("chx").onclick=chMarkSeen}else toast.hidden=true}
+const _renderOutfit=renderOutfit;renderOutfit=function(){_renderOutfit();if(!chSeen()&&ME&&CHOREO.includes(ME))document.getElementById("oftoast").hidden=true};
+const _setMe2=setMe;setMe=function(n,s){_setMe2(n,s);renderChoreo()};
+const _renderPicker2=renderPicker;renderPicker=function(){_renderPicker2();renderChoreo()};
+q.addEventListener("change",renderChoreo);rq.addEventListener("change",renderChoreo);
+const _apply6=apply;apply=function(){_apply6();renderChoreo()};
 // ---------- Live-Banner ----------
 const VN=(d,t)=>new Date(`${d}T${t}:00+07:00`).getTime();
 const LIVE_IC=["🥂","💍","📸","🍽️","🎶","🎂","🎲","💃","🪩","🌙"];let liveMin=null;
