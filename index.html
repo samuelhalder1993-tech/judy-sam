@@ -2024,15 +2024,15 @@ const JGA_TX={
 de:{title:"JGA",kicker:"Junggesellenabschied",date:"Dienstag, 29. Dezember",h:"Was du wissen musst",
  s1:`<b>Start:</b> <a href="${JGA_HOTEL}" target="_blank" rel="noopener">La Vela Hotel</a> 📍`,s2:"ca. 30 Min. Fahrt zur ersten Location – <b>Transport ist organisiert</b>",s3:"Snacks &amp; Bier",s4:"Nächstes Essen",s5:"Club",
  dress:"👕 <b>Outfit:</b> sportlich für tagsüber, schick für den Club – du kannst dich zwischendurch umziehen.",
- gf:`💃 <b>Partnerinnen:</b> können zwischen 20:30 und 21:00 mit Judy zum Essen &amp; Trinken ins <a href="${JGA_GANGS}" target="_blank" rel="noopener">The Gangs in Đa Kao</a> und stoßen dann im Club zu uns.`,crew:"Dabei:"},
+ gf:`💃 <b>Partnerinnen:</b> können zwischen 20:30 und 21:00 mit Judy zum Essen &amp; Trinken ins <a href="${JGA_GANGS}" target="_blank" rel="noopener">The Gangs in Đa Kao</a> und stoßen dann im Club zu uns.`,crew:"Dabei:",bag:"🍺 <b>Bier wird gestellt.</b> Andere Getränke und Wechselklamotten kannst du im Fahrzeug lassen."},
 en:{title:"Bachelor Party",kicker:"Stag do",date:"Tuesday, 29 December",h:"What you need to know",
  s1:`<b>Start:</b> <a href="${JGA_HOTEL}" target="_blank" rel="noopener">La Vela Hotel</a> 📍`,s2:"approx. 30 min ride to the first location – <b>transport is arranged</b>",s3:"Snacks &amp; beer",s4:"Next meal",s5:"Club",
  dress:"👕 <b>Outfit:</b> sporty for the day, chic for the club – there's an option to change in between.",
- gf:`💃 <b>Girlfriends:</b> can join Judy for food &amp; drinks at <a href="${JGA_GANGS}" target="_blank" rel="noopener">The Gangs in Đa Kao</a> at 8:30–9 pm and meet us in the club.`,crew:"Crew:"},
+ gf:`💃 <b>Girlfriends:</b> can join Judy for food &amp; drinks at <a href="${JGA_GANGS}" target="_blank" rel="noopener">The Gangs in Đa Kao</a> at 8:30–9 pm and meet us in the club.`,crew:"Crew:",bag:"🍺 <b>Beer is provided.</b> Other drinks and a change of clothes can be stored in the vehicle."},
 vi:{title:"Tiệc độc thân",kicker:"Bachelor party",date:"Thứ Ba, 29/12",h:"Những điều cần biết",
  s1:`<b>Bắt đầu:</b> <a href="${JGA_HOTEL}" target="_blank" rel="noopener">La Vela Hotel</a> 📍`,s2:"khoảng 30 phút di chuyển đến địa điểm đầu tiên – <b>đã có xe đưa đón</b>",s3:"Đồ ăn vặt &amp; bia",s4:"Bữa ăn tiếp theo",s5:"Club",
  dress:"👕 <b>Trang phục:</b> thể thao cho ban ngày, lịch sự cho club – có thể thay đồ giữa chừng.",
- gf:`💃 <b>Bạn gái:</b> có thể cùng Judy đi ăn uống tại <a href="${JGA_GANGS}" target="_blank" rel="noopener">The Gangs ở Đa Kao</a> lúc 20:30–21:00, sau đó gặp tụi mình ở club.`,crew:"Thành viên:"}};
+ gf:`💃 <b>Bạn gái:</b> có thể cùng Judy đi ăn uống tại <a href="${JGA_GANGS}" target="_blank" rel="noopener">The Gangs ở Đa Kao</a> lúc 20:30–21:00, sau đó gặp tụi mình ở club.`,crew:"Thành viên:",bag:"🍺 <b>Bia được chuẩn bị sẵn.</b> Đồ uống khác và quần áo để thay có thể để trên xe."}};
 function renderJga(){const sec=document.getElementById("jga"),on=!!(ME&&JGA.includes(ME)),t=JGA_TX[L]||JGA_TX.en;
   if(!on){sec.hidden=true;return}
   sec.querySelector("[data-t=jga_title]").textContent=t.title;sec.querySelector("[data-t=jga_kicker]").textContent=t.kicker;
@@ -2043,6 +2043,7 @@ function renderJga(){const sec=document.getElementById("jga"),on=!!(ME&&JGA.incl
 <li><span class="tm">18:30</span><span>${t.s4} 🍽️</span></li>
 <li><span class="tm">~23:00</span><span>${t.s5} 🪩</span></li></ol>
 <p class="gf" style="background:none;padding:12px 0 0;border-top:1px solid var(--line);border-radius:0">${t.dress}</p>
+<p class="gf" style="background:none;padding:0;margin-top:8px;border-radius:0">${t.bag}</p>
 <p class="gf">${t.gf}</p>
 <p class="crew">${t.crew} ${JGA.filter(n=>n!=="Sam").map(n=>n===ME?`<u>${n}</u>`:n).join(", ")}</p>`;sec.hidden=false}
 const _setMeJ=setMe;setMe=function(n,s){_setMeJ(n,s);renderJga()};
