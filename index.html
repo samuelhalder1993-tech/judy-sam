@@ -158,6 +158,8 @@ nav.lang button[aria-pressed="true"]{background:var(--deep);border-color:var(--d
 nav.lang:not(.solid){pointer-events:none}
 nav.lang:not(.solid) button{pointer-events:auto}
 nav.lang button{min-width:48px}
+/* Auf dem Homescreen (Cover) untereinander rechts, damit der Schriftzug „Terracotta · Đà Lạt“ frei bleibt; nach dem Cover wieder nebeneinander in der Leiste */
+nav.lang:not(.solid){flex-direction:column;align-items:flex-end;gap:6px}
 /* Sprachleiste ruhig halten: feste Höhe, eigene Ebene, kein Umschalten des Unschärfe-Effekts beim Scrollen */
 nav.lang{top:0;border-bottom:1px solid transparent;-webkit-transform:translateZ(0);transform:translateZ(0);will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden;transition:background-color .3s,border-color .3s}
 nav.lang.solid{border-bottom-color:var(--line);backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(252,243,236,.97)}
