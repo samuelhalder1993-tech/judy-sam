@@ -2022,7 +2022,7 @@ renderPush();
 
 // ---------- JGA (nur für die Jungs) ----------
 const JGA=["Sam","Tobi","Vincent","Jan","Kai","Jonas","Basti","Idir","Khoa","Dennis"];
-const JGA_FROM=Date.parse("2026-12-24T10:00:00+01:00"),JGA_KEY="jga-seen-2";
+const JGA_FROM=Date.parse("2026-12-24T10:00:00+01:00"),JGA_UNTIL=Date.parse("2026-12-30T06:00:00+07:00"),JGA_KEY="jga-seen-2";
 // Startgruppen: frühe Gruppe 11:30, alle anderen 12:15 (Sam sieht beide)
 const JGA_EARLY=["Tobi","Vincent","Jan","Jonas","Dennis","Kai"];
 const JGA_MEET="https://maps.app.goo.gl/s9TKdJqFRLntoZzo9";
@@ -2042,7 +2042,7 @@ vi:{title:"Tiệc độc thân",upd:"Cập nhật mới cho bạn",upd_t:"Thông
  gf:`💃 <b>Bạn gái:</b> có thể cùng Judy đi ăn uống tại <a href="${JGA_GANGS}" target="_blank" rel="noopener">The Gangs ở Đa Kao</a> lúc 20:30–21:00, sau đó gặp tụi mình ở club.`,fit:"👔 <b>Bắt đầu bằng việc thử Ao Dao của các bạn</b>, sau đó là tiệc độc thân",crew:"Thành viên:",bag:"🍺 <b>Bia được chuẩn bị sẵn.</b> Đồ uống khác và quần áo để thay có thể để trên xe."}};
 const jgaSeen=()=>{try{return localStorage.getItem(JGA_KEY)==="1"}catch(e){return false}};
 function jgaMarkSeen(){try{localStorage.setItem(JGA_KEY,"1")}catch(e){}document.getElementById("jgtoast").hidden=true;const u=document.querySelector("#hello .jgupd");if(u)u.remove();const n=document.querySelector("#jgacard .new");if(n)n.remove();renderChoreo();renderOutfit()}
-const jgaLive=()=>ME&&JGA.includes(ME)&&(Date.now()>=JGA_FROM||ME==="Sam");
+const jgaLive=()=>ME&&JGA.includes(ME)&&Date.now()<JGA_UNTIL&&(Date.now()>=JGA_FROM||ME==="Sam");
 const jgaStart=t=>{const row=(tm,x,who)=>`<li><span class="tm">${tm}</span><span>${x}${ME==="Sam"?`<br><small>${who.join(", ")}</small>`:""}</span></li>`,early=JGA_EARLY.includes(ME);
   return (early||ME==="Sam"?row("11:30",t.s0+"<br>"+t.fit,JGA_EARLY):"")+(!early?row("12:15",t.s0,JGA.filter(n=>n!=="Sam"&&!JGA_EARLY.includes(n))):"")};
 function renderJga(){const sec=document.getElementById("jga"),on=!!jgaLive(),t=JGA_TX[L]||JGA_TX.en,toast=document.getElementById("jgtoast");
@@ -2067,8 +2067,8 @@ ${jgaStart(t)}
   document.getElementById("jggo").onclick=jgaMarkSeen;document.getElementById("jgx").onclick=jgaMarkSeen}
 // Andere Hinweise zurückhalten, solange der JGA-Hinweis offen ist
 const _rcJ=renderChoreo;renderChoreo=function(){_rcJ();if(jgaLive()&&!jgaSeen()){document.getElementById("chtoast").hidden=true;document.getElementById("oftoast").hidden=true}};
-// Falls die App am 24.12. offen ist: zur Freischaltung automatisch einblenden
-(function(){const d=JGA_FROM-Date.now();if(d>0&&d<2147000000)setTimeout(()=>renderJga(),d+1000)})();
+// Falls die App offen ist: automatisch ein- und nach dem JGA (30.12., 6 Uhr Vietnam) wieder ausblenden
+[JGA_FROM,JGA_UNTIL].forEach(x=>{const d=x-Date.now();if(d>0&&d<2147000000)setTimeout(()=>renderJga(),d+1000)});
 const _setMeJ=setMe;setMe=function(n,s){_setMeJ(n,s);renderJga()};
 const _applyJ=apply;apply=function(){_applyJ();renderJga()};
 q.addEventListener("change",renderJga);rq.addEventListener("change",renderJga);
