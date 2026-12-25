@@ -2031,20 +2031,20 @@ const JGA_TX={
 de:{title:"JGA",upd:"Neues Update für dich",upd_t:"Infos zum JGA am 29.12. sind da",view:"Ansehen",nw:"Neu",kicker:"Junggesellenabschied",date:"Dienstag, 29. Dezember",h:"Was du wissen musst",
  s0:`<b>Start:</b> <a href="${JGA_MEET}" target="_blank" rel="noopener">Krankenhaus Hoàn Mỹ Sài Gòn</a> 📍<br>295 Phan Xích Long`,s2:"ca. 30 Min. Fahrt zur ersten Location – <b>Transport ist organisiert</b>",s3:"Snacks &amp; Bier",s4:"Nächstes Essen",s5:"Club",
  dress:"👕 <b>Outfit:</b> sportlich für tagsüber, schick für den Club – du kannst dich zwischendurch umziehen.",
- gf:`💃 <b>Partnerinnen:</b> können zwischen 20:30 und 21:00 mit Judy zum Essen &amp; Trinken ins <a href="${JGA_GANGS}" target="_blank" rel="noopener">The Gangs in Đa Kao</a> und stoßen dann im Club zu uns.`,crew:"Dabei:",bag:"🍺 <b>Bier wird gestellt.</b> Andere Getränke und Wechselklamotten kannst du im Fahrzeug lassen."},
+ gf:`💃 <b>Partnerinnen:</b> können zwischen 20:30 und 21:00 mit Judy zum Essen &amp; Trinken ins <a href="${JGA_GANGS}" target="_blank" rel="noopener">The Gangs in Đa Kao</a> und stoßen dann im Club zu uns.`,fit:"👔 <b>Start mit Anprobe eurer Ao Daos</b>, danach JGA",crew:"Dabei:",bag:"🍺 <b>Bier wird gestellt.</b> Andere Getränke und Wechselklamotten kannst du im Fahrzeug lassen."},
 en:{title:"Bachelor Party",upd:"New update for you",upd_t:"Your bachelor party info is here",view:"View",nw:"New",kicker:"Stag do",date:"Tuesday, 29 December",h:"What you need to know",
  s0:`<b>Start:</b> <a href="${JGA_MEET}" target="_blank" rel="noopener">Hoàn Mỹ Sài Gòn Hospital</a> 📍<br>295 Phan Xích Long`,s2:"approx. 30 min ride to the first location – <b>transport is arranged</b>",s3:"Snacks &amp; beer",s4:"Next meal",s5:"Club",
  dress:"👕 <b>Outfit:</b> sporty for the day, chic for the club – there's an option to change in between.",
- gf:`💃 <b>Girlfriends:</b> can join Judy for food &amp; drinks at <a href="${JGA_GANGS}" target="_blank" rel="noopener">The Gangs in Đa Kao</a> at 8:30–9 pm and meet us in the club.`,crew:"Crew:",bag:"🍺 <b>Beer is provided.</b> Other drinks and a change of clothes can be stored in the vehicle."},
+ gf:`💃 <b>Girlfriends:</b> can join Judy for food &amp; drinks at <a href="${JGA_GANGS}" target="_blank" rel="noopener">The Gangs in Đa Kao</a> at 8:30–9 pm and meet us in the club.`,fit:"👔 <b>We start with your Ao Dao fitting</b>, then the bachelor party",crew:"Crew:",bag:"🍺 <b>Beer is provided.</b> Other drinks and a change of clothes can be stored in the vehicle."},
 vi:{title:"Tiệc độc thân",upd:"Cập nhật mới cho bạn",upd_t:"Thông tin tiệc độc thân 29/12 đã có",view:"Xem",nw:"Mới",kicker:"Bachelor party",date:"Thứ Ba, 29/12",h:"Những điều cần biết",
  s0:`<b>Bắt đầu:</b> <a href="${JGA_MEET}" target="_blank" rel="noopener">Bệnh viện Hoàn Mỹ Sài Gòn</a> 📍<br>295 Phan Xích Long`,s2:"khoảng 30 phút di chuyển đến địa điểm đầu tiên – <b>đã có xe đưa đón</b>",s3:"Đồ ăn vặt &amp; bia",s4:"Bữa ăn tiếp theo",s5:"Club",
  dress:"👕 <b>Trang phục:</b> thể thao cho ban ngày, lịch sự cho club – có thể thay đồ giữa chừng.",
- gf:`💃 <b>Bạn gái:</b> có thể cùng Judy đi ăn uống tại <a href="${JGA_GANGS}" target="_blank" rel="noopener">The Gangs ở Đa Kao</a> lúc 20:30–21:00, sau đó gặp tụi mình ở club.`,crew:"Thành viên:",bag:"🍺 <b>Bia được chuẩn bị sẵn.</b> Đồ uống khác và quần áo để thay có thể để trên xe."}};
+ gf:`💃 <b>Bạn gái:</b> có thể cùng Judy đi ăn uống tại <a href="${JGA_GANGS}" target="_blank" rel="noopener">The Gangs ở Đa Kao</a> lúc 20:30–21:00, sau đó gặp tụi mình ở club.`,fit:"👔 <b>Bắt đầu bằng việc thử Ao Dao của các bạn</b>, sau đó là tiệc độc thân",crew:"Thành viên:",bag:"🍺 <b>Bia được chuẩn bị sẵn.</b> Đồ uống khác và quần áo để thay có thể để trên xe."}};
 const jgaSeen=()=>{try{return localStorage.getItem(JGA_KEY)==="1"}catch(e){return false}};
 function jgaMarkSeen(){try{localStorage.setItem(JGA_KEY,"1")}catch(e){}document.getElementById("jgtoast").hidden=true;const u=document.querySelector("#hello .jgupd");if(u)u.remove();const n=document.querySelector("#jgacard .new");if(n)n.remove();renderChoreo();renderOutfit()}
 const jgaLive=()=>ME&&JGA.includes(ME)&&(Date.now()>=JGA_FROM||ME==="Sam");
 const jgaStart=t=>{const row=(tm,x,who)=>`<li><span class="tm">${tm}</span><span>${x}${ME==="Sam"?`<br><small>${who.join(", ")}</small>`:""}</span></li>`,early=JGA_EARLY.includes(ME);
-  return (early||ME==="Sam"?row("11:30",t.s0,JGA_EARLY):"")+(!early?row("12:15",t.s0,JGA.filter(n=>n!=="Sam"&&!JGA_EARLY.includes(n))):"")};
+  return (early||ME==="Sam"?row("11:30",t.s0+"<br>"+t.fit,JGA_EARLY):"")+(!early?row("12:15",t.s0,JGA.filter(n=>n!=="Sam"&&!JGA_EARLY.includes(n))):"")};
 function renderJga(){const sec=document.getElementById("jga"),on=!!jgaLive(),t=JGA_TX[L]||JGA_TX.en,toast=document.getElementById("jgtoast");
   const old=document.querySelector("#hello .jgupd");if(old)old.remove();
   if(!on){sec.hidden=true;toast.hidden=true;return}
