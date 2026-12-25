@@ -341,7 +341,7 @@ html[lang=vi] body,html[lang=vi] .mapin svg,html[lang=vi] :is(button,select,inpu
 .jga ol{margin:0;padding:0;list-style:none}.jga li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.45}
 .jga li:first-child{border-top:0}.jga .tm{flex:none;width:58px;font-weight:600;color:var(--deep)}.jga a{color:var(--deep)}
 .jga .gf{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--sand);font-size:14px;line-height:1.45}
-.jga .jga-img{display:block;width:100%;border-radius:12px;margin:0 0 14px}
+.jga .jga-img{display:block;width:100%;height:auto;border-radius:12px;margin:0 0 14px}
 .jga .jga-date{margin:0 0 6px;font-size:15px;font-weight:600;color:var(--deep);letter-spacing:.02em}
 .jga .crew{margin:14px 0 0;font-size:13px;color:var(--muted)}
 .pushbox{max-width:420px;margin:12px auto 0;text-align:center}.pushbox .pu-btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;padding:10px 18px;min-height:44px;border-radius:999px;border:1px solid var(--deep);background:transparent;color:var(--deep);cursor:pointer;text-decoration:none}.pushbox .pu-sub,.pushbox .pu-ok{margin:6px 0 0;font-size:13px;color:var(--muted)}
@@ -2050,7 +2050,7 @@ function renderJga(){const sec=document.getElementById("jga"),on=!!jgaLive(),t=J
   if(!on){sec.hidden=true;toast.hidden=true;return}
   sec.querySelector("[data-t=jga_title]").textContent=t.title;sec.querySelector("[data-t=jga_kicker]").textContent=t.kicker;
   const seen=jgaSeen();
-  document.getElementById("jgacard").innerHTML=`${seen?"":`<span class="new">${t.nw}</span>`}<p class="jga-date">📅 ${t.date}</p><h3>${t.h}</h3><ol>
+  document.getElementById("jgacard").innerHTML=`${seen?"":`<span class="new">${t.nw}</span>`}<img class="jga-img" src="img/jga-banner.jpg" width="1200" height="675" alt="JGA · Saigon · 29.12."><p class="jga-date">📅 ${t.date}</p><h3>${t.h}</h3><ol>
 ${jgaStart(t)}
 <li><span class="tm">🚐</span><span>${t.s2}</span></li>
 <li><span class="tm">14:30</span><span>${t.s3} 🍺</span></li>
