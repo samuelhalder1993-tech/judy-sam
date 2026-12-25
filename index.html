@@ -1922,7 +1922,7 @@ rq.addEventListener("change",()=>{if(rq.value!=="")rememberFirst(rq.value.starts
 
 
 // ---------- Persönliches Áo-dài-Outfit (Groomsmen) ----------
-const OUTFIT={"Kai":"grey","David":"grey","Tobi":"brown","Vincent":"brown","Dennis":"brown","Leo":"brown","Jonas":"brown","Jan":"brown"};
+const OUTFIT={"Kai":"grey","Tobi":"grey","David":"grey","Vincent":"brown","Dennis":"brown","Leo":"brown","Jonas":"brown","Jan":"brown"};
 const OF_KEY="outfit-seen-1";
 const OF_TX={
 de:{nw:"Neu",upd:"Neues Update für dich",upd_t:"Dein Ao-Dao-Outfit ist da",view:"Ansehen",h:"Dein Outfit",sub:"Für die Hochzeit am 01.01.",about:"Der <b>Ao Dao</b> ist eine Mischung aus klassischem Sakko und traditionellem vietnamesischem Áo dài – westliche und vietnamesische Kultur in einem Outfit.",
@@ -1961,7 +1961,7 @@ q.addEventListener("change",renderOutfit);rq.addEventListener("change",renderOut
 const _apply5=apply;apply=function(){_apply5();renderOutfit()};
 
 // ---------- Persönliche Einzug-Choreo (Groomsmen + Tuan Anh) ----------
-const CHOREO=["Jonas","Tobi","Vincent","Leo","Dennis","David","Jan","Kai","Tuan Anh"];
+const CHOREO=["Jonas","Tobi","Vincent","Leo","Dennis","Jan","Kai","Tuan Anh"];
 const CH_KEY="choreo-seen-1";
 const CH_TX={
 de:{nw:"Neu",upd:"Neues Update für dich",upd_t:"Deine Einzug-Choreo ist da",view:"Ansehen",h:"Dein Einzug",sub:"Die Choreo zum Einzug – schau dir das Video in Ruhe an",
@@ -1980,7 +1980,7 @@ function renderChoreo(){const box=document.getElementById("mychoreo"),toast=docu
   if(!on){box.hidden=true;box.innerHTML="";toast.hidden=true;return}
   const seen=chSeen(),wa="https://wa.me/"+SONG_TO+"?text="+encodeURIComponent(t.wa);
   box.innerHTML=`${seen?"":`<span class="new">${t.nw}</span>`}<h3>${t.h}</h3><p class="of-sub">${t.sub}</p>
-<video src="video/einzug-choreo.mp4" poster="img/einzug-poster.jpg" controls playsinline preload="none"></video><ul>
+<video src="video/einzug-choreo-2.mp4" poster="img/einzug-poster-2.jpg" controls playsinline preload="none"></video><ul>
 <li><span>⏰</span><span>${t.when}</span></li><li><span>🕶️</span><span>${t.glasses}</span></li><li><span>🎩</span><span>${t.prov}</span></li><li><span>🗓️</span><span>${t.practice}</span></li></ul>
 <p style="text-align:center"><a class="btn solid" href="${wa}" target="_blank" rel="noopener">${t.btn}</a></p>`;box.hidden=false;
   box.querySelector("video").addEventListener("play",()=>{if(!chSeen())chMarkSeen()});
