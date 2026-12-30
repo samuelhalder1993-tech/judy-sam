@@ -322,6 +322,7 @@ html[lang=vi] body,html[lang=vi] .mapin svg,html[lang=vi] :is(button,select,inpu
 .hello .switch{margin-top:10px;background:none;border:0;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;min-height:32px}
 .hello .chips a{font-size:13px;padding:7px 12px;border-radius:999px;background:var(--sand);color:var(--deep);text-decoration:none}
 .hello .upd{display:flex;align-items:center;gap:8px;margin:10px auto 0;padding:9px 12px;border-radius:12px;background:var(--deep);color:#fff;font-size:13.5px;text-decoration:none;text-align:left;line-height:1.35}
+.hello .ckupd{display:flex;align-items:center;gap:8px;margin:10px auto 0;padding:9px 12px;border-radius:12px;background:var(--deep);color:#fff;font-size:13.5px;text-decoration:none;text-align:left;line-height:1.35}.hello .ckupd b{font-weight:600}.hello .ckupd i{margin-left:auto;font-style:normal}
 .hello .upd b{font-weight:600}.hello .upd i{margin-left:auto;font-style:normal}
 .myoutfit{margin-top:18px;text-align:left;position:relative}
 .myoutfit .new{position:absolute;top:14px;right:14px;padding:2px 9px;border-radius:999px;background:var(--deep);color:#fff;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
@@ -786,6 +787,7 @@ html.anim .tl-list:not(.ain)::before,html.anim .tl-list:not(.ain) li,html.anim .
 <div id="oftoast" class="oftoast" hidden role="status"></div>
 <div id="chtoast" class="oftoast" hidden role="status"></div>
 <div id="jgtoast" class="oftoast" hidden role="status"></div>
+<div id="cktoast" class="oftoast" hidden role="status"></div>
 
 <section id="venue">
 <h2 class="serif" data-t="venue_title"></h2>
@@ -2066,6 +2068,27 @@ const _rcJ=renderChoreo;renderChoreo=function(){_rcJ();if(jgaLive()&&!jgaSeen())
 const _setMeJ=setMe;setMe=function(n,s){_setMeJ(n,s);renderJga()};
 const _applyJ=apply;apply=function(){_applyJ();renderJga()};
 q.addEventListener("change",renderJga);rq.addEventListener("change",renderJga);
+// ---------- Check-in-Formular (Google Forms) ----------
+// Nur für Gäste mit Übernachtung. Der Hinweis unten lässt sich schließen, der Eintrag unter „Hallo“ bleibt bis zum Ablauf stehen.
+const CK_UNTIL=Date.parse("2027-01-01T14:00:00+07:00"),CK_KEY="checkin-seen-1";
+const CK_FORM="https://docs.google.com/forms/d/e/1FAIpQLSc6X-w8a6zxT4guSnS9r7j42IO40DoyadZ0KCnwUyOwtA4XEg/viewform";
+const CK_TODAY=()=>Date.now()<Date.parse("2026-12-31T06:00:00+07:00"); // „heute“ nur am 30.12. anzeigen
+const CK_TX={de:{t:"Check-in im Terracotta",s:"Bitte {h}dieses kurze Formular ausfüllen – einmal pro Person, auch für Kinder.",h:"heute noch ",go:"Ausfüllen"},
+en:{t:"Check-in at Terracotta",s:"Please fill in this short form{h} – once per person, children included.",h:" today",go:"Fill in"},
+vi:{t:"Nhận phòng tại Terracotta",s:"Vui lòng điền biểu mẫu ngắn này{h} – mỗi người một lần, kể cả trẻ em.",h:" trong hôm nay",go:"Điền"}};
+const ckOn=()=>!!(ME&&Date.now()<CK_UNTIL&&(ROOMS[ME]||[]).some(c=>c&&c!=="-"));
+const ckSeen=()=>{try{return localStorage.getItem(CK_KEY)==="1"}catch(e){return false}};
+function ckMarkSeen(){try{localStorage.setItem(CK_KEY,"1")}catch(e){}document.getElementById("cktoast").hidden=true;renderChoreo();renderOutfit();renderJga()}
+function renderCheckin(){const toast=document.getElementById("cktoast"),h=document.getElementById("hello"),x=CK_TX[L]||CK_TX.en,t={...x,s:x.s.replace("{h}",CK_TODAY()?x.h:"")},url=CK_FORM;
+  h.querySelector(".ckupd")?.remove();if(!ckOn()){toast.hidden=true;return}
+  if(h.querySelector("#meswitch")){const a=document.createElement("a");a.className="ckupd";a.href=url;a.target="_blank";a.rel="noopener";a.innerHTML=`🛂 <span><b>${t.t}</b><br>${t.s}</span><i>›</i>`;a.onclick=ckMarkSeen;h.querySelector(".chips").after(a)}
+  if(ckSeen()){toast.hidden=true;return}
+  ["oftoast","chtoast","jgtoast"].forEach(i=>document.getElementById(i).hidden=true);
+  toast.innerHTML=`<span>🛂</span><span><b>${t.t}</b><br>${t.s}</span><a href="${url}" target="_blank" rel="noopener" id="ckgo">${t.go}</a><button type="button" aria-label="×" id="ckx">×</button>`;toast.hidden=false;
+  document.getElementById("ckgo").onclick=ckMarkSeen;document.getElementById("ckx").onclick=ckMarkSeen}
+const _setMeC=setMe;setMe=function(n,s){_setMeC(n,s);renderCheckin()};
+const _applyC=apply;apply=function(){_applyC();renderCheckin()};
+
 // ---------- Live-Banner ----------
 const VN=(d,t)=>new Date(`${d}T${t}:00+07:00`).getTime();
 const LIVE_IC=["🥂","💍","📸","🍽️","🎶","🎂","🎲","💃","🪩","🌙"];let liveMin=null;
