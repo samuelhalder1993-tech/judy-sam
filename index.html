@@ -932,7 +932,6 @@ html.anim .tl-list:not(.ain)::before,html.anim .tl-list:not(.ain) li,html.anim .
 <div class="contacts">
 <a class="wa" href="https://wa.me/491788387628" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .9a4 4 0 0 1-2.2-2.2l.9-1-1-2z"/></svg><span><b>Sam</b><small>WhatsApp</small></span></a>
 <a class="wa" href="https://wa.me/4915237230666" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .9a4 4 0 0 1-2.2-2.2l.9-1-1-2z"/></svg><span><b>Judy</b><small>WhatsApp</small></span></a>
-<a class="wa" href="https://wa.me/4915787404161" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .9a4 4 0 0 1-2.2-2.2l.9-1-1-2z"/></svg><span><b>David</b><small>WhatsApp</small></span></a>
 </div>
 </section>
 
@@ -980,9 +979,9 @@ nav_ct:"Liên hệ",ct_title:"Liên hệ",ct_kicker:"Có câu hỏi? Nhắn cho 
 const TIMES=["14:00","14:30","15:30","17:00","18:00","19:00","19:15","19:30","20:00","22:00"];
 
 const T1=[["Minh Khôi","Sara"],["Sơn","Hazu"],["Mi","Sang"],["Xuân","Hạnh Bùi"],["Thành","Thảo Đỗ"],["Jimmy","N.Khôi Phạm"],["Vanessa","Trân"],["Mít Vân","Zhu Yue"],["Bơ","Ruby"],["Bắp","Mợ Út"],["Cậu Út","Dượng 4"],["Ly","Dì Tư"],["Kiên","By - Như Ngọc"],["Dì Năm","Dì Quỳnh"],["Mẹ Yến","Dì Hương"],["Cha Hậu","Dì Sen"]];
-const T2=[["Duy","Leia"],["Trung","Yến Thuý"],["Vicky","Khoa"],["Clara","Idir"],["Henry","Tracy"],["Leo","Quỳnh Anh"],["Feli","Shawn"],["Jan","Vincent"],["Nina","Meli"],["Lena","Caro"],["Dennis","Tobi"],["Basti","Kai"],["Salo","David"],["Jonas","Inge"],["Claire","Martin"],["Joey","Stephie"]];
+const T2=[["Duy",""],["Trung","Leia"],["Vicky","Yến Thuý"],["Clara","Khoa"],["Henry","Idir"],["Leo","Tracy"],["Feli","Quỳnh Anh"],["Jan","Shawn"],["Nina","Vincent"],["Lena","Meli"],["Dennis","Caro"],["Basti","Tobi"],["Salo","Kai"],["Jonas","Inge"],["Claire","Martin"],["Joey","Stephie"]];
 // Gäste, die Englisch sprechen (nach Namen – bleibt richtig, auch wenn sich die Sitzordnung ändert)
-const EN_SPEAKERS=new Set(["Leia", "Yến Thuý", "Vicky", "Khoa", "Clara", "Idir", "Henry", "Tracy", "Leo", "Quỳnh Anh", "Feli", "Shawn", "Jan", "Vincent", "Nina", "Meli", "Lena", "Caro", "Dennis", "Tobi", "Basti", "Kai", "Salo", "David", "Inge", "Jonas", "Claire", "Martin", "Joey", "Stephie", "Sơn", "Sara", "Mi", "Hazu", "Thành", "Xuân", "Duy", "Trung", "Sang", "Jimmy", "Hạnh Bùi", "Vanessa", "Thảo Đỗ", "Mít Vân", "N.Khôi Phạm", "Bơ", "Zhu Yue", "Bắp", "Trân", "Ruby", "By - Như Ngọc", "Kiên", "Dì Năm"]);
+const EN_SPEAKERS=new Set(["Leia", "Yến Thuý", "Vicky", "Khoa", "Clara", "Idir", "Henry", "Tracy", "Leo", "Quỳnh Anh", "Feli", "Shawn", "Jan", "Vincent", "Nina", "Meli", "Lena", "Caro", "Dennis", "Tobi", "Basti", "Kai", "Salo", "Inge", "Jonas", "Claire", "Martin", "Joey", "Stephie", "Sơn", "Sara", "Mi", "Hazu", "Thành", "Xuân", "Duy", "Trung", "Sang", "Jimmy", "Hạnh Bùi", "Vanessa", "Thảo Đỗ", "Mít Vân", "N.Khôi Phạm", "Bơ", "Zhu Yue", "Bắp", "Trân", "Ruby", "By - Như Ngọc", "Kiên", "Dì Năm"]);
 const G=[];
 [[T1,1],[T2,2]].forEach(([t,n])=>t.forEach((r,i)=>r.forEach((name,side)=>G.push({name,table:n,seat:t.length-i,row:i,side}))));
 const TT=n=>n===1?T1:T2;
@@ -1187,11 +1186,6 @@ const STATEMENTS={
 "en": "Lives in Barcelona",
 "de": "Lebt in Barcelona",
 "vi": "Đang sống ở Barcelona"
-},
-"David": {
-"en": "Made a fortune with trading, has a little daughter and will very soon be dad to a son too",
-"de": "Hat mit Trading ein Vermögen gemacht, hat eine kleine Tochter und wird sehr bald auch Vater eines Sohnes",
-"vi": "Kiếm được cả gia tài nhờ trading, có một cô con gái nhỏ và sắp được làm bố của một bé trai"
 },
 "Dennis": {
 "en": "Mister Vacation – used to work for Nokia",
@@ -1450,11 +1444,6 @@ const BIO={
 "en": "Sam's friend from his time in Ho Chi Minh City",
 "de": "Sams Freund aus seiner Zeit in Ho-Chi-Minh-Stadt",
 "vi": "Bạn của Sam từ thời anh sống ở TP. Hồ Chí Minh"
-},
-"David": {
-"en": "Sam's younger brother",
-"de": "Sams jüngerer Bruder",
-"vi": "Em trai của Sam"
 },
 "Dennis": {
 "en": "Sam's friend from Munich",
@@ -1923,7 +1912,7 @@ rq.addEventListener("change",()=>{if(rq.value!=="")rememberFirst(rq.value.starts
 
 
 // ---------- Persönliches Áo-dài-Outfit (Groomsmen) ----------
-const OUTFIT={"Kai":"grey","Tobi":"grey","David":"grey","Vincent":"brown","Dennis":"brown","Leo":"brown","Jonas":"brown","Jan":"brown"};
+const OUTFIT={"Kai":"grey","Tobi":"grey","Vincent":"brown","Dennis":"brown","Leo":"brown","Jonas":"brown","Jan":"brown"};
 const OF_KEY="outfit-seen-1";
 const OF_TX={
 de:{nw:"Neu",upd:"Neues Update für dich",upd_t:"Dein Ao-Dao-Outfit ist da",view:"Ansehen",h:"Dein Outfit",sub:"Für die Hochzeit am 01.01.",about:"Der <b>Ao Dao</b> ist eine Mischung aus klassischem Sakko und traditionellem vietnamesischem Áo dài – westliche und vietnamesische Kultur in einem Outfit.",
@@ -2281,7 +2270,9 @@ function assignment(){const base=Object.keys(STATEMENTS).filter(n=>STATEMENTS[n]
     if(path.length===base.length)return !near(last,start);
     for(const c of shuf(base.filter(n=>!used.has(n)&&!near(last,n)))){path.push(c);used.add(c);if(dfs())return true;path.pop();used.delete(c)}return false};
   const ok=dfs(),ppl=ok?path:base,m={};ppl.forEach((p,i)=>m[p]=ppl[(i+1)%ppl.length]);return m}
-const ASSIGN=assignment();
+// Feste Zuteilung (Stand 30.12.), damit schon gezogene Sätze gleich bleiben. Ändert sich die Gästeliste im Spiel, wird neu gemischt.
+const ASSIGN_FIX={"Hazu":"Lena","Lena":"Quỳnh Anh","Quỳnh Anh":"Trung","Trung":"Claire","Claire":"Jan","Jan":"Thành","Thành":"Henry","Henry":"Duy","Duy":"Tobi","Tobi":"Sơn","Sơn":"Nina","Nina":"Stephie","Stephie":"Kiên","Kiên":"Inge","Inge":"Idir","Idir":"Salo","Salo":"Clara","Clara":"Jimmy","Jimmy":"Jonas","Jonas":"Tracy","Tracy":"Joey","Joey":"Sara","Sara":"Leo","Leo":"Basti","Basti":"Vicky","Vicky":"Dennis","Dennis":"Khoa","Khoa":"Sang","Sang":"Feli","Feli":"Kai","Kai":"Shawn","Shawn":"Martin","Martin":"Caro","Caro":"Mi","Mi":"Vincent","Vincent":"Hazu"};
+const ASSIGN=(()=>{const k=Object.keys(ASSIGN_FIX),b=Object.keys(STATEMENTS).filter(n=>STATEMENTS[n]);return k.length===b.length&&b.every(n=>ASSIGN_FIX[n]&&STATEMENTS[ASSIGN_FIX[n]])?ASSIGN_FIX:assignment()})();
 const gstate=()=>{try{const o=JSON.parse(localStorage.getItem("game")||"{}");for(const k in o)if(RENAMED[k]&&!o[RENAMED[k]]){o[RENAMED[k]]=o[k];delete o[k]}return o}catch(e){return {}}};
 const gsave=o=>{try{localStorage.setItem("game",JSON.stringify(o))}catch(e){}};
 const norm=x=>slug(x||"").replace(/-/g,"");
@@ -2319,7 +2310,7 @@ function renderThanks(){const on=now()>=AFTER,d=I[L],sec=document.getElementById
   const eye=document.querySelector('.hero-in [data-t="invite"]');if(eye)eye.textContent=on?d.ty_eye:d.invite;
   const m=document.getElementById("tyme");if(on&&typeof ME!=="undefined"&&ME){m.textContent=d.ty_me.replace("{n}",ME);m.hidden=false}else m.hidden=true;tyExtras(on)}
 document.querySelectorAll("#thanks img[data-fb]").forEach(im=>im.addEventListener("error",()=>{if(im.dataset.fb){im.src=im.dataset.fb;im.dataset.fb=""}},{once:false}));
-{const n=document.getElementById("tyn");if(n&&typeof G!=="undefined")n.textContent=G.length}
+{const n=document.getElementById("tyn");if(n&&typeof G!=="undefined")n.textContent=G.filter(g=>g.name).length}
 let tyFired=false,tyHeroSet=false;
 function tyExtras(on){const h=document.querySelector(".bnr-img");
   if(on&&!tyHeroSet){tyHeroSet=true;const t=new Image();t.onload=()=>{h.src="img/hochzeit.jpg";h.closest(".bnr").classList.remove("cover")};t.src="img/hochzeit.jpg"}
